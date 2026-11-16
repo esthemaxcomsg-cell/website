@@ -3,8 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex, nofollow">
-<meta name="robots" content="noindex, nofollow">
 <title>Shop | Esthemax</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -44,6 +42,7 @@
 </style>
 <link rel="stylesheet" href="/shops/shop.css?v=1">
 <link rel="stylesheet" href="/assets/theme.css?v=24">
+<link rel="stylesheet" href="/assets/cart.css?v=1">
 </head>
 <body>
 
@@ -52,6 +51,7 @@
     <a href="/index.html" aria-label="Esthemax home"><img src="/assets/logo-esthemax.png" alt="esthemax professional" style="height:24px; width:auto; display:block;"></a>
     <nav class="main-nav">
       <a href="/shop.html">Collection</a>
+      <a href="/shops/" class="on">Shop</a>
       <a href="/beauty-resource.html">Beauty Resource</a>
       <a href="/about.html">About</a>
       <a href="/contact.html">Contact</a>
@@ -65,7 +65,7 @@
       <h1 data-keep-case><em>Shop</em><br>Hydrojelly masks.</h1>
       <p>Add the masks you need to your cart and pay securely by card through Stripe. A receipt is emailed with every order.</p>
     </div>
-    <button class="cart-btn" data-open-cart aria-label="Open cart">Cart <b data-cart-count>0</b></button>
+    
   </div>
   <div class="grid" id="grid"></div>
   <p class="state" id="state">Loading products...</p>
@@ -104,7 +104,8 @@
   </div>
 </footer>
 
-<script src="/shops/shop.js?v=1"></script>
+<script src="/assets/cart.js?v=1"></script>
+<script src="/shops/shop.js?v=2"></script>
 <script>
   const { esc, money } = Shop;
   function render(list) {
