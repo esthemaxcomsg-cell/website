@@ -32,7 +32,7 @@ and blog data are loaded as scripts. Use the local server above.)
 | `beauty-resource.html` | Blog: articles, YouTube videos and downloadable PDF catalogs |
 | `about.html` | About |
 | `contact.html` | Contact form, details and map |
-| `cms.html` | Admin tool for writing Beauty Resource posts (see below) |
+| `admin/` | Admin tool for writing Beauty Resource posts (see below) |
 
 ## Editing content
 
@@ -45,7 +45,7 @@ so editing a description there updates it everywhere.
 ### Blog posts (Beauty Resource)
 Posts live in **`assets/data/posts.js`**. To publish without touching code:
 
-1. Open `cms.html` in a browser.
+1. Open `admin/` in a browser.
 2. Write or edit a post. It saves in that browser immediately, so "Preview Site" shows it.
 3. Press **Publish — Download posts.js**.
 4. Replace `assets/data/posts.js` with the downloaded file and upload it. The post is now

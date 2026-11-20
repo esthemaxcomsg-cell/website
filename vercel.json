@@ -1,0 +1,6 @@
+{
+  "redirects": [
+    { "source": "/cms.html", "destination": "/admin/", "permanent": true },
+    { "source": "/cms", "destination": "/admin/", "permanent": true }
+  ]
+}
