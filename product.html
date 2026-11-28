@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Esthemax | Formula</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -195,6 +196,7 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="beauty-resource.html">Beauty Resource</a></li>
           <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="my/">Esthemax Malaysia</a></li>
         </ul>
       </div>
     </div>
@@ -204,13 +206,14 @@
   </div>
 </footer>
 
+<script src="assets/product-url.js"></script>
 <script src="assets/data/catalog.js"></script>
 <script src="assets/data/supabase-config.js"></script>
 <script src="assets/data/live.js"></script>
 <script src="assets/data/draft.js"></script>
 <script>
 (function () {
-  const id = new URLSearchParams(location.search).get('id') || '808';
+  const id = window.EM_PRODUCT_ID || new URLSearchParams(location.search).get('id') || '808';
   const masks = window.EM.masks, sets = window.EM.sets, skincare = window.EM.skincare;
 
   let p = masks.find(m => m.code === id), kind = 'mask';
@@ -220,7 +223,16 @@
 
   const esc = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const cleanName = p.name.replace('[Set] ','').replace('[Sample Pack] ','Sample Pack, ');
-  document.title = `${cleanName} | Esthemax`;
+  document.title = kind === 'mask' ? `${cleanName} Hydrojelly Mask | Esthemax Professional` : `${cleanName} | Esthemax Professional Skincare`;
+  (function setSeoTags() {
+    const plain = (p.desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').replace(/\s+[\u2013\u2014]\s+/g, ' ').trim();
+    const kindLabel = kind === 'skincare' ? (p.category || 'professional skincare') : 'Hydrojelly mask';
+    let d = `Esthemax ${cleanName} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
+    if (d.length > 155) d = d.slice(0, 152).replace(/\s+\S*$/, '') + '...';
+    const set = (sel, make) => { let el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; };
+    set('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = d;
+    set('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href = 'https://www.esthemax.com.sg' + window.EMURL.productHref(p);
+  })();
 
   const catName = kind === 'skincare' ? p.category : (kind === 'set' ? 'Hydrojelly Set' : 'Hydrojelly Mask');
   const CATPAGE = { 'Serum': 'serums.html', 'Innovation Cream': 'innovation-creams.html', 'Cleanser': 'cleansers.html', 'Enzyme Powder': 'cleansers.html', 'Toner & Emulsion': 'cleansers.html', 'Massage Cream': 'massage-body.html', 'Body Cream & Gel': 'massage-body.html', 'Sun': 'massage-body.html' };
@@ -274,7 +286,7 @@
   const relCards = related.map(r => {
     const rid = r.code || r.slug;
     const rname = r.name.replace('[Set] ','');
-    return `<a class="rel-card" href="product.html?id=${rid}">
+    return `<a class="rel-card" href="${window.EMURL.productHref(r)}">
       <div class="rc-media"><img src="${r.img}" alt="${esc(rname)}" loading="lazy"></div>
       <h3>${esc(rname)}</h3>
       <p>${esc(r.tags || r.category || 'Hydrojelly Mask')}</p>
@@ -323,5 +335,6 @@
 </script>
 <script src="assets/cart.js?v=1"></script>
 <script src="assets/reveal.js?v=7"></script>
+<script src="assets/leads.js?v=1"></script>
 </body>
 </html>

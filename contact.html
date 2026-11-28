@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Contact Us | Esthemax</title>
+<title>Contact Esthemax | Open a Trade Account in Singapore &amp; Malaysia</title>
+<meta name="description" content="Open an Esthemax trade account or ask for wholesale pricing and samples. WhatsApp +65 9693 8980, email enquiry@esthemax.com.sg, or visit us at IMM Building, Jurong East.">
+<link rel="canonical" href="https://www.esthemax.com.sg/contact.html">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -236,6 +239,7 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="beauty-resource.html">Beauty Resource</a></li>
           <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="my/">Esthemax Malaysia</a></li>
         </ul>
       </div>
     </div>
@@ -251,20 +255,42 @@
   if (product) {
     document.getElementById('f-msg').value = `Hi, I would like to enquire about ${product}.`;
   }
-  document.getElementById('contactForm').addEventListener('submit', e => {
+  document.getElementById('contactForm').addEventListener('submit', async e => {
     e.preventDefault();
-    const name = document.getElementById('f-name').value;
+    const btn = e.target.querySelector('button[type="submit"]');
+    const name = document.getElementById('f-name').value.trim();
     const cc = document.getElementById('f-cc').value;
-    const tel = document.getElementById('f-contact').value;
-    const email = document.getElementById('f-email').value;
-    const msg = document.getElementById('f-msg').value;
+    const tel = document.getElementById('f-contact').value.trim();
+    const email = document.getElementById('f-email').value.trim();
+    const msg = document.getElementById('f-msg').value.trim();
     const fullTel = tel ? `${cc === 'other' ? '' : cc + ' '}${tel}` : '';
-    const body = `${msg}\n\nName: ${name}\nContact No.: ${fullTel}\nEmail: ${email}`;
-    location.href = `mailto:enquiry@esthemax.com.sg?subject=${encodeURIComponent('Website enquiry' + (product ? ', ' + product : ''))}&body=${encodeURIComponent(body)}`;
-    document.getElementById('sentNote').style.display = 'block';
+    btn.disabled = true; btn.textContent = 'Sending...';
+
+    // 1. Save the enquiry so it is never lost, even if the visitor closes WhatsApp.
+    try {
+      const sb = window.EM_SB;
+      if (sb && sb.url && sb.key) {
+        await fetch(sb.url + '/rest/v1/enquiries', {
+          method: 'POST',
+          headers: { apikey: sb.key, Authorization: 'Bearer ' + sb.key, 'Content-Type': 'application/json', Prefer: 'return=minimal' },
+          body: JSON.stringify({ name, email, phone: fullTel || null, message: msg, product: product || null, page: location.pathname })
+        });
+      }
+    } catch (err) { /* still hand over to WhatsApp below */ }
+
+    // 2. Hand the enquiry to WhatsApp so the team sees it straight away.
+    const text = `New website enquiry${product ? ' (' + product + ')' : ''}\n\n${msg}\n\nName: ${name}\nContact No.: ${fullTel || '-'}\nEmail: ${email}`;
+    const wa = 'https://wa.me/6596938980?text=' + encodeURIComponent(text);
+    const note = document.getElementById('sentNote');
+    note.innerHTML = 'Thank you, we have your enquiry. To get a faster reply, <a href="' + wa + '" target="_blank" rel="noopener" data-lead-label="contact form">send it on WhatsApp too</a>.';
+    note.style.display = 'block';
+    btn.textContent = 'Sent';
+    window.open(wa, '_blank', 'noopener');
   });
 </script>
+<script src="assets/data/supabase-config.js"></script>
 <script src="assets/cart.js?v=1"></script>
 <script src="assets/reveal.js?v=7"></script>
+<script src="assets/leads.js?v=1"></script>
 </body>
 </html>

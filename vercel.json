@@ -1,6 +1,1326 @@
 {
   "redirects": [
-    { "source": "/cms.html", "destination": "/admin/", "permanent": true },
-    { "source": "/cms", "destination": "/admin/", "permanent": true }
-  ]
+    {
+      "source": "/cms.html",
+      "destination": "/admin/",
+      "permanent": true
+    },
+    {
+      "source": "/cms{/}?",
+      "destination": "/admin/",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_antioxidant_goji_hydrojelly_mask{/}?",
+      "destination": "/products/antioxidant-goji-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_belgium_cacao_hydrojelly_mask{/}?",
+      "destination": "/products/belgium-cacao-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_beta-carotene_floral_hydrojelly_mask{/}?",
+      "destination": "/products/beta-carotene-floral-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_brightening_complex_hydrojelly_mask{/}?",
+      "destination": "/products/brightening-complex-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_cica_complexion_care_hydrojelly_mask{/}?",
+      "destination": "/products/cica-complexion-care-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_egyptian_rose_hydrojelly_mask{/}?",
+      "destination": "/products/egyptian-rose-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_hyaluronic_acid_hydrojelly_mask{/}?",
+      "destination": "/products/hyaluronic-acid-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_illuminating_orange_hydrojelly_mask{/}?",
+      "destination": "/products/illuminating-orange-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_intensive_aftercare_hydrojelly_mask{/}?",
+      "destination": "/products/intensive-aftercare-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_phyto-nutrients_blast_hydrojelly_mask{/}?",
+      "destination": "/products/phyto-nutrients-blast-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_pure_himalayan-white-tea_hydrojelly_mask{/}?",
+      "destination": "/products/pure-himalayan-white-tea-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_purifying-actived-charcoal_hydrojelly_mask{/}?",
+      "destination": "/products/purifying-activated-charcoal-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_radiance-biotin_hydrojelly_mask{/}?",
+      "destination": "/products/radiance-biotin-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_renewal_boost_hydrojelly_mask{/}?",
+      "destination": "/products/renewal-boost-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_resilience_caviar_hydrojelly_mask{/}?",
+      "destination": "/products/resilience-caviar-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_skin_warrior_ageless_hydrojelly_mask{/}?",
+      "destination": "/products/skin-warrior-ageless-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_spot_diminishing_ala_hydrojelly_mask{/}?",
+      "destination": "/products/spot-diminishing-ala-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_super_greens_strength_hydrojelly_mask{/}?",
+      "destination": "/products/super-greens-strength-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax_vampire_plla-infusion_hydrojelly_mask-2{/}?",
+      "destination": "/products/vampire-plla-infusion-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/ala-13-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/ala-13-serum{/}?",
+      "destination": "/products/ala-13-serum",
+      "permanent": true
+    },
+    {
+      "source": "/product/antioxidant-goji-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/antioxidant-goji-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/australian-sheep-placenta-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/australian-sheep-placenta-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/belgium-cacao-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/belgium-cacao-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/beta-carotene-floral-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/beta-carotene-floral-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/brightening-complex-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/brightening-complex-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/caviar-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/caviar-serum{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/ceramide-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/ceramide-serum{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/cica-complexion-care-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/cica-complexion-care-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/collagen-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/collagen-serum{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/egyptian-rose-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/egyptian-rose-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/firming-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/firming-serum{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/hyaluronic-acid-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/hyaluronic-acid-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/hydro-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/hydro-serum{/}?",
+      "destination": "/products/hydro-serum",
+      "permanent": true
+    },
+    {
+      "source": "/product/illuminating-orange-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/illuminating-orange-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/intensive-aftercare-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/intensive-aftercare-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/nano-egf-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/nano-egf-serum{/}?",
+      "destination": "/products/nano-egf-serum",
+      "permanent": true
+    },
+    {
+      "source": "/product/o2-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/o2-serum{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/peptide-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/peptide-serum{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/phyto-nutrients-blast-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/phyto-nutrients-blast-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/pure-himalayan-white-tea-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/pure-himalayan-white-tea-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/purifying-actived-charcoal-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/purifying-activated-charcoal-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/radiance-biotin-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/radiance-biotin-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/renewal-boost-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/renewal-boost-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/resilience-caviar-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/resilience-caviar-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/skin-warrior-ageless-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/skin-warrior-ageless-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/spot-diminishing-ala-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/spot-diminishing-ala-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/super-greens-strength-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/super-greens-strength-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/vampire-plla-infusion-hydrojelly-esthemax-singapore{/}?",
+      "destination": "/products/vampire-plla-infusion-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product/vitamin-c-ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/vitamin-c-serum{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/hydrojelly-mask/:path*",
+      "destination": "/hydrojelly-collection.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/serum/:path*",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/ampoule/:path*",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/:path*",
+      "destination": "/shop.html",
+      "permanent": true
+    },
+    {
+      "source": "/contact{/}?",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax-wholesale-program/:path*",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/request-for-wholesale-partner-program{/}?",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/book-a-consultation{/}?",
+      "destination": "/contact.html",
+      "permanent": true
+    },
+    {
+      "source": "/about-us{/}?",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/about{/}?",
+      "destination": "/about.html",
+      "permanent": true
+    },
+    {
+      "source": "/shop/:path*",
+      "destination": "/shop.html",
+      "permanent": true
+    },
+    {
+      "source": "/md-shop/:path*",
+      "destination": "/shop.html",
+      "permanent": true
+    },
+    {
+      "source": "/category/:path*",
+      "destination": "/beauty-resource.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/beauty-resource.html",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "771"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/antioxidant-goji-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "772"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/super-greens-strength-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "773"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/brightening-complex-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "774"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/belgium-cacao-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "775"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/egyptian-rose-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "776"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/pure-himalayan-white-tea-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "777"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/resilience-caviar-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "778"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/australian-sheep-placenta-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "779"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/renewal-boost-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "780"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/radiance-biotin-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "781"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/intensive-aftercare-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "782"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/hyaluronic-acid-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "783"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/beta-carotene-floral-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "784"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/cica-complexion-care-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "785"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/illuminating-orange-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "786"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/phyto-nutrients-blast-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "787"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/skin-warrior-ageless-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "788"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/purifying-activated-charcoal-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "789"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/vampire-plla-infusion-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "790"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/spot-diminishing-ala-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "791"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/cbd-1000mg-dope-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "792"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/youthful-elixir-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "793"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/led-light-see-through-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "794"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/discoloration-alpha-arbutin-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "795"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/chi-energy-infused-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "796"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/blue-glacier-cryo-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "797"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/rosehip-hop-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "798"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/aha-bha-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "799"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/green-tea-tree-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "800"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/glutathione-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "801"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/retinol-alternative-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "802"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/wildcrafted-sea-moss-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "803"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/nad-longevity-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "804"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/silk-cocoon-peptide-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "805"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/salmon-dna-pdrn-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "806"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/discoloration-corrector-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "807"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/co2-carboxy-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "808"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/i-love-you-so-matcha-hydrojelly-mask",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "hydro-serum"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/hydro-serum",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "ala-13-serum"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/ala-13-serum",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "hyaluronic-acid-100"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/hyaluronic-acid-100",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "nano-egf-serum"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/nano-egf-serum",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "electrolyte-dewy-cream"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/electrolyte-dewy-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "24k-gold-flex-cream"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/24k-gold-flex-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "normal-cleanser"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/normal-cleanser",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "lemon-soft-peeling-gel"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/lemon-soft-peeling-gel",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "sun-spf50"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/sun-spf50",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "enzyme-powder"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/enzyme-powder",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "moisture-skin-solution"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/moisture-skin-solution",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "vitamin-massage-cream"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/vitamin-massage-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "collagen-massage-cream"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/collagen-massage-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "aloe-gel"
+        }
+      ],
+      "missing": [
+        {
+          "type": "query",
+          "key": "cms"
+        }
+      ],
+      "destination": "/products/aloe-gel",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/products/:slug",
+      "destination": "/api/product-page?slug=:slug"
+    }
+  ],
+  "functions": {
+    "api/product-page.js": {
+      "includeFiles": "{product.html,assets/data/catalog.js,assets/data/supabase-config.js,assets/product-url.js}"
+    }
+  }
 }

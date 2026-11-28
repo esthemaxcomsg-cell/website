@@ -3,7 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Massage, Body & Sun | Esthemax</title>
+<title>Professional Massage, Body &amp; Sun Care for Spas | Esthemax</title>
+<meta name="description" content="Esthemax massage creams, aloe gel, body and sun care for spa treatments. Wholesale supply to spas and salons in Singapore and Malaysia.">
+<link rel="canonical" href="https://www.esthemax.com.sg/massage-body.html">
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -151,6 +154,7 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="beauty-resource.html">Beauty Resource</a></li>
           <li><a href="contact.html">Contact Us</a></li>
+          <li><a href="my/">Esthemax Malaysia</a></li>
         </ul>
       </div>
     </div>
@@ -170,18 +174,19 @@
   document.getElementById('countNote').textContent = 'Complete the ritual · ' + items.length + ' products';
   document.getElementById('grid').innerHTML = items.map(i => `
     <article class="pcard">
-      <a class="media" href="product.html?id=${i.slug}"><img src="${i.img}" alt="Esthemax ${i.name}" loading="lazy"></a>
+      <a class="media" href="/products/${i.slug}"><img src="${i.img}" alt="Esthemax ${i.name}" loading="lazy"></a>
       <div class="body">
-        <h3><a href="product.html?id=${i.slug}">${i.name}</a></h3>
+        <h3><a href="/products/${i.slug}">${i.name}</a></h3>
         <div class="code">${i.category} · No. ${i.code}</div>
         <div class="concerns">${i.concerns}</div>
         <p class="desc">${i.desc}</p>
         <div class="meta"><span>${i.size}</span><em>Professional Use</em></div>
-        <a class="view" href="product.html?id=${i.slug}">View Product &rarr;</a>
+        <a class="view" href="/products/${i.slug}">View Product &rarr;</a>
       </div>
     </article>`).join('');
 </script>
 <script src="assets/cart.js?v=1"></script>
 <script src="assets/reveal.js?v=7"></script>
+<script src="assets/leads.js?v=1"></script>
 </body>
 </html>

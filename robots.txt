@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://www.esthemax.com.sg/sitemap.xml
+
+# AI guide: https://www.esthemax.com.sg/llms.txt
