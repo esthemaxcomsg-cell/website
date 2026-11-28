@@ -43,7 +43,7 @@
     if (!btn) return;
     btn.dataset.leadLabel = 'floating button';
     var h1 = document.querySelector('h1');
-    if (/product\.html/.test(location.pathname) && h1 && h1.textContent.trim()) {
+    if (/product\.html|\/products\//.test(location.pathname) && h1 && h1.textContent.trim()) {
       btn.href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent('Hi Esthemax, I would like trade pricing for ' + h1.textContent.trim() + '.');
     }
   }

@@ -843,7 +843,7 @@
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false">Can Hydrojelly be used with LED, or on the body?<span class="icon" aria-hidden="true"></span></button>
-      <div class="faq-a"><p>For LED treatments use <a href="product.html?id=793">LED Light See-Through</a>, which was created to let the light through; most other Hydrojelly masks are not transparent. <a href="product.html?id=790">Spot Diminishing ALA</a> is activated by blue LED light and is removed before the LED session. Hydrojelly can also calm irritation on other parts of the body after laser or waxing, using Intensive Aftercare, Blue Glacier Cryo, Discoloration Alpha Arbutin, Pure Himalayan White Tea, Green Tea Tree or Salmon DNA PDRN.</p></div>
+      <div class="faq-a"><p>For LED treatments use <a href="/products/led-light-see-through-hydrojelly-mask">LED Light See-Through</a>, which was created to let the light through; most other Hydrojelly masks are not transparent. <a href="/products/spot-diminishing-ala-hydrojelly-mask">Spot Diminishing ALA</a> is activated by blue LED light and is removed before the LED session. Hydrojelly can also calm irritation on other parts of the body after laser or waxing, using Intensive Aftercare, Blue Glacier Cryo, Discoloration Alpha Arbutin, Pure Himalayan White Tea, Green Tea Tree or Salmon DNA PDRN.</p></div>
     </div>
     <div class="faq-item">
       <button class="faq-q" aria-expanded="false">How do I get in touch?<span class="icon" aria-hidden="true"></span></button>
@@ -884,6 +884,7 @@
   </div>
 </footer>
 
+<script src="assets/product-url.js"></script>
 <script src="assets/data/catalog.js"></script>
 <script src="assets/data/supabase-config.js"></script>
 <script src="assets/data/live.js"></script>
@@ -896,15 +897,15 @@
   grid.innerHTML = PRODUCTS.map((p, i) => `
     <article class="prod" data-cats="${p.cats.join(' ')}" style="animation-delay:${Math.min(i * 40, 400)}ms">
       <div class="prod-media-wrap" style="position:relative">
-        <a class="prod-media${p.img.includes('/us/') ? ' is-pack' : ''}" href="product.html?id=${p.code}" aria-label="${p.name}">
+        <a class="prod-media${p.img.includes('/us/') ? ' is-pack' : ''}" href="${window.EMURL.productHref(p)}" aria-label="${p.name}">
           <img src="${p.img}" alt="${p.name} Hydrojelly mask jar" loading="lazy">
         </a>
         <button class="quick-add" aria-label="Quick add ${p.name}">+</button>
       </div>
       <div class="prod-meta">
-        <h3><a href="product.html?id=${p.code}">${p.name}</a></h3>
+        <h3><a href="${window.EMURL.productHref(p)}">${p.name}</a></h3>
         <p class="prod-tags">${p.tags}</p>
-        <a class="prod-link" href="product.html?id=${p.code}">View Formula
+        <a class="prod-link" href="${window.EMURL.productHref(p)}">View Formula
           <svg width="13" height="9" viewBox="0 0 18 10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m13 1 4 4-4 4"/><path d="M17 5H1"/></svg>
         </a>
       </div>

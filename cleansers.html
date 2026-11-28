@@ -174,14 +174,14 @@
   document.getElementById('countNote').textContent = 'Begin every protocol · ' + items.length + ' products';
   document.getElementById('grid').innerHTML = items.map(i => `
     <article class="pcard">
-      <a class="media" href="product.html?id=${i.slug}"><img src="${i.img}" alt="Esthemax ${i.name}" loading="lazy"></a>
+      <a class="media" href="/products/${i.slug}"><img src="${i.img}" alt="Esthemax ${i.name}" loading="lazy"></a>
       <div class="body">
-        <h3><a href="product.html?id=${i.slug}">${i.name}</a></h3>
+        <h3><a href="/products/${i.slug}">${i.name}</a></h3>
         <div class="code">${i.category} · No. ${i.code}</div>
         <div class="concerns">${i.concerns}</div>
         <p class="desc">${i.desc}</p>
         <div class="meta"><span>${i.size}</span><em>Professional Use</em></div>
-        <a class="view" href="product.html?id=${i.slug}">View Product &rarr;</a>
+        <a class="view" href="/products/${i.slug}">View Product &rarr;</a>
       </div>
     </article>`).join('');
 </script>
