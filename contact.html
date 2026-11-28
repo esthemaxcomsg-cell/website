@@ -280,7 +280,28 @@
       }
     } catch (err) { /* still hand over to WhatsApp below */ }
 
-    // 2. Hand the enquiry to WhatsApp so the team sees it straight away.
+    // 2. Email alert to the team (FormSubmit). Not awaited, so WhatsApp still opens straight away.
+    try {
+      fetch('https://formsubmit.co/ajax/esthemaxsg@gmail.com', {
+        method: 'POST',
+        keepalive: true,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify({
+          _subject: 'New website enquiry from ' + name,
+          _template: 'table',
+          _captcha: 'false',
+          _replyto: email,
+          Name: name,
+          Phone: fullTel || '-',
+          Email: email,
+          Product: product || '-',
+          Message: msg,
+          Page: location.href
+        })
+      }).catch(() => {});
+    } catch (err) { /* WhatsApp below still works */ }
+
+    // 3. Hand the enquiry to WhatsApp so the team sees it straight away.
     const text = [
       'Hi Esthemax, I just sent an enquiry through your website.',
       '',
