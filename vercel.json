@@ -306,22 +306,42 @@
       "permanent": true
     },
     {
-      "source": "/product-category/hydrojelly-mask/:path*",
+      "source": "/product-category/hydrojelly-mask{/}?",
       "destination": "/hydrojelly-collection.html",
       "permanent": true
     },
     {
-      "source": "/product-category/serum/:path*",
+      "source": "/product-category/hydrojelly-mask/:path+",
+      "destination": "/hydrojelly-collection.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/serum{/}?",
       "destination": "/serums.html",
       "permanent": true
     },
     {
-      "source": "/product-category/ampoule/:path*",
+      "source": "/product-category/serum/:path+",
       "destination": "/serums.html",
       "permanent": true
     },
     {
-      "source": "/product-category/:path*",
+      "source": "/product-category/ampoule{/}?",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/ampoule/:path+",
+      "destination": "/serums.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category{/}?",
+      "destination": "/shop.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-category/:path+",
       "destination": "/shop.html",
       "permanent": true
     },
@@ -331,13 +351,23 @@
       "permanent": true
     },
     {
-      "source": "/esthemax-wholesale-program/:path*",
-      "destination": "/contact.html",
+      "source": "/esthemax-wholesale-program{/}?",
+      "destination": "/trade/",
+      "permanent": true
+    },
+    {
+      "source": "/esthemax-wholesale-program/:path+",
+      "destination": "/trade/",
       "permanent": true
     },
     {
       "source": "/request-for-wholesale-partner-program{/}?",
-      "destination": "/contact.html",
+      "destination": "/trade/",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale{/}?",
+      "destination": "/trade/",
       "permanent": true
     },
     {
@@ -356,22 +386,42 @@
       "permanent": true
     },
     {
-      "source": "/shop/:path*",
+      "source": "/shop{/}?",
       "destination": "/shop.html",
       "permanent": true
     },
     {
-      "source": "/md-shop/:path*",
+      "source": "/shop/:path+",
       "destination": "/shop.html",
       "permanent": true
     },
     {
-      "source": "/category/:path*",
+      "source": "/md-shop{/}?",
+      "destination": "/shop.html",
+      "permanent": true
+    },
+    {
+      "source": "/md-shop/:path+",
+      "destination": "/shop.html",
+      "permanent": true
+    },
+    {
+      "source": "/category{/}?",
       "destination": "/beauty-resource.html",
       "permanent": true
     },
     {
-      "source": "/blog/:path*",
+      "source": "/category/:path+",
+      "destination": "/beauty-resource.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog{/}?",
+      "destination": "/beauty-resource.html",
+      "permanent": true
+    },
+    {
+      "source": "/blog/:path+",
       "destination": "/beauty-resource.html",
       "permanent": true
     },
