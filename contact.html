@@ -281,7 +281,17 @@
     } catch (err) { /* still hand over to WhatsApp below */ }
 
     // 2. Hand the enquiry to WhatsApp so the team sees it straight away.
-    const text = `New website enquiry${product ? ' (' + product + ')' : ''}\n\n${msg}\n\nName: ${name}\nContact No.: ${fullTel || '-'}\nEmail: ${email}`;
+    const text = [
+      'Hi Esthemax, I just sent an enquiry through your website.',
+      '',
+      'Name: ' + name,
+      'Phone: ' + (fullTel || '-'),
+      'Email: ' + email,
+      product ? 'Product: ' + product : null,
+      '',
+      'Message:',
+      msg
+    ].filter(l => l !== null).join('\n');
     const wa = 'https://wa.me/6596938980?text=' + encodeURIComponent(text);
     const note = document.getElementById('sentNote');
     note.innerHTML = 'Thank you, we have your enquiry. To get a faster reply, <a href="' + wa + '" target="_blank" rel="noopener" data-lead-label="contact form">send it on WhatsApp too</a>.';
