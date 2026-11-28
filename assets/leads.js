@@ -4,7 +4,7 @@
    3. Every lead action (WhatsApp, call, email, contact form) is sent to GA4 as a
       "generate_lead" event with a lead_type, so you can count leads per channel. */
 (function () {
-  var GA_ID = ''; // e.g. 'G-ABC123XYZ'
+  var GA_ID = 'G-4D59FMWTMH'; // Esthemax Singapore - GA4
   var WHATSAPP = '6596938980';
 
   window.dataLayer = window.dataLayer || [];
