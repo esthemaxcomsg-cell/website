@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Esthemax | Formula</title>
+<link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
@@ -220,7 +221,16 @@
 
   const esc = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const cleanName = p.name.replace('[Set] ','').replace('[Sample Pack] ','Sample Pack, ');
-  document.title = `${cleanName} | Esthemax`;
+  document.title = `${cleanName} | Esthemax Professional Skincare`;
+  (function setSeoTags() {
+    const plain = (p.desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').replace(/\s+[\u2013\u2014]\s+/g, ' ').trim();
+    const kindLabel = kind === 'skincare' ? (p.category || 'professional skincare') : 'Hydrojelly mask';
+    let d = `Esthemax ${cleanName} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
+    if (d.length > 155) d = d.slice(0, 152).replace(/\s+\S*$/, '') + '...';
+    const set = (sel, make) => { let el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; };
+    set('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = d;
+    set('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href = 'https://www.esthemax.com.sg/product.html?id=' + encodeURIComponent(id);
+  })();
 
   const catName = kind === 'skincare' ? p.category : (kind === 'set' ? 'Hydrojelly Set' : 'Hydrojelly Mask');
   const CATPAGE = { 'Serum': 'serums.html', 'Innovation Cream': 'innovation-creams.html', 'Cleanser': 'cleansers.html', 'Enzyme Powder': 'cleansers.html', 'Toner & Emulsion': 'cleansers.html', 'Massage Cream': 'massage-body.html', 'Body Cream & Gel': 'massage-body.html', 'Sun': 'massage-body.html' };
