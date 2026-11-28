@@ -332,12 +332,17 @@
     },
     {
       "source": "/esthemax-wholesale-program/:path*",
-      "destination": "/contact.html",
+      "destination": "/trade/",
       "permanent": true
     },
     {
       "source": "/request-for-wholesale-partner-program{/}?",
-      "destination": "/contact.html",
+      "destination": "/trade/",
+      "permanent": true
+    },
+    {
+      "source": "/wholesale{/}?",
+      "destination": "/trade/",
       "permanent": true
     },
     {
