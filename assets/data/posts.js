@@ -1,4 +1,4 @@
-/* Beauty Resource posts. The site reads this file as a fallback; published posts come from Supabase via the CMS. */
+/* Pro Knowledge posts. The site reads this file as a fallback; published posts come from Supabase via the CMS. */
 window.EM_POSTS = [
   {
     "id": "how-hydrojelly-works",

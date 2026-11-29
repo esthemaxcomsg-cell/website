@@ -32,7 +32,7 @@ and blog data are loaded as scripts. Use the local server above.)
 | `beauty-resource.html` | Blog: articles, YouTube videos and downloadable PDF catalogs |
 | `about.html` | About |
 | `contact.html` | Contact form, details and map |
-| `admin/` | Admin tool for writing Beauty Resource posts (see below) |
+| `admin/` | Admin tool for writing Pro Knowledge posts (see below) |
 
 ## Editing content
 
@@ -42,7 +42,7 @@ Hydrojelly masks, the sets, and the 14 skincare products, each with its descript
 skin concerns, size and full ingredient list. Every product page and grid reads from it,
 so editing a description there updates it everywhere.
 
-### Blog posts (Beauty Resource)
+### Blog posts (Pro Knowledge)
 Posts live in **`assets/data/posts.js`**. To publish without touching code:
 
 1. Open `admin/` in a browser.
