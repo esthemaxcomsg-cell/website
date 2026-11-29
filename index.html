@@ -769,8 +769,8 @@
     <div class="pdrn-card" id="pdrnCard">
       <div class="pdrn-clip" id="pdrnClip">
       <img class="pdrn-poster" src="assets/banners/pdrn-scroll-poster.jpg" alt="" aria-hidden="true">
-      <video id="pdrnVideo" muted playsinline preload="auto" poster="assets/banners/pdrn-scroll-poster.jpg" aria-label="Pink Salmon DNA PDRN jelly flowing around the jar">
-        <source src="assets/banners/pdrn-scroll.mp4" type="video/mp4">
+      <video id="pdrnVideo" muted playsinline preload="none" poster="assets/banners/pdrn-scroll-poster.jpg" aria-label="Pink Salmon DNA PDRN jelly flowing around the jar">
+        <source src="assets/banners/pdrn-scroll.mp4?v=2" type="video/mp4">
       </video>
       <div class="pdrn-cap"><b>Salmon DNA PDRN</b><span>Hydrojelly Mask</span></div>
       </div>
@@ -1084,6 +1084,14 @@
     v.addEventListener('playing', () => clip.classList.add('playing'), { once: true });
     v.addEventListener('ended', () => { v.currentTime = Math.max(0, v.duration - 0.05); v.pause(); });
     v.addEventListener('loadedmetadata', () => { dur = v.duration || 5; });
+
+    // the film only downloads once the visitor starts scrolling towards it, so the first view of the page stays light
+    let loaded = false;
+    const loadFilm = () => { if (loaded) return; loaded = true; v.preload = 'auto'; v.load(); };
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadFilm(); io.disconnect(); } }, { rootMargin: '0px 0px 10% 0px' });
+      io.observe(track);
+    } else loadFilm();
 
     // ?pdrn=0..1 freezes the section at a given progress (handy for stills)
     const forced = parseFloat(new URLSearchParams(location.search).get('pdrn'));

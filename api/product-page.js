@@ -6,7 +6,7 @@
 const vm = require('vm');
 const fs = require('fs');
 const path = require('path');
-const { productSlug } = require('../assets/product-url.js');
+const { productSlug, productHref } = require('../assets/product-url.js');
 
 const SITE = 'https://www.esthemax.com.sg';
 const SB_URL = 'https://lusklnqutnqeuudtetep.supabase.co';
@@ -42,6 +42,21 @@ async function loadCatalog() {
   return { masks: ctx.window.EM.masks || [], skincare: ctx.window.EM.skincare || [] };
 }
 
+// Same wording as the browser version in product.html.
+const HOW_TO = {
+  mask: 'Mix 1\u00bd scoops of powder with 1 scoop of water, adjust the water amount to get your desired consistency. Mix quickly and spread evenly over the face and neck. After 15\u201320 minutes, peel off in one piece to remove.',
+  'Serum': 'Apply a few drops to cleansed skin and pat gently until fully absorbed. Follow with your treatment or moisturizer.',
+  'Innovation Cream': 'Apply evenly to cleansed skin, morning and evening, massaging gently until absorbed.',
+  'Cleanser': 'Massage onto damp skin in circular motions, then rinse thoroughly with warm water.',
+  'Enzyme Powder': 'Dispense a small amount into wet hands, work into a soft foam, massage over the face and rinse thoroughly.',
+  'Toner & Emulsion': 'After cleansing, apply to the skin with a cotton pad or fingertips and pat gently until absorbed.',
+  'Sun': 'Apply generously as the final step of your morning routine. Reapply as needed throughout the day.',
+  'Massage Cream': 'Massage for 15 to 20 minutes, then remove with wet towels.',
+  'Body Cream & Gel': 'Apply generously wherever the skin needs soothing and massage in until absorbed.'
+};
+const CATPAGE = { 'Serum': '/serums.html', 'Innovation Cream': '/innovation-creams.html', 'Cleanser': '/cleansers.html', 'Enzyme Powder': '/cleansers.html', 'Toner & Emulsion': '/cleansers.html', 'Massage Cream': '/massage-body.html', 'Body Cream & Gel': '/massage-body.html', 'Sun': '/massage-body.html' };
+const SUPPLY = 'Esthemax Singapore Pte Ltd is the official distributor of Esthemax professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.';
+
 function points(desc) {
   return String(desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').split(/\s+[\u2013\u2014]\s+/).map(s => s.trim()).filter(Boolean);
 }
@@ -68,7 +83,16 @@ module.exports = async (req, res) => {
     const url = SITE + '/products/' + slug;
     const title = kind === 'mask' ? `${name} Hydrojelly Mask | Esthemax Professional` : `${name} | Esthemax Professional Skincare`;
     const img = p.img ? SITE + '/' + String(p.img).replace(/^\//, '') : '';
-    const catPage = kind === 'mask' ? '/hydrojelly-collection.html' : '/shop.html';
+    const catPage = kind === 'mask' ? '/hydrojelly-collection.html' : (CATPAGE[p.category] || '/shop.html');
+    const fullName = kind === 'mask' ? `${name} Hydrojelly Mask` : name;
+    const size = kind === 'mask' ? '30 FL.OZ jar' : (p.size || '');
+    const howTo = kind === 'mask' ? HOW_TO.mask : (HOW_TO[p.category] || '');
+    const related = (kind === 'mask'
+      ? masks.filter(m => m.code !== p.code && (m.cats || []).some(c => (p.cats || []).includes(c)))
+      : skincare.filter(x => x.slug !== p.slug && x.category === p.category)
+    ).slice(0, 4);
+    const relFill = (kind === 'mask' ? masks.filter(m => m.code !== p.code) : skincare.filter(x => x.slug !== p.slug)).filter(x => !related.includes(x));
+    while (related.length < 4 && relFill.length) related.push(relFill.shift());
 
     const ld = [{
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
@@ -77,6 +101,18 @@ module.exports = async (req, res) => {
         { '@type': 'ListItem', position: 2, name: kind === 'mask' ? 'Hydrojelly' : 'Skincare', item: SITE + catPage },
         { '@type': 'ListItem', position: 3, name, item: url }
       ]
+    }, {
+      '@context': 'https://schema.org', '@type': 'Product',
+      name: fullName,
+      url,
+      sku: String(p.code || p.slug || ''),
+      ...(img ? { image: img } : {}),
+      description: plain.length > 500 ? plain.slice(0, 497).replace(/\s+\S*$/, '') + '...' : plain,
+      category: kind === 'mask' ? 'Professional Hydrojelly peel-off mask' : `Professional ${String(p.category || 'skincare').toLowerCase()}`,
+      brand: { '@type': 'Brand', name: 'Esthemax' },
+      audience: { '@type': 'BusinessAudience', name: 'Aesthetic clinics, medispas, spas and salons' },
+      ...(size ? { size } : {}),
+      seller: { '@type': 'Organization', name: 'Esthemax Singapore Pte Ltd', url: SITE + '/' }
     }];
 
     const head = [
@@ -95,14 +131,18 @@ module.exports = async (req, res) => {
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop.html">Collection</a> / <a href="${catPage}">${kind === 'mask' ? 'Hydrojelly' : 'Skincare'}</a> / ${esc(name)}</nav>
     <article>
       ${img ? `<img src="${esc(img)}" alt="Esthemax ${esc(name)} ${esc(kindLabel.toLowerCase())}" width="600" height="600">` : ''}
-      <h1>${esc(name)}</h1>
+      <h1>${esc(name)}${kind === 'mask' ? ' <span class="h1-kind">Hydrojelly Mask</span>' : ''}</h1>
       <p>${esc(kindLabel)} by Esthemax, supplied to aesthetic clinics, spas and salons in Singapore and Malaysia by Esthemax Singapore, the official distributor.</p>
       <h2>Full description</h2>
       ${pts.length > 1 ? '<ul>' + pts.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '<p>' + esc(pts[0] || '') + '</p>'}
       ${p.concerns ? `<h2>Skin concerns</h2><p>${esc(p.concerns)}</p>` : ''}
-      ${p.size ? `<h2>Size</h2><p>${esc(p.size)}</p>` : ''}
+      ${howTo ? `<h2>How to use</h2><p>${esc(howTo)}</p>` : ''}
+      ${size ? `<h2>Size</h2><p>${esc(size)}</p>` : ''}
       ${p.ingredients ? `<h2>Full ingredient list</h2><p>${esc(p.ingredients)}</p>` : ''}
+      <h2>Supply in Singapore and Malaysia</h2>
+      <p>${esc(SUPPLY)}</p>
       <p><a href="/contact.html?product=${encodeURIComponent(name)}">Enquire about ${esc(name)}</a> or WhatsApp +65 9693 8980 for trade pricing.</p>
+      ${related.length ? `<h2>Related products</h2><ul>${related.map(r => `<li><a href="${productHref(r)}">${esc(String(r.name).replace('[Set] ', ''))}${r.code && !r.slug ? ' Hydrojelly Mask' : ''}</a></li>`).join('')}</ul>` : ''}
     </article>`;
 
     let html = read('product.html');
