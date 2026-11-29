@@ -42,7 +42,7 @@ async function loadCatalog() {
 // Same card markup as each page's own script, so nothing shifts when it redraws.
 const skincareCard = i => `
     <article class="pcard">
-      <a class="media" href="${productHref(i)}"><img src="${esc(i.img)}" alt="Esthemax ${esc(i.name)}" loading="lazy"></a>
+      <a class="media" href="${productHref(i)}"><img src="${esc(i.img)}" alt="ESTHEMAX ${esc(i.name)}" loading="lazy"></a>
       <div class="body">
         <h3><a href="${productHref(i)}">${esc(i.name)}</a></h3>
         <div class="code">${esc(i.category)} · No. ${esc(i.code)}</div>

@@ -55,7 +55,7 @@ const HOW_TO = {
   'Body Cream & Gel': 'Apply generously wherever the skin needs soothing and massage in until absorbed.'
 };
 const CATPAGE = { 'Serum': '/serums.html', 'Innovation Cream': '/innovation-creams.html', 'Cleanser': '/cleansers.html', 'Enzyme Powder': '/cleansers.html', 'Toner & Emulsion': '/cleansers.html', 'Massage Cream': '/massage-body.html', 'Body Cream & Gel': '/massage-body.html', 'Sun': '/massage-body.html' };
-const SUPPLY = 'Esthemax Singapore Pte Ltd is the official distributor of Esthemax professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.';
+const SUPPLY = 'ESTHEMAX Singapore Pte Ltd is the official distributor of ESTHEMAX professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.';
 
 function points(desc) {
   return String(desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').split(/\s+[\u2013\u2014]\s+/).map(s => s.trim()).filter(Boolean);
@@ -70,7 +70,7 @@ module.exports = async (req, res) => {
     if (!p) {
       res.statusCode = 404;
       res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.end('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Product not found | Esthemax</title><p>Product not found. <a href="/hydrojelly-collection.html">See the collection</a>.</p>');
+      return res.end('<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>Product not found | ESTHEMAX</title><p>Product not found. <a href="/hydrojelly-collection.html">See the collection</a>.</p>');
     }
 
     const id = kind === 'mask' ? p.code : p.slug;
@@ -78,10 +78,10 @@ module.exports = async (req, res) => {
     const kindLabel = kind === 'mask' ? 'Hydrojelly Mask' : (p.category || 'Professional Skincare');
     const pts = points(p.desc);
     const plain = pts.join(' ');
-    let desc = `Esthemax ${name} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
+    let desc = `ESTHEMAX ${name} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
     if (desc.length > 155) desc = desc.slice(0, 152).replace(/\s+\S*$/, '') + '...';
     const url = SITE + '/products/' + slug;
-    const title = kind === 'mask' ? `${name} Hydrojelly Mask | Esthemax Professional` : `${name} | Esthemax Professional Skincare`;
+    const title = kind === 'mask' ? `${name} Hydrojelly Mask | ESTHEMAX Professional` : `${name} | ESTHEMAX Professional Skincare`;
     const img = p.img ? SITE + '/' + String(p.img).replace(/^\//, '') : '';
     const catPage = kind === 'mask' ? '/hydrojelly-collection.html' : (CATPAGE[p.category] || '/shop.html');
     const fullName = kind === 'mask' ? `${name} Hydrojelly Mask` : name;
@@ -109,10 +109,10 @@ module.exports = async (req, res) => {
       ...(img ? { image: img } : {}),
       description: plain.length > 500 ? plain.slice(0, 497).replace(/\s+\S*$/, '') + '...' : plain,
       category: kind === 'mask' ? 'Professional Hydrojelly peel-off mask' : `Professional ${String(p.category || 'skincare').toLowerCase()}`,
-      brand: { '@type': 'Brand', name: 'Esthemax' },
+      brand: { '@type': 'Brand', name: 'ESTHEMAX' },
       audience: { '@type': 'BusinessAudience', name: 'Aesthetic clinics, medispas, spas and salons' },
       ...(size ? { size } : {}),
-      seller: { '@type': 'Organization', name: 'Esthemax Singapore Pte Ltd', url: SITE + '/' }
+      seller: { '@type': 'Organization', name: 'ESTHEMAX Singapore Pte Ltd', url: SITE + '/' }
     }];
 
     const head = [
@@ -130,9 +130,9 @@ module.exports = async (req, res) => {
     const body = `
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/shop.html">Collection</a> / <a href="${catPage}">${kind === 'mask' ? 'Hydrojelly' : 'Skincare'}</a> / ${esc(name)}</nav>
     <article>
-      ${img ? `<img src="${esc(img)}" alt="Esthemax ${esc(name)} ${esc(kindLabel.toLowerCase())}" width="600" height="600">` : ''}
+      ${img ? `<img src="${esc(img)}" alt="ESTHEMAX ${esc(name)} ${esc(kindLabel.toLowerCase())}" width="600" height="600">` : ''}
       <h1>${esc(name)}${kind === 'mask' ? ' <span class="h1-kind">Hydrojelly Mask</span>' : ''}</h1>
-      <p>${esc(kindLabel)} by Esthemax, supplied to aesthetic clinics, spas and salons in Singapore and Malaysia by Esthemax Singapore, the official distributor.</p>
+      <p>${esc(kindLabel)} by ESTHEMAX, supplied to aesthetic clinics, spas and salons in Singapore and Malaysia by ESTHEMAX Singapore, the official distributor.</p>
       <h2>Full description</h2>
       ${pts.length > 1 ? '<ul>' + pts.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '<p>' + esc(pts[0] || '') + '</p>'}
       ${p.concerns ? `<h2>Skin concerns</h2><p>${esc(p.concerns)}</p>` : ''}
