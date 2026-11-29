@@ -77,6 +77,8 @@ RELATED = {
     'guide': ('best-hydrojelly-masks/', 'Best Hydrojelly masks in Singapore (and Malaysia)'),
     'howto': ('guides/how-to-use-jelly-mask/', 'How to use a jelly mask: step by step'),
     'whymask': ('guides/why-mask-after-facial/', 'Why a mask after a facial matters'),
+    'supplier': ('guides/hydrojelly-mask-supplier-singapore/', 'How to choose a Hydrojelly mask supplier in Singapore'),
+    'korean': ('guides/korean-facial-singapore/', 'Korean facial in Singapore'),
 }
 
 
@@ -471,6 +473,108 @@ PAGES.append(dict(
     ) + sec('Questions spas and clinics ask', faq_block(whymask_faqs)) + related(['guide', 'hydrating', 'sensitive', 'training']) + cta(
         'Upgrade the mask step in your facials', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia too.',
         "Hi ESTHEMAX, I read your article on why the mask after a facial matters and would like trade pricing and samples.", 'why mask after facial article'),
+))
+
+# 16. Blog article, week of 30 Nov 2026 (cycle week 1, B2B post, Tue 1 Dec).
+# Keyword: "hydrojelly mask supplier singapore" (Google SG: volume under 10/mo, no KD yet;
+# SERP 29 Nov is weak: marketplaces, a Kompass listing and a map pack, no supplier guide).
+supplier_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=hydrojelly-mask-supplier-singapore'
+supplier_faqs = [
+    ('Who is the official ESTHEMAX Hydrojelly mask supplier in Singapore?', 'ESTHEMAX Singapore Pte Ltd, at 2 Jurong East Street 21, #04-13A IMM Building, Singapore 609601. It has been the official ESTHEMAX distributor for Singapore and Malaysia since 2020.'),
+    ('Why buy Hydrojelly masks from the official distributor instead of a marketplace?', 'Stock from the official distributor comes straight from ESTHEMAX, with local support, samples and training. With marketplace listings you usually cannot check where the stock came from, how it was stored in our humid climate, or how old it is.'),
+    ('Can I get samples before I order?', 'Yes. Samples are available on request for clinics, spas and salons, so your therapists can try a formula before you stock it.'),
+    ('What is the minimum order and how much do Hydrojelly masks cost for spas?', 'Trade pricing, minimum order and delivery details are sent with our trade price list. Contact us on WhatsApp +65 9693 8980 or enquiry@esthemax.com.sg with your business name.'),
+    ('Do you supply Hydrojelly masks to Malaysia?', 'Yes. ESTHEMAX Singapore supplies clinics, spas and salons in both West and East Malaysia, including Sabah and Sarawak, from our Singapore office.'),
+]
+PAGES.append(dict(
+    path='guides/hydrojelly-mask-supplier-singapore/',
+    title='Hydrojelly Mask Supplier Singapore: How to Choose | ESTHEMAX',
+    desc='How Singapore spas and clinics choose a Hydrojelly mask supplier: genuine stock, samples, training, local support. From the official ESTHEMAX distributor.',
+    eyebrow='Guide for spas and clinics · Singapore',
+    h1='How to choose a Hydrojelly mask supplier in Singapore',
+    intro='Choose the official distributor. In Singapore that is ESTHEMAX Singapore Pte Ltd at IMM Building, Jurong East, which has supplied the original ESTHEMAX Hydrojelly mask to clinics, spas and salons since 2020, with genuine stock, samples, training and local support. Here is the checklist we suggest any treatment room uses before choosing a mask supplier.',
+    image='assets/banners/wholesale-jars.jpg', alt='ESTHEMAX Hydrojelly mask jars for professional treatment rooms',
+    crumb='How to choose a Hydrojelly mask supplier in Singapore', kind='Article', faqs=supplier_faqs,
+    body=sec('Why your mask supplier matters', '<p>The mask is the step clients feel and remember most, and it is often the step that turns a facial into a rebooking (see <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>). If a jar runs out in the middle of the festive rush, a batch sets unevenly, or your team is unsure how to mix it, the whole facial suffers. A good supplier protects the result your clients pay for.</p>'
+    ) + sec('A 7-point checklist for choosing a Hydrojelly mask supplier', ol([
+        '<strong>Is it the official distributor?</strong> Ask the supplier to confirm they buy directly from the brand. ESTHEMAX Singapore Pte Ltd is the official ESTHEMAX distributor for Singapore and Malaysia.',
+        '<strong>Is it the original formula?</strong> ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes. It is made in California from refined algae, electrolytes and organic active ingredients, and activated with water alone.',
+        '<strong>Can you trace the stock?</strong> Jelly mask powder should be stored cool and dry, which matters in Singapore\'s humidity. Buy from a supplier who keeps stock locally and can tell you where it came from.',
+        '<strong>Is the range wide enough?</strong> One mask does not suit every client. ESTHEMAX Hydrojelly comes in 38 formulas, from hydration and calming to brightening and a more youthful look.',
+        '<strong>Can you try before you buy?</strong> A professional supplier sends samples so your therapists can test texture, setting time and lift-off in your own treatment room.',
+        '<strong>Is there training and local support?</strong> Ask who will show your team the water ratio, application and removal, and who answers when you have a question. We offer <a href="training/">training on request</a> and reply on WhatsApp.',
+        '<strong>Are the products made to recognised standards?</strong> ESTHEMAX Hydrojelly is compliant with the EU Cosmetics Regulation and registered on the EU CPNP portal. As with any cosmetic, the supplier is also responsible for local notification with HSA in Singapore (and NPRA in Malaysia), so ask about it.',
+    ])) + sec('Official distributor or marketplace seller?', '<p>Professional jelly masks also appear on online marketplaces. Some listings may be genuine, but a buyer usually cannot check the source, storage, age or batch of the powder, and there is no training or after-sales support. For a treatment room that relies on the same result every day, buying from the official distributor is the safer choice.</p>' + ul([
+        '<strong>Official distributor:</strong> genuine stock from the brand, samples on request, training, trade pricing and a local team at IMM Building.',
+        '<strong>Unverified seller:</strong> unknown source and storage, no trade support, and no help if a batch does not perform.',
+    ])) + sec('Why spas choose ESTHEMAX Singapore as their Hydrojelly supplier', ul([
+        '<strong>The No. 1 Hydrojelly mask in Singapore and Malaysia.</strong> The original Hydrojelly, supplied here by its official distributor since 2020. ESTHEMAX is sold in 78 countries.',
+        '<strong>38 formulas</strong>, including favourites such as ' + mask('Hyaluronic Acid') + ', ' + mask('Blue Glacier Cryo') + ', ' + mask('Cica Complexion Care') + ' and ' + mask('Salmon DNA PDRN') + '.',
+        '<strong>A full treatment-room range</strong>: <a href="serums.html">serums and ampoules</a>, <a href="cleansers.html">cleansers, peeling gel and toners</a>, creams and body care.',
+        '<strong>Samples, trade pricing and training on request</strong>, with a reply on our trade price list within two business days.',
+        '<strong>Singapore first, Malaysia too.</strong> We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia from our Singapore office.',
+    ]) + '<p>Compare formulas by treatment goal in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or browse the full <a href="hydrojelly-collection.html">Hydrojelly collection</a>. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
+    ) + sec('Plan ahead for the festive season', '<p>December and the run-up to Chinese New Year (6 and 7 February 2027) are the busiest months for facials in Singapore. Check your mask stock early and tell us which facials you plan to run, so we can confirm stock and delivery with you in good time.</p>'
+    ) + sec('How to open a trade account', ol([
+        'Send us your business name and the products you are interested in, on WhatsApp +65 9693 8980, by email to enquiry@esthemax.com.sg or through our <a href="' + supplier_utm + '">trade page</a>.',
+        'We send our trade price list within two business days, with minimum order and delivery details. Samples are available on request.',
+        'We confirm your order and delivery with you directly.',
+    ])) + sec('Questions trade buyers ask', faq_block(supplier_faqs)) + related(['guide', 'whymask', 'training', 'laser']) + cta(
+        'Talk to the official ESTHEMAX distributor', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. Or <a href="' + supplier_utm + '">open a trade account</a>.',
+        "Hi ESTHEMAX, I read your guide on choosing a Hydrojelly mask supplier and would like trade pricing and samples.", 'hydrojelly supplier guide'),
+))
+
+# 17. Blog article, week of 30 Nov 2026 (cycle week 1, consumer post, Thu 3 Dec).
+# Planned keyword "hydrating facial singapore" is already owned by /skin-concerns/hydrating-facial/,
+# so this week uses the next best unowned Singapore facial keyword: "korean facial singapore"
+# (Google SG 320/mo, KD 10, esthemax.com.sg not ranking, 29 Nov 2026).
+korean_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=korean-facial-singapore'
+korean_faqs = [
+    ('What is a Korean facial?', 'A Korean facial is a multi-step facial built around gentle cleansing, layers of hydration and a cooling mask, aiming for a dewy, glowing look rather than a stripped or red finish. Many Korean-style facials end with a modelling (jelly) mask that sets and peels off in one piece.'),
+    ('What is the difference between a Korean facial and a regular facial?', 'A regular facial often focuses on cleansing and extractions. A Korean facial puts more weight on layering hydrating products, gentle massage and a modelling mask, so skin leaves feeling hydrated and looking fresh and radiant.'),
+    ('How often should I get a Korean facial?', 'Many spas suggest a facial every three to four weeks, but your therapist will recommend a rhythm that suits your skin, budget and the season.'),
+    ('Is a jelly mask part of a Korean facial?', 'Often, yes. Modelling or jelly masks are a familiar step in Korean-style facials. ESTHEMAX Hydrojelly is a professional jelly mask with added electrolytes, made by a company that began as COKO Cosmetics in Korea in 1985.'),
+    ('Where can I get a Korean-style facial with ESTHEMAX Hydrojelly in Singapore?', 'ESTHEMAX facials are offered by partner clinics, spas and salons island-wide in Singapore. WhatsApp +65 9693 8980 with your area or nearest MRT station and we will suggest a partner near you.'),
+]
+PAGES.append(dict(
+    path='guides/korean-facial-singapore/',
+    title='Korean Facial Singapore: Steps &amp; the Jelly Mask | ESTHEMAX',
+    desc='What a Korean facial in Singapore involves, how it differs from a regular facial, and why the jelly mask step matters. Find an ESTHEMAX partner spa.',
+    eyebrow='Facial guide · Singapore',
+    h1='Korean facial in Singapore: what it involves and why the jelly mask matters',
+    intro='A Korean facial is a gentle, multi-step facial that layers hydration and finishes with a cooling mask, for skin that feels hydrated and looks dewy and radiant. In many Korean-style facials that mask is a jelly (modelling) mask, and in partner spas across Singapore it is ESTHEMAX Hydrojelly.',
+    image='assets/banners/hero-lady-bg.jpg', alt='Woman peeling off a pink ESTHEMAX Hydrojelly mask in one piece',
+    crumb='Korean facial in Singapore', kind='Article', faqs=korean_faqs,
+    body=sec('What makes a facial "Korean"', '<p>Korean skincare is known for gentle steps and lots of hydration, and Korean-style facials follow the same idea. Instead of harsh scrubs or a long list of extractions, the therapist builds the facial in thin layers: cleanse, prep, hydrate, massage and mask. The goal is the dewy, "glass skin" look, with skin that feels soft and comfortable when you leave.</p>' + ul([
+        '<strong>Gentle cleansing</strong>, often a double cleanse.',
+        '<strong>Layered hydration</strong>: toner, essence, serum or ampoule.',
+        '<strong>Relaxing massage</strong> to help products absorb and to leave the face looking refreshed.',
+        '<strong>A cooling modelling mask</strong> that seals everything in.',
+    ])) + sec('Korean facial vs a regular facial', ul([
+        '<strong>Focus:</strong> a regular facial often centres on deep cleansing and extractions; a Korean facial centres on hydration and glow.',
+        '<strong>Feel:</strong> Korean-style facials are designed to feel gentle and relaxing, with little redness afterwards.',
+        '<strong>The finish:</strong> many end with a jelly or modelling mask that sets on the skin and lifts off in one piece.',
+    ]) + '<p>Both can be right for you. If your skin feels dry or tight in air-conditioning, or looks dull after a busy month, a hydration-led Korean-style facial is a good place to start. See also our <a href="skin-concerns/hydrating-facial/">hydrating facial</a> guide.</p>'
+    ) + sec('A typical Korean facial, step by step', ol([
+        '<strong>Skin check and cleanse.</strong> The therapist looks at your skin and removes make-up and sunscreen gently.',
+        '<strong>Exfoliation</strong>, light and suited to your skin, for example with an enzyme powder.',
+        '<strong>Extractions, if needed</strong>, kept gentle.',
+        '<strong>Toner and serum or ampoule</strong> chosen for your skin, such as a hyaluronic acid serum for hydration.',
+        '<strong>Facial massage</strong> to relax the face and help the serum absorb.',
+        '<strong>Jelly mask.</strong> A Hydrojelly mask is mixed fresh, smoothed over the serum and left for at least 15 minutes, then peeled off in one piece.',
+        '<strong>Moisturiser and SPF</strong> to finish, so skin stays comfortable outdoors in Singapore\'s sun.',
+    ])) + sec('Why the jelly mask is the highlight', '<p>For many clients the jelly mask is the best part: cool, quiet and satisfying to peel off. It also does real work in the facial. As ESTHEMAX Hydrojelly sets, it forms a seal over the serum underneath, so the skin feels hydrated, calm and comfortable, and looks fresh and radiant when the mask comes off.</p>' + ul([
+        mask('Hyaluronic Acid') + ': for skin that feels dry or tight',
+        mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel',
+        mask('Cica Complexion Care') + ': for sensitive-feeling skin',
+        mask('Egyptian Rose') + ': a soft, comforting finish',
+    ]) + '<p>See all 38 formulas in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>, or how spas choose them in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('Where ESTHEMAX comes from', '<p>ESTHEMAX began as COKO Cosmetics in Korea in 1985 and launched ESTHEMAX in 1995. The Hydrojelly range is made by ESTHEMAX USA in California and is sold in 78 countries. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and it is the No. 1 Hydrojelly mask in Singapore and Malaysia, supplied by its official distributor since 2020.</p>'
+    ) + sec('Where to get a Korean-style facial with ESTHEMAX in Singapore', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and the facial you want, and we will suggest a partner close to you.</p>'
+    ) + sec('Questions clients ask', faq_block(korean_faqs)) + related(['partners', 'hydrating', 'whymask', 'sensitive']) + sec(
+        'Run a spa or salon?', '<p>Offer the jelly mask step your clients look for. <a href="' + korean_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Find a partner near you', 'Tell us your area in Singapore and the facial you are looking for, and we will suggest a partner clinic, spa or salon that uses ESTHEMAX Hydrojelly.',
+        "Hi ESTHEMAX, I'd like a Korean-style facial with a Hydrojelly mask. Which partner is near me?", 'korean facial article'),
 ))
 
 # ---------------------------------------------------------------------------
