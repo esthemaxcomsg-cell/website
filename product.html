@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Esthemax | Formula</title>
+<title>ESTHEMAX | Formula</title>
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -163,12 +163,12 @@
 
 <header class="site-header">
   <div class="header-in">
-    <a href="index.html" aria-label="Esthemax home"><img src="assets/logo-esthemax.png" alt="esthemax professional" style="height:24px; width:auto; display:block;"></a>
+    <a href="index.html" aria-label="ESTHEMAX home"><img src="assets/logo-esthemax.png" alt="ESTHEMAX professional" style="height:24px; width:auto; display:block;"></a>
     <nav class="main-nav">
       <a href="shop.html">Collection</a>
     <a href="/shops/">Shop</a>
     <div class="nav-dd"><a href="/find-an-esthemax-facial/">Facials</a><div class="nav-dd-menu">
-        <a href="/find-an-esthemax-facial/">Where to get an Esthemax facial</a>
+        <a href="/find-an-esthemax-facial/">Where to get a facial treatment with ESTHEMAX hydrojelly mask</a>
         <span class="nav-dd-label">By skin concern</span>
         <a href="/skin-concerns/hydrating-facial/">Hydrating facial</a>
         <a href="/skin-concerns/brightening-facial/">Brightening facial</a>
@@ -196,7 +196,7 @@
   <div class="footer-in">
     <div class="footer-grid">
       <div class="footer-contact">
-        <a href="index.html"><img src="assets/logo-esthemax.png" alt="esthemax professional" style="height:24px; width:auto; display:block;"></a>
+        <a href="index.html"><img src="assets/logo-esthemax.png" alt="ESTHEMAX professional" style="height:24px; width:auto; display:block;"></a>
         <p>2 Jurong East Street 21, #04-13A IMM Building, Singapore 609601<br>(+65) 9693 8980<br>enquiry@esthemax.com.sg</p>
       </div>
       <div>
@@ -214,12 +214,12 @@
           <li><a href="contact.html">Contact Us</a></li>
           <li><a href="trade/">Trade Accounts</a></li>
           <li><a href="faq/">FAQ</a></li>
-          <li><a href="my/">Esthemax Malaysia</a></li>
+          <li><a href="my/">ESTHEMAX Malaysia</a></li>
         </ul>
       </div>
     </div>
     <div class="footer-base">
-      <p>&copy; 2026 Esthemax Singapore. All rights reserved.</p>
+      <p>&copy; 2026 ESTHEMAX Singapore. All rights reserved.</p>
     </div>
   </div>
 </footer>
@@ -241,11 +241,11 @@
 
   const esc = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const cleanName = p.name.replace('[Set] ','').replace('[Sample Pack] ','Sample Pack, ');
-  document.title = kind === 'mask' ? `${cleanName} Hydrojelly Mask | Esthemax Professional` : `${cleanName} | Esthemax Professional Skincare`;
+  document.title = kind === 'mask' ? `${cleanName} Hydrojelly Mask | ESTHEMAX Professional` : `${cleanName} | ESTHEMAX Professional Skincare`;
   (function setSeoTags() {
     const plain = (p.desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').replace(/\s+[\u2013\u2014]\s+/g, ' ').trim();
     const kindLabel = kind === 'skincare' ? (p.category || 'professional skincare') : 'Hydrojelly mask';
-    let d = `Esthemax ${cleanName} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
+    let d = `ESTHEMAX ${cleanName} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
     if (d.length > 155) d = d.slice(0, 152).replace(/\s+\S*$/, '') + '...';
     const set = (sel, make) => { let el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; };
     set('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = d;
@@ -317,7 +317,7 @@
     ['Benefits', p.concerns ? 'Targets ' + p.concerns.replace(/\.$/, '').toLowerCase() + '.' : ''],
     ['How to Use', howTo],
     ['Full Ingredient List', p.ingredients || ''],
-    ['Supply in Singapore & Malaysia', 'Esthemax Singapore Pte Ltd is the official distributor of Esthemax professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.']
+    ['Supply in Singapore & Malaysia', 'ESTHEMAX Singapore Pte Ltd is the official distributor of ESTHEMAX professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.']
   ].filter(a => a[1]);
 
   document.getElementById('bands').innerHTML = `

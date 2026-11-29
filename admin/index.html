@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="robots" content="noindex, nofollow">
-<title>Esthemax CMS</title>
+<title>ESTHEMAX CMS</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -126,7 +126,7 @@
 
 <div class="gate" id="gate">
   <div class="gate-card">
-    <h1>Esthemax CMS</h1>
+    <h1>ESTHEMAX CMS</h1>
     <p>Sign in to manage products and blog posts.</p>
     <input id="email" type="email" placeholder="Email" autocomplete="username" style="margin-bottom:10px">
     <input id="pw" type="password" placeholder="Password" autocomplete="current-password">
@@ -137,7 +137,7 @@
 
 <div class="top">
   <div class="top-in">
-    <a class="brand-cms" href="index.html">esthemax <span>Content Manager</span></a>
+    <a class="brand-cms" href="index.html">ESTHEMAX <span>Content Manager</span></a>
     <div class="grow"></div>
     <div class="meter" title="Space used by unpublished drafts and photos in this browser">Draft space <i><b id="meterBar" style="width:0%"></b></i><span id="meterTxt">0%</span></div>
     <button class="btn ghost tiny" id="resetBtn">Discard draft</button>
@@ -199,6 +199,14 @@
 <script>
 /* Real login: staff accounts live in Supabase (Authentication > Users). */
 const sb = supabase.createClient(window.EM_SB.url, window.EM_SB.key);
+/* HQ brand rule: ESTHEMAX in full caps (or all lowercase), never "Esthemax".
+   Fixes any CMS text typed the old way; URLs, emails and file names are left alone. */
+function brand(v) {
+  if (typeof v === 'string') return v.replace(/%20Esthemax/g, '%20ESTHEMAX').replace(/(^|[^\w\/.@-])Esthemax(?![\w\/@-])/g, '$1ESTHEMAX');
+  if (Array.isArray(v)) return v.map(brand);
+  if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = brand(v[k]); return o; }
+  return v;
+}
 async function tryLogin() {
   const err = document.getElementById('pwErr');
   err.textContent = 'Signing in...';
@@ -884,7 +892,7 @@ $('#publishBtn').onclick = async () => {
   if (!confirm('Publish all changes to the live website now?')) return;
   btn.disabled = true; btn.textContent = 'Publishing...';
   try {
-    const out = clone(DATA);
+    const out = brand(clone(DATA));
     for (const p of out.masks) p.img = await upload(p.img, 'mask-' + slugify(p.code));
     for (const p of out.sets) p.img = await upload(p.img, 'set-' + slugify(p.code));
     for (const p of out.skincare) p.img = await upload(p.img, 'skincare-' + slugify(p.slug));

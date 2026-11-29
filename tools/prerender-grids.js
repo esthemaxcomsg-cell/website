@@ -21,6 +21,15 @@ function loadFile(rel) {
   return ctx.window;
 }
 
+/* HQ brand rule: ESTHEMAX in full caps (or all lowercase), never "Esthemax".
+   Fixes any CMS text typed the old way; URLs, emails and file names are left alone. */
+function brand(v) {
+  if (typeof v === 'string') return v.replace(/%20Esthemax/g, '%20ESTHEMAX').replace(/(^|[^\w\/.@-])Esthemax(?![\w\/@-])/g, '$1ESTHEMAX');
+  if (Array.isArray(v)) return v.map(brand);
+  if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = brand(v[k]); return o; }
+  return v;
+}
+
 async function loadCatalog() {
   try {
     const cfg = loadFile('assets/data/supabase-config.js').EM_SB;
@@ -29,8 +38,8 @@ async function loadCatalog() {
     });
     if (r.ok) {
       const rows = await r.json();
-      const masks = rows.filter(x => x.kind === 'mask').map(x => x.data);
-      const skincare = rows.filter(x => x.kind === 'skincare').map(x => x.data);
+      const masks = rows.filter(x => x.kind === 'mask').map(x => brand(x.data));
+      const skincare = rows.filter(x => x.kind === 'skincare').map(x => brand(x.data));
       if (masks.length && skincare.length) { console.log('Using live CMS data'); return { masks, skincare }; }
     }
   } catch (e) { /* fall back to the shipped file */ }
@@ -42,7 +51,7 @@ async function loadCatalog() {
 // Same card markup as each page's own script, so nothing shifts when it redraws.
 const skincareCard = i => `
     <article class="pcard">
-      <a class="media" href="${productHref(i)}"><img src="${esc(i.img)}" alt="Esthemax ${esc(i.name)}" loading="lazy"></a>
+      <a class="media" href="${productHref(i)}"><img src="${esc(i.img)}" alt="ESTHEMAX ${esc(i.name)}" loading="lazy"></a>
       <div class="body">
         <h3><a href="${productHref(i)}">${esc(i.name)}</a></h3>
         <div class="code">${esc(i.category)} · No. ${esc(i.code)}</div>

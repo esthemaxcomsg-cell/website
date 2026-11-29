@@ -9,10 +9,18 @@
   var url = cfg.url + '/rest/v1/content?select=kind,id,ord,data&order=ord.asc,id.asc';
   var headers = { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key };
 
+  /* HQ brand rule: ESTHEMAX in full caps (or all lowercase), never "Esthemax".
+     Fixes any CMS text typed the old way; URLs, emails and file names are left alone. */
+  function brand(v) {
+    if (typeof v === 'string') return v.replace(/%20Esthemax/g, '%20ESTHEMAX').replace(/(^|[^\w\/.@-])Esthemax(?![\w\/@-])/g, '$1ESTHEMAX');
+    if (Array.isArray(v)) return v.map(brand);
+    if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = brand(v[k]); return o; }
+    return v;
+  }
   function apply(rows) {
     if (!Array.isArray(rows) || !rows.length) return false;
     var by = {};
-    rows.forEach(function (r) { (by[r.kind] = by[r.kind] || []).push(r.data); });
+    rows.forEach(function (r) { (by[r.kind] = by[r.kind] || []).push(brand(r.data)); });
     var old = window.EM || {};
     window.EM = {
       masks: by.mask || [], sets: [], skincare: by.skincare || [],
