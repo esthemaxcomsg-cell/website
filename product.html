@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-SG">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -185,6 +185,7 @@
         <a href="/training/">Professional training</a>
       </div></div>
       <a href="about.html">About</a>
+      <a href="/trade/">Trade</a>
       <a href="contact.html">Contact</a>
     </nav>
   </div>
@@ -213,7 +214,7 @@
           <li><a href="about.html">About Us</a></li>
           <li><a href="beauty-resource.html">Pro Knowledge</a></li>
           <li><a href="contact.html">Contact Us</a></li>
-          <li><a href="trade/">Trade Accounts</a></li>
+          <li><a href="trade/">Trade Accounts Singapore</a></li>
           <li><a href="faq/">FAQ</a></li>
           <li><a href="my/">ESTHEMAX Malaysia</a></li>
         </ul>
@@ -242,7 +243,7 @@
 
   const esc = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const cleanName = p.name.replace('[Set] ','').replace('[Sample Pack] ','Sample Pack, ');
-  document.title = kind === 'mask' ? `${cleanName} Hydrojelly Mask | ESTHEMAX Professional` : `${cleanName} | ESTHEMAX Professional Skincare`;
+  document.title = kind === 'mask' ? `${cleanName} Hydrojelly Mask | ESTHEMAX Singapore` : `${cleanName} | ESTHEMAX Singapore Professional Skincare`;
   (function setSeoTags() {
     const plain = (p.desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').replace(/\s+[\u2013\u2014]\s+/g, ' ').trim();
     const kindLabel = kind === 'skincare' ? (p.category || 'professional skincare') : 'Hydrojelly mask';
@@ -318,7 +319,7 @@
     ['Benefits', p.concerns ? 'Targets ' + p.concerns.replace(/\.$/, '').toLowerCase() + '.' : ''],
     ['How to Use', howTo],
     ['Full Ingredient List', p.ingredients || ''],
-    ['Supply in Singapore & Malaysia', 'ESTHEMAX Singapore Pte Ltd is the official distributor of ESTHEMAX professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.']
+    ['Supply in Singapore (and Malaysia)', 'ESTHEMAX Singapore Pte Ltd is the official distributor of ESTHEMAX professional skincare in Singapore, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons island-wide from IMM Building, Jurong East. We also supply both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.']
   ].filter(a => a[1]);
 
   document.getElementById('bands').innerHTML = `

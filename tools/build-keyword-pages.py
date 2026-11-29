@@ -74,7 +74,7 @@ RELATED = {
     'tone': ('skin-concerns/uneven-skin-tone-facial/', 'Facial for an even-looking skin tone'),
     'sensitive': ('skin-concerns/sensitive-skin-facial/', 'Facial for sensitive skin'),
     'training': ('training/', 'Professional facial training'),
-    'guide': ('best-hydrojelly-masks/', 'Best Hydrojelly masks in Singapore and Malaysia'),
+    'guide': ('best-hydrojelly-masks/', 'Best Hydrojelly masks in Singapore (and Malaysia)'),
     'howto': ('guides/how-to-use-jelly-mask/', 'How to use a jelly mask: step by step'),
     'whymask': ('guides/why-mask-after-facial/', 'Why a mask after a facial matters'),
 }
@@ -85,10 +85,10 @@ def related(keys):
     return sec('Related guides', f'<ul>{links}</ul>')
 
 
-FIND_FACIAL = ('<p>ESTHEMAX facials are offered by partner clinics, spas and salons across Singapore and Malaysia. '
+FIND_FACIAL = ('<p>ESTHEMAX facials are offered by partner clinics, spas and salons island-wide in Singapore, with partners across Malaysia too. '
                '<a href="find-an-esthemax-facial/">Ask us for a partner near you</a>.</p>')
-FOR_SPAS = ('<p>Run a clinic, spa or salon? <a href="trade/">Open a trade account</a> in Singapore or '
-            '<a href="my/">order from Malaysia</a> for trade pricing and samples.</p>')
+FOR_SPAS = ('<p>Run a clinic, spa or salon in Singapore? <a href="trade/">Open a Singapore trade account</a> for trade pricing and samples. '
+            'In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>')
 
 # ---------------------------------------------------------------------------
 # Page content
@@ -159,9 +159,9 @@ laser_faqs = [
 ]
 PAGES.append(dict(
     path='guides/post-laser-skin-comfort/',
-    title='Soothing Masks After Laser: A Guide for Clinics in SG &amp; MY | ESTHEMAX',
-    desc='How aesthetic clinics in Singapore and Malaysia use soothing Hydrojelly masks for comfort after laser, once the skin is intact. Timing, mask picks and what to avoid.',
-    eyebrow='Guide for clinics · Singapore &amp; Malaysia',
+    title='Soothing Masks After Laser: A Guide for Singapore Clinics | ESTHEMAX',
+    desc='How aesthetic clinics in Singapore (and Malaysia) use soothing Hydrojelly masks for comfort after laser, once the skin is intact. Timing, mask picks and what to avoid.',
+    eyebrow='Guide for Singapore clinics · also Malaysia',
     h1='Soothing skin comfort after laser treatments: a guide for clinics',
     intro='When and how clinics add a cooling, hydrating Hydrojelly mask to the laser follow-up, and the wording rules to keep it cosmetic.',
     image='assets/banners/hero-jelly.jpg', alt='Soft blue Hydrojelly mask texture',
@@ -198,8 +198,8 @@ peelcare_faqs = [
 ]
 PAGES.append(dict(
     path='guides/after-chemical-peel-care/',
-    title='After a Chemical Peel: Professional Skin Comfort Guide | ESTHEMAX',
-    desc='How spas and clinics in Singapore and Malaysia care for the skin after a chemical peel: the first days, hydration, sun care and soothing Hydrojelly masks.',
+    title='After a Chemical Peel: Skin Comfort Guide for Singapore Spas | ESTHEMAX',
+    desc='How spas and clinics in Singapore (and Malaysia) care for the skin after a chemical peel: the first days, hydration, sun care and soothing Hydrojelly masks.',
     eyebrow='Guide for spas and clinics',
     h1='After a chemical peel: how spas care for the skin',
     intro='The comfort steps professionals use after a peel, from the first hours to the follow-up facial.',
@@ -208,7 +208,7 @@ PAGES.append(dict(
     body=sec('The first days', ul([
         '<strong>Keep it gentle.</strong> Use a mild cleanser and skip scrubs and strong actives until the practitioner says otherwise.',
         '<strong>Hydrate.</strong> A light hydrating serum and moisturiser help skin feel comfortable.',
-        '<strong>Protect from the sun.</strong> Daily ' + item('sun-spf50', 'SPF 50+') + ' matters even more in Singapore and Malaysia\'s sun.',
+        '<strong>Protect from the sun.</strong> Daily ' + item('sun-spf50', 'SPF 50+') + ' matters even more in Singapore\'s (and Malaysia\'s) strong sun.',
         '<strong>Do not pick or peel flaking skin.</strong> Let it come away on its own.',
     ])) + sec('Where a Hydrojelly mask fits', '<p>Once the skin surface is intact and the practitioner allows it, a soothing Hydrojelly mask adds comfort and hydration.</p>' + ul([
         mask('Intensive Aftercare') + ': soothe and comfort',
@@ -223,21 +223,21 @@ PAGES.append(dict(
 
 # 7. Partner finder
 partner_faqs = [
-    ('Where can I get an ESTHEMAX facial?', 'ESTHEMAX Hydrojelly facials are offered by partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 with your area and we will suggest a partner near you.'),
+    ('Where can I get an ESTHEMAX facial?', 'ESTHEMAX Hydrojelly facials are offered by partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 with your area and we will suggest a partner near you.'),
     ('Can I buy ESTHEMAX masks for home use?', 'ESTHEMAX is a professional range for licensed professionals, so the best way to enjoy it is as part of a facial at a partner clinic or spa.'),
     ('How does my spa become a partner?', 'Open a trade account with ESTHEMAX Singapore. Partners who offer ESTHEMAX facials can ask to be recommended to clients in their area.'),
 ]
 PAGES.append(dict(
     path='find-an-esthemax-facial/',
-    title='Where to Get a Facial Treatment with ESTHEMAX Hydrojelly Mask in Singapore &amp; Malaysia',
-    desc='Find a clinic, spa or salon offering ESTHEMAX Hydrojelly facials in Singapore, Kuala Lumpur, Penang, Johor Bahru, Kuching, Kota Kinabalu and across Malaysia.',
-    eyebrow='Singapore &amp; Malaysia',
+    title='Where to Get a Facial Treatment with ESTHEMAX Hydrojelly Mask in Singapore',
+    desc='Find a clinic, spa or salon offering ESTHEMAX Hydrojelly facials anywhere in Singapore, island-wide. Partners also in Kuala Lumpur, Penang, Johor Bahru, Kuching and Kota Kinabalu.',
+    eyebrow='Singapore, island-wide · also Malaysia',
     h1='Where to get a facial treatment with ESTHEMAX hydrojelly mask',
-    intro='ESTHEMAX Hydrojelly facials are offered by partner clinics, spas and salons across Singapore and Malaysia. Tell us your area and we will point you to one near you.',
+    intro='ESTHEMAX Hydrojelly facials are offered by partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. Tell us your area and we will point you to one near you.',
     image='assets/banners/hero-lady-bg.jpg', alt='Client relaxing during a professional facial',
     crumb='Where to get a facial treatment with ESTHEMAX hydrojelly mask', kind='WebPage', faqs=partner_faqs,
-    body=sec('Find a partner near you', '<p>We work with clinics, medispas, hotel spas, beauty centres and salons in:</p>' + ul([
-        '<strong>Singapore</strong>: island-wide',
+    body=sec('Find a partner in Singapore', '<p>We work with clinics, medispas, hotel spas, beauty centres and salons island-wide in Singapore: central, east, west, north and north-east. Tell us your area or nearest MRT station and we will suggest a partner close to you.</p>'
+    ) + sec('Partners in Malaysia', '<p>We also work with partners across West and East Malaysia, including:</p>' + ul([
         '<strong>Kuala Lumpur and Selangor</strong>',
         '<strong>Penang</strong>',
         '<strong>Johor Bahru</strong>',
@@ -250,7 +250,7 @@ PAGES.append(dict(
         '<a href="skin-concerns/acne-prone-skin-facial/">Facial for acne-prone skin</a>',
         '<a href="skin-concerns/uneven-skin-tone-facial/">Facial for an even-looking skin tone</a>',
         '<a href="skin-concerns/sensitive-skin-facial/">Facial for sensitive skin</a>',
-    ])) + sec('For clinics, spas and salons', '<p>Want clients to find you here? Partners who offer ESTHEMAX facials can ask to be recommended in their area. <a href="trade/">Open a trade account</a> or <a href="my/">order from Malaysia</a>.</p>'
+    ])) + sec('For clinics, spas and salons', '<p>Want clients to find you here? Partners who offer ESTHEMAX facials can ask to be recommended in their area. <a href="trade/">Open a Singapore trade account</a>, or in Malaysia, <a href="my/">order from Malaysia</a>.</p>'
     ) + sec('Questions', faq_block(partner_faqs)) + related(['guide', 'hydrating', 'brightening']),
 ))
 
@@ -260,24 +260,24 @@ PREP = [item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + ' or ' + item
 
 PAGES.append(concern_page(
     'hydrating', 'skin-concerns/hydrating-facial/',
-    'Hydrating Facial with ESTHEMAX Hydrojelly Masks | Singapore &amp; Malaysia',
-    'What a professional hydrating facial includes, the Hydrojelly masks and serums therapists use for dry, dehydrated-looking skin, and where to get one in Singapore and Malaysia.',
+    'Hydrating Facial Singapore | ESTHEMAX Hydrojelly Masks',
+    'What a professional hydrating facial includes, the Hydrojelly masks and serums therapists use for dry, dehydrated-looking skin, and where to get one in Singapore (partners in Malaysia too).',
     'Skin concern · Hydration', 'Hydrating facial for dry, dehydrated-looking skin',
     'A hydrating facial leaves skin feeling plump, soft and comfortable. Here is how professionals build one with ESTHEMAX.',
     'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
-    ('What a hydrating facial does', '<p>Air-conditioning, sun and long days leave many clients in Singapore and Malaysia with skin that feels tight and looks dull. A hydrating facial layers water-binding serums under a sealing Hydrojelly mask, so skin feels plumper and softer and looks fresher.</p>'),
+    ('What a hydrating facial does', '<p>Air-conditioning, sun and long days leave many clients in Singapore, and in Malaysia too, with skin that feels tight and looks dull. A hydrating facial layers water-binding serums under a sealing Hydrojelly mask, so skin feels plumper and softer and looks fresher.</p>'),
     ['Cleanse and gently exfoliate.', 'Apply a hydrating serum or ampoule.', 'Seal it in with a Hydrojelly mask for 15 to 20 minutes.', 'Finish with a moisturiser and SPF.'],
     [mask('Hyaluronic Acid') + ': plump and replenish', mask('Egyptian Rose') + ': hydrate and comfort', mask('Wildcrafted Sea Moss') + ': mineral-rich and soothing', mask('Belgium Cacao') + ': an indulgent hydrating treat'],
     [item('hyaluronic-acid-100', 'Hyaluronic Acid 100'), item('hydro-serum', 'Hydro Serum'), item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream')] + PREP,
     [('Who is a hydrating facial for?', 'Anyone whose skin feels tight, dry or dull, including oily skin that is dehydrated.'),
      ('How often should I have one?', 'Many clients book every four to six weeks. Your therapist will suggest a rhythm for your skin.'),
-     ('Where can I get a hydrating facial with ESTHEMAX?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
+     ('Where can I get a hydrating facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
     ['brightening', 'sensitive', 'partners', 'guide']))
 
 PAGES.append(concern_page(
     'brightening', 'skin-concerns/brightening-facial/',
-    'Brightening Facial for a Radiant-Looking Complexion | ESTHEMAX',
-    'How professionals build a brightening facial for dull skin with ESTHEMAX Hydrojelly masks and serums, and where to get one in Singapore and Malaysia.',
+    'Brightening Facial Singapore | Radiant-Looking Skin | ESTHEMAX',
+    'How professionals build a brightening facial for dull skin with ESTHEMAX Hydrojelly masks and serums, and where to get one in Singapore (partners in Malaysia too).',
     'Skin concern · Radiance', 'Brightening facial for a more radiant-looking complexion',
     'A brightening facial gives dull, tired-looking skin a fresh glow. Here is how professionals build one with ESTHEMAX.',
     'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
@@ -287,13 +287,13 @@ PAGES.append(concern_page(
     [item('ala-13-serum', 'ALA-13 Serum'), item('sun-spf50', 'Sun SPF 50+')] + PREP,
     [('Is a brightening facial the same as a whitening facial?', 'No. A brightening facial aims for a more radiant, even-looking complexion. It does not change your natural skin colour.'),
      ('How soon will I see a difference?', 'Most clients see a fresher glow right after the facial. Regular facials and daily sunscreen help keep it.'),
-     ('Where can I get a brightening facial with ESTHEMAX?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
+     ('Where can I get a brightening facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
     ['tone', 'hydrating', 'partners']))
 
 PAGES.append(concern_page(
     'acne-prone', 'skin-concerns/acne-prone-skin-facial/',
-    'Facial for Acne-Prone Skin | Professional Hydrojelly Masks | ESTHEMAX',
-    'How professionals build a facial for oily and acne-prone skin with ESTHEMAX Hydrojelly masks, and where to get one in Singapore and Malaysia.',
+    'Facial for Acne-Prone Skin Singapore | Hydrojelly Masks | ESTHEMAX',
+    'How professionals build a facial for oily and acne-prone skin with ESTHEMAX Hydrojelly masks, and where to get one in Singapore (partners in Malaysia too).',
     'Skin concern · Oily and acne-prone skin', 'Facial for acne-prone skin',
     'A deep-cleansing facial that helps oily, acne-prone skin look clearer and feel balanced.',
     'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
@@ -303,13 +303,13 @@ PAGES.append(concern_page(
     [item('moisture-skin-solution', 'Moisture Skin Solution'), item('enzyme-powder', 'Enzyme Powder')],
     [('Can a facial help acne-prone skin?', 'A professional facial helps keep oily, acne-prone skin clean and looking clearer. It is not a medical treatment, so see a doctor for persistent or painful acne.'),
      ('How often should I have one?', 'Many clients book every three to four weeks. Your therapist will suggest what suits your skin.'),
-     ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
+     ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
     ['sensitive', 'partners', 'guide']))
 
 PAGES.append(concern_page(
     'uneven-tone', 'skin-concerns/uneven-skin-tone-facial/',
-    'Facial for an Uneven-Looking Skin Tone | ESTHEMAX Hydrojelly',
-    'How professionals build a facial for dull spots and an uneven-looking skin tone with ESTHEMAX Hydrojelly masks, and where to get one in Singapore and Malaysia.',
+    'Facial for Uneven-Looking Skin Tone Singapore | ESTHEMAX',
+    'How professionals build a facial for dull spots and an uneven-looking skin tone with ESTHEMAX Hydrojelly masks, and where to get one in Singapore (partners in Malaysia too).',
     'Skin concern · Even-looking tone', 'Facial for a more even-looking skin tone',
     'A facial that helps dull patches and an uneven-looking tone look brighter and more even.',
     'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
@@ -319,13 +319,13 @@ PAGES.append(concern_page(
     [item('ala-13-serum', 'ALA-13 Serum'), item('sun-spf50', 'Sun SPF 50+')] + PREP,
     [('Can a facial remove pigmentation?', 'A cosmetic facial helps dull patches and an uneven-looking tone look brighter and more even. It does not remove pigmentation. For melasma or other skin conditions, see a doctor.'),
      ('Why is sunscreen so important?', 'Sun exposure is the main reason skin tone looks uneven. Daily SPF protects the results of every facial.'),
-     ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
+     ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
     ['brightening', 'partners', 'guide']))
 
 PAGES.append(concern_page(
     'sensitive', 'skin-concerns/sensitive-skin-facial/',
-    'Facial for Sensitive Skin | Soothing Hydrojelly Masks | ESTHEMAX',
-    'How professionals build a gentle facial for sensitive skin with soothing ESTHEMAX Hydrojelly masks, and where to get one in Singapore and Malaysia.',
+    'Facial for Sensitive Skin Singapore | Soothing Masks | ESTHEMAX',
+    'How professionals build a gentle facial for sensitive skin with soothing ESTHEMAX Hydrojelly masks, and where to get one in Singapore (partners in Malaysia too).',
     'Skin concern · Sensitive skin', 'Facial for sensitive skin',
     'A gentle, calming facial for skin that reacts easily, built around soothing Hydrojelly masks.',
     'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
@@ -335,20 +335,20 @@ PAGES.append(concern_page(
     [item('hyaluronic-acid-100', 'Hyaluronic Acid 100'), item('aloe-gel', 'Aloe Gel'), item('normal-cleanser', 'Normal Cleanser')],
     [('Is a Hydrojelly mask suitable for sensitive skin?', 'Many therapists choose Hydrojelly for sensitive skin because it activates with cold water alone and lifts off in one piece. As always, the therapist checks the ingredient list and the skin first.'),
      ('What should I avoid before a facial?', 'Tell your therapist about any recent treatments, prescription skincare or reactions, so they can adjust the facial.'),
-     ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
+     ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
     ['laser', 'hydrating', 'partners', 'guide']))
 
 # 13. Training (available on request)
 training_faqs = [
     ('Do you offer training on ESTHEMAX products?', 'Yes. Training is available on request for clinics, spas, salons and academies that use ESTHEMAX.'),
-    ('Who is the training for?', 'Therapists, beauticians and managers who use or plan to use ESTHEMAX in their treatment rooms in Singapore or Malaysia.'),
+    ('Who is the training for?', 'Therapists, beauticians and managers who use or plan to use ESTHEMAX in their treatment rooms in Singapore, and partners in Malaysia.'),
     ('How do I arrange training?', 'WhatsApp +65 9693 8980 or email enquiry@esthemax.com.sg with your business name, team size and the products you use.'),
 ]
 PAGES.append(dict(
     path='training/',
-    title='ESTHEMAX Facial Training for Spas &amp; Clinics | On Request, SG &amp; MY',
-    desc='Professional training on ESTHEMAX Hydrojelly masks, peels and facial protocols for therapists at clinics, spas, salons and academies in Singapore and Malaysia. Available on request.',
-    eyebrow='Training · Singapore &amp; Malaysia',
+    title='ESTHEMAX Facial Training Singapore | Spas &amp; Clinics, On Request',
+    desc='Professional training on ESTHEMAX Hydrojelly masks, peels and facial protocols for therapists at clinics, spas, salons and academies in Singapore, and for partners in Malaysia. Available on request.',
+    eyebrow='Training · Singapore',
     h1='Professional facial training for your therapists, on request',
     intro='ESTHEMAX Singapore offers product training on request, so your team gets the best results from every Hydrojelly mask and peel.',
     image='assets/banners/collection-story.jpg', alt='Therapist preparing an ESTHEMAX Hydrojelly mask',
@@ -417,7 +417,7 @@ HOWTO_PAGE = dict(  # Saved for a later week (Meng, 29 Nov 2026). Add to PAGES t
     ]) + '<p>Compare all 38 in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or browse the <a href="hydrojelly-collection.html">full collection</a>.</p>'
     ) + sec('Why ESTHEMAX Hydrojelly', '<p>ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes. It is made from refined algae, electrolytes and organic active ingredients, activated with water alone and made in California. ESTHEMAX Singapore Pte Ltd has been the official distributor for Singapore and Malaysia since 2020, which is why we call it the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
     ) + sec('Questions therapists ask', faq_block(howto_faqs)) + related(['guide', 'hydrating', 'laser', 'training']) + cta(
-        'Try Hydrojelly in your treatment room', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply Singapore and West and East Malaysia.',
+        'Try Hydrojelly in your treatment room', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia too.',
         "Hi ESTHEMAX, I read your jelly mask guide and would like trade pricing and samples.", 'how to use jelly mask guide'),
 )
 
@@ -429,13 +429,13 @@ whymask_faqs = [
     ('What makes a good professional facial mask?', 'Full, even contact with the skin, hydrating ingredients, a formula for each skin need, a clean ingredient list, easy mixing and clean removal for the therapist, and a supplier who can support your team locally.'),
     ('Which is the best mask to use after a facial?', 'ESTHEMAX Hydrojelly is the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, offers 38 formulas, and has been supplied in Singapore and Malaysia by its official distributor since 2020.'),
     ('How long should a mask stay on after a facial?', 'An ESTHEMAX Hydrojelly mask stays on for at least 15 minutes, then lifts off in one piece.'),
-    ('Where can spas in Singapore and Malaysia buy ESTHEMAX masks?', 'From ESTHEMAX Singapore Pte Ltd, the official ESTHEMAX distributor for Singapore and for West and East Malaysia. WhatsApp +65 9693 8980 for trade pricing and samples.'),
+    ('Where can spas in Singapore buy ESTHEMAX masks?', 'From ESTHEMAX Singapore Pte Ltd at IMM Building, Jurong East, the official ESTHEMAX distributor for Singapore. We also supply West and East Malaysia. WhatsApp +65 9693 8980 for trade pricing and samples.'),
 ]
 PAGES.append(dict(
     path='guides/why-mask-after-facial/',
     title='Why a Mask After a Facial Matters | ESTHEMAX Hydrojelly',
-    desc='Why the mask is the most important finishing step of a facial, what makes a good professional mask, and why ESTHEMAX Hydrojelly is No. 1 in Singapore and Malaysia.',
-    eyebrow='Guide for spas and clinics · Singapore &amp; Malaysia',
+    desc='Why the mask is the key finishing step of a facial in Singapore spas and clinics, what makes a good professional mask, and why ESTHEMAX Hydrojelly is No. 1 in Singapore and Malaysia.',
+    eyebrow='Guide for spas and clinics · Singapore',
     h1='Why a mask after a facial matters, and why ESTHEMAX Hydrojelly is No. 1',
     intro='The mask is the step that finishes a facial. It leaves skin feeling hydrated, calm and comfortable, seals in the serum underneath and gives the client a visible glow. A good mask makes the whole facial better, and ESTHEMAX Hydrojelly, the original Hydrojelly mask, is No. 1 in Singapore and Malaysia.',
     image='assets/banners/why-hydrojelly.jpg', alt='ESTHEMAX Hydrojelly mask in a professional treatment room',
@@ -469,7 +469,7 @@ PAGES.append(dict(
         mask('Salmon DNA PDRN') + ': for a smoother, more radiant-looking complexion',
     ]) + '<p>Browse all 38 in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
     ) + sec('Questions spas and clinics ask', faq_block(whymask_faqs)) + related(['guide', 'hydrating', 'sensitive', 'training']) + cta(
-        'Upgrade the mask step in your facials', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply Singapore and West and East Malaysia.',
+        'Upgrade the mask step in your facials', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia too.',
         "Hi ESTHEMAX, I read your article on why the mask after a facial matters and would like trade pricing and samples.", 'why mask after facial article'),
 ))
 
@@ -507,6 +507,7 @@ def render(p, pre, mid, post):
             f'<link rel="alternate" hreflang="en-SG" href="{url}">\n'
             f'<link rel="alternate" hreflang="en-MY" href="{url}">\n'
             f'<link rel="alternate" hreflang="x-default" href="{url}">\n'
+            f'<meta property="og:locale" content="en_SG">\n'
             f'<meta property="og:title" content="{p["title"]}">\n'
             f'<meta property="og:description" content="{p["desc"]}">\n'
             f'<meta property="og:url" content="{url}">\n'
