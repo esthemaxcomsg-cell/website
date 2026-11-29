@@ -75,6 +75,8 @@ RELATED = {
     'sensitive': ('skin-concerns/sensitive-skin-facial/', 'Facial for sensitive skin'),
     'training': ('training/', 'Professional facial training'),
     'guide': ('best-hydrojelly-masks/', 'Best Hydrojelly masks in Singapore and Malaysia'),
+    'howto': ('guides/how-to-use-jelly-mask/', 'How to use a jelly mask: step by step'),
+    'whymask': ('guides/why-mask-after-facial/', 'Why a mask after a facial matters'),
 }
 
 
@@ -361,6 +363,114 @@ PAGES.append(dict(
     ) + sec('Questions', faq_block(training_faqs)) + related(['guide', 'laser']) + cta(
         'Request training', 'Tell us your business name, team size and the products you use, and we will arrange a session.',
         "Hi ESTHEMAX, I'd like to request training for my team.", 'training page'),
+))
+
+# 14. Blog article (29 Nov 2026): how to use a jelly mask. Keyword: "how to use jelly mask"
+# (plus jelly mask, jelly mask powder, facial jelly mask). No other page owns this informational term.
+howto_faqs = [
+    ('How do you use a jelly mask?', 'Mix 1½ measuring cups of Hydrojelly powder with 1 measuring cup of cold distilled water, stir quickly into a smooth paste and apply it straight away, thicker at the edges and in upward strokes. Leave it on for at least 15 minutes, then lift it off in one piece in the direction of hair growth.'),
+    ('How long do you leave a jelly mask on?', 'At least 15 minutes. The jelly starts to set within 5 to 6 minutes of mixing, then keeps firming into a rubbery layer that peels off in one piece.'),
+    ('Can you mix a jelly mask with warm water or toner?', 'No. Use cold distilled water only. Warm water or other liquids change how the jelly sets. Hydrojelly needs no gel or liquid activator.'),
+    ('Can you put serum under a jelly mask?', 'Yes. Apply a serum or ampoule first, then the jelly on top. As the mask sets it forms a seal over the serum, which is why therapists use it as the last step of a facial.'),
+    ('Can a jelly mask be used with LED?', 'Use LED Light See-Through, which is made to let the light through. Most other Hydrojelly masks are not transparent. Spot Diminishing ALA is activated by blue LED light and is removed before the LED session.'),
+    ('Where can spas in Singapore and Malaysia buy professional jelly masks?', 'ESTHEMAX Singapore Pte Ltd is the official ESTHEMAX distributor for Singapore and for West and East Malaysia. Clinics, spas and salons can WhatsApp +65 9693 8980 for trade pricing and samples.'),
+]
+HOWTO_PAGE = dict(  # Saved for a later week (Meng, 29 Nov 2026). Add to PAGES to publish.
+    path='guides/how-to-use-jelly-mask/',
+    title='How to Use a Jelly Mask: Step-by-Step Guide | ESTHEMAX',
+    desc='How to use a jelly mask in a professional facial: the powder to water ratio, timing, application, removal and common mistakes. A guide for spas and clinics in SG and MY.',
+    eyebrow='Guide for therapists · Singapore &amp; Malaysia',
+    h1='How to use a jelly mask: a step-by-step guide for therapists',
+    intro='To use a jelly mask, mix 1½ measuring cups of powder with 1 cup of cold distilled water, apply it straight away in a thick, even layer, leave it for at least 15 minutes and lift it off in one piece. Here is the full professional method, with the mistakes to avoid.',
+    image='assets/banners/hero-resource.jpg', alt='A freshly mixed ESTHEMAX Hydrojelly mask in a bowl',
+    crumb='How to use a jelly mask', kind='Article', faqs=howto_faqs,
+    body=sec('The short answer', '<p>A jelly mask (also called a modelling, rubber or peel-off mask) is a powder that you mix with cold water into a paste. It sets on the skin into a soft, rubbery layer and peels off in one piece. With ESTHEMAX Hydrojelly, the method is always the same:</p>' + ul([
+        '<strong>Ratio:</strong> 1½ measuring cups of powder to 1 measuring cup of cold distilled water.',
+        '<strong>Timing:</strong> the jelly starts to set in 5 to 6 minutes, so apply it as soon as it is mixed.',
+        '<strong>Wear time:</strong> at least 15 minutes.',
+        '<strong>Removal:</strong> lift off in one piece, in the direction of hair growth.',
+    ])) + sec('What you need before you mix', ul([
+        'A clean mixing bowl and spatula, plus the measuring cup.',
+        'Cold distilled water. Not warm water, toner or any other liquid.',
+        'The Hydrojelly formula you chose for the client (see <a href="best-hydrojelly-masks/">how to choose a Hydrojelly mask</a>).',
+        'Your serum or ampoule for the step underneath, ready on the trolley.',
+    ]) + '<p>Get everything ready first. Once the water goes in, you have only a few minutes before the jelly sets.</p>'
+    ) + sec('Step by step: using a jelly mask in a facial', ol([
+        '<strong>Cleanse</strong> the skin and exfoliate if it suits the facial, for example with ' + item('enzyme-powder', 'Enzyme Powder') + '.',
+        '<strong>Apply a serum or ampoule</strong>, such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + '. The mask goes on top and seals it in.',
+        '<strong>Mix</strong> 1½ measuring cups of powder with 1 measuring cup of cold distilled water. Stir fast until smooth, with no lumps.',
+        '<strong>Apply straight away</strong> with the spatula, working upward from the neck and jaw. Make the layer thick and even, and a little thicker at the edges so it lifts off cleanly.',
+        '<strong>Leave it for at least 15 minutes.</strong> The client can relax while it sets into a cool, rubbery layer.',
+        '<strong>Peel it off in one piece</strong>, starting at the edges and lifting in the direction of hair growth.',
+        '<strong>Finish</strong> with moisturiser and, for daytime, ' + item('sun-spf50', 'SPF 50+') + '.',
+    ])) + sec('Common mistakes to avoid', ul([
+        '<strong>Mixing too early.</strong> The jelly sets in 5 to 6 minutes, so mix only when the client is ready.',
+        '<strong>Using warm water or another liquid.</strong> Cold distilled water only. Hydrojelly needs no activator.',
+        '<strong>Applying too thin.</strong> A thin layer tears on removal. Thicker at the edges peels off in one piece.',
+        '<strong>Washing leftovers down the sink.</strong> The jelly can block pipes. Wipe leftovers into the bin.',
+        '<strong>Leaving jars open.</strong> Keep lids closed and store jars in a cool, dry place, which matters in Singapore and Malaysia\'s humidity.',
+    ])) + sec('Choosing the formula', '<p>ESTHEMAX Hydrojelly comes in 38 formulas, each for a different skin need. Popular starting points:</p>' + ul([
+        mask('Hyaluronic Acid') + ': hydration for dry, tight-feeling skin',
+        mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel',
+        mask('Cica Complexion Care') + ': calm and balance sensitive-feeling skin',
+        mask('LED Light See-Through') + ': the one to use under LED light',
+    ]) + '<p>Compare all 38 in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or browse the <a href="hydrojelly-collection.html">full collection</a>.</p>'
+    ) + sec('Why ESTHEMAX Hydrojelly', '<p>ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes. It is made from refined algae, electrolytes and organic active ingredients, activated with water alone and made in California. ESTHEMAX Singapore Pte Ltd has been the official distributor for Singapore and Malaysia since 2020, which is why we call it the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
+    ) + sec('Questions therapists ask', faq_block(howto_faqs)) + related(['guide', 'hydrating', 'laser', 'training']) + cta(
+        'Try Hydrojelly in your treatment room', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply Singapore and West and East Malaysia.',
+        "Hi ESTHEMAX, I read your jelly mask guide and would like trade pricing and samples.", 'how to use jelly mask guide'),
+)
+
+# 15. Blog article (29 Nov 2026, Meng's topic): why the mask after a facial matters, what makes a
+# good mask, and why ESTHEMAX Hydrojelly is No. 1 (claim approved by Meng 29 Nov, always with its basis).
+whymask_faqs = [
+    ('Why do you put a mask on after a facial?', 'The mask is the finishing step. After cleansing, exfoliation and serums, a mask leaves the skin feeling hydrated, calm and comfortable, keeps the serum underneath in contact with the skin, and gives the client a visible glow before they leave.'),
+    ('Is a mask really necessary in a facial?', 'A facial works without one, but the mask is the step clients feel and remember most. It is the cooling, relaxing moment many clients look forward to, and it rounds off the treatment so the skin looks fresh and radiant.'),
+    ('What makes a good professional facial mask?', 'Full, even contact with the skin, hydrating ingredients, a formula for each skin need, a clean ingredient list, easy mixing and clean removal for the therapist, and a supplier who can support your team locally.'),
+    ('Which is the best mask to use after a facial?', 'ESTHEMAX Hydrojelly is the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, offers 38 formulas, and has been supplied in Singapore and Malaysia by its official distributor since 2020.'),
+    ('How long should a mask stay on after a facial?', 'An ESTHEMAX Hydrojelly mask stays on for at least 15 minutes, then lifts off in one piece.'),
+    ('Where can spas in Singapore and Malaysia buy ESTHEMAX masks?', 'From ESTHEMAX Singapore Pte Ltd, the official ESTHEMAX distributor for Singapore and for West and East Malaysia. WhatsApp +65 9693 8980 for trade pricing and samples.'),
+]
+PAGES.append(dict(
+    path='guides/why-mask-after-facial/',
+    title='Why a Mask After a Facial Matters | ESTHEMAX Hydrojelly',
+    desc='Why the mask is the most important finishing step of a facial, what makes a good professional mask, and why ESTHEMAX Hydrojelly is No. 1 in Singapore and Malaysia.',
+    eyebrow='Guide for spas and clinics · Singapore &amp; Malaysia',
+    h1='Why a mask after a facial matters, and why ESTHEMAX Hydrojelly is No. 1',
+    intro='The mask is the step that finishes a facial. It leaves skin feeling hydrated, calm and comfortable, seals in the serum underneath and gives the client a visible glow. A good mask makes the whole facial better, and ESTHEMAX Hydrojelly, the original Hydrojelly mask, is No. 1 in Singapore and Malaysia.',
+    image='assets/banners/why-hydrojelly.jpg', alt='ESTHEMAX Hydrojelly mask in a professional treatment room',
+    crumb='Why a mask after a facial matters', kind='Article', faqs=whymask_faqs,
+    body=sec('Why the mask is the most important finishing step', '<p>Every facial builds up to the mask. Cleansing, exfoliation, extractions and massage prepare the skin, and the mask is where it all comes together. Here is what the mask step does:</p>' + ul([
+        '<strong>Hydration.</strong> After cleansing and exfoliation, skin can feel tight or dry. A hydrating mask leaves it feeling soft, plump and comfortable.',
+        '<strong>Calm and comfort.</strong> Extractions and active steps can leave skin feeling warm. A cooling mask soothes that feeling and helps the skin look calmer.',
+        '<strong>It seals in the serum.</strong> A mask over the serum or ampoule keeps it in contact with the skin instead of evaporating, so the client gets more from the products you used.',
+        '<strong>The visible result.</strong> The glow the client sees in the mirror is what turns a facial into a rebooking.',
+        '<strong>The experience.</strong> For many clients, the cool, quiet mask time is the part of the facial they love most.',
+    ])) + sec('Why a good mask matters', '<p>A weak mask undoes the work that came before it. One that dries out, cracks or slides off loses contact with the skin, and a basic formula can\'t match each client\'s needs. A good professional mask has:</p>' + ul([
+        '<strong>Full, even contact</strong> with the skin from edge to edge.',
+        '<strong>Hydrating ingredients</strong> that leave skin feeling replenished, not stripped.',
+        '<strong>A formula for each skin need</strong>, from dry and dull to sensitive-feeling or mature skin.',
+        '<strong>A clean ingredient list</strong>, made to recognised cosmetic standards.',
+        '<strong>Easy use for therapists</strong>: quick to mix, easy to apply, clean to remove.',
+        '<strong>Local supply and support</strong>, so you never run out mid-season and your team knows how to use it.',
+    ])) + sec('Why ESTHEMAX Hydrojelly is the No. 1 mask in Singapore and Malaysia', ul([
+        '<strong>The original Hydrojelly.</strong> ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, which the skin needs to absorb and hold water.',
+        '<strong>A vacuum-like seal.</strong> As it sets, Hydrojelly forms a seal that presses the nutrients, and any serum applied underneath, into the skin, then lifts off in one piece.',
+        '<strong>Clean formulas.</strong> Made from refined algae, electrolytes and organic active ingredients, and activated with water alone: no gel or liquid activators, and none of the parabens that come with them.',
+        '<strong>38 formulas.</strong> One for every skin need, from hydration and calming to brightening and a more youthful look. See the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.',
+        '<strong>Made to recognised standards.</strong> Made in California, compliant with the EU Cosmetics Regulation and registered on the EU CPNP portal, with IFRA-standard fragrances, many USDA certified organic ingredients, and cruelty-free.',
+        '<strong>Trusted worldwide.</strong> ESTHEMAX is sold in 78 countries.',
+        '<strong>Local support since 2020.</strong> ESTHEMAX Singapore Pte Ltd is the official distributor for Singapore and for West and East Malaysia, with local stock, trade support and <a href="training/">training on request</a>.',
+    ]) + '<p>That is why we call ESTHEMAX Hydrojelly the No. 1 Hydrojelly mask in Singapore and Malaysia.</p>'
+    ) + sec('Masks to start with', ul([
+        mask('Hyaluronic Acid') + ': hydration for dry, tight-feeling skin',
+        mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel',
+        mask('Cica Complexion Care') + ': calm and balance sensitive-feeling skin',
+        mask('Salmon DNA PDRN') + ': for a smoother, more radiant-looking complexion',
+    ]) + '<p>Browse all 38 in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
+    ) + sec('Questions spas and clinics ask', faq_block(whymask_faqs)) + related(['guide', 'hydrating', 'sensitive', 'training']) + cta(
+        'Upgrade the mask step in your facials', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply Singapore and West and East Malaysia.',
+        "Hi ESTHEMAX, I read your article on why the mask after a facial matters and would like trade pricing and samples.", 'why mask after facial article'),
 ))
 
 # ---------------------------------------------------------------------------
