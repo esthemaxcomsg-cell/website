@@ -458,7 +458,7 @@ h1 em { font-style: normal; color: #E2007E; }
 .header-in { justify-content: space-between; }
 .main-nav { margin: 0; }
 
-/* header drop-down menus (Facials, Beauty Resource) and the phone menu */
+/* header drop-down menus (Facials, Pro Knowledge) and the phone menu */
 .main-nav { align-items: center; }
 .nav-dd { position: relative; display: inline-flex; align-items: center; }
 .nav-dd > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
