@@ -46,6 +46,7 @@
   .gallery img { width: min(100%, 560px); aspect-ratio: 1; object-fit: contain; }
 
   .info .eyebrow { font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin-bottom: 18px; }
+  .info h1 .h1-kind { display: block; font-size: 0.36em; letter-spacing: 0.16em; font-weight: 500; margin-top: 10px; opacity: 0.7; }
   .info h1 { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: clamp(34px, 3.6vw, 54px); line-height: 1.05; text-transform: uppercase; letter-spacing: 0.015em; margin-bottom: 14px; }
   .info .subtitle { font-size: 14px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--soft); margin-bottom: 24px; }
   .info .lead { font-size: 15.5px; line-height: 1.75; color: var(--soft); margin-bottom: 30px; max-width: 480px; }
@@ -269,7 +270,7 @@
     <div class="top">
       <div class="gallery"><img src="${p.img}" alt="${esc(cleanName)} container"></div>
       <div class="info">
-        <h1>${esc(cleanName)}</h1>
+        <h1>${esc(cleanName)}${kind === 'mask' ? ' <span class="h1-kind">Hydrojelly Mask</span>' : ''}</h1>
         <p class="lead">${esc(firstSentence)}</p>
         <div class="cta-row">
           <a class="btn-dark" href="contact.html?product=${encodeURIComponent(cleanName)}">Enquire About This Formula</a>
@@ -300,7 +301,8 @@
     ['Full Description', descHtml, true],
     ['Benefits', p.concerns ? 'Targets ' + p.concerns.replace(/\.$/, '').toLowerCase() + '.' : ''],
     ['How to Use', howTo],
-    ['Full Ingredient List', p.ingredients || '']
+    ['Full Ingredient List', p.ingredients || ''],
+    ['Supply in Singapore & Malaysia', 'Esthemax Singapore Pte Ltd is the official distributor of Esthemax professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.']
   ].filter(a => a[1]);
 
   document.getElementById('bands').innerHTML = `
