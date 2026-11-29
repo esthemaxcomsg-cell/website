@@ -64,7 +64,7 @@ const HOW_TO = {
   'Body Cream & Gel': 'Apply generously wherever the skin needs soothing and massage in until absorbed.'
 };
 const CATPAGE = { 'Serum': '/serums.html', 'Innovation Cream': '/innovation-creams.html', 'Cleanser': '/cleansers.html', 'Enzyme Powder': '/cleansers.html', 'Toner & Emulsion': '/cleansers.html', 'Massage Cream': '/massage-body.html', 'Body Cream & Gel': '/massage-body.html', 'Sun': '/massage-body.html' };
-const SUPPLY = 'ESTHEMAX Singapore Pte Ltd is the official distributor of ESTHEMAX professional skincare in Singapore and Malaysia, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons across Singapore and both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.';
+const SUPPLY = 'ESTHEMAX Singapore Pte Ltd is the official distributor of ESTHEMAX professional skincare in Singapore, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons island-wide from IMM Building, Jurong East. We also supply both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.';
 
 function points(desc) {
   return String(desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').split(/\s+[\u2013\u2014]\s+/).map(s => s.trim()).filter(Boolean);
@@ -90,7 +90,7 @@ module.exports = async (req, res) => {
     let desc = `ESTHEMAX ${name} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
     if (desc.length > 155) desc = desc.slice(0, 152).replace(/\s+\S*$/, '') + '...';
     const url = SITE + '/products/' + slug;
-    const title = kind === 'mask' ? `${name} Hydrojelly Mask | ESTHEMAX Professional` : `${name} | ESTHEMAX Professional Skincare`;
+    const title = kind === 'mask' ? `${name} Hydrojelly Mask | ESTHEMAX Singapore` : `${name} | ESTHEMAX Singapore Professional Skincare`;
     const img = p.img ? SITE + '/' + String(p.img).replace(/^\//, '') : '';
     const catPage = kind === 'mask' ? '/hydrojelly-collection.html' : (CATPAGE[p.category] || '/shop.html');
     const fullName = kind === 'mask' ? `${name} Hydrojelly Mask` : name;
@@ -128,6 +128,7 @@ module.exports = async (req, res) => {
       `<title>${esc(title)}</title>`,
       `<meta name="description" content="${esc(desc)}">`,
       `<link rel="canonical" href="${esc(url)}">`,
+      `<meta property="og:locale" content="en_SG">`,
       `<meta property="og:title" content="${esc(title)}">`,
       `<meta property="og:description" content="${esc(desc)}">`,
       `<meta property="og:url" content="${esc(url)}">`,
@@ -141,14 +142,14 @@ module.exports = async (req, res) => {
     <article>
       ${img ? `<img src="${esc(img)}" alt="ESTHEMAX ${esc(name)} ${esc(kindLabel.toLowerCase())}" width="600" height="600">` : ''}
       <h1>${esc(name)}${kind === 'mask' ? ' <span class="h1-kind">Hydrojelly Mask</span>' : ''}</h1>
-      <p>${esc(kindLabel)} by ESTHEMAX, supplied to aesthetic clinics, spas and salons in Singapore and Malaysia by ESTHEMAX Singapore, the official distributor.</p>
+      <p>${esc(kindLabel)} by ESTHEMAX, supplied to aesthetic clinics, spas and salons in Singapore, and in Malaysia, by ESTHEMAX Singapore, the official distributor.</p>
       <h2>Full description</h2>
       ${pts.length > 1 ? '<ul>' + pts.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '<p>' + esc(pts[0] || '') + '</p>'}
       ${p.concerns ? `<h2>Skin concerns</h2><p>${esc(p.concerns)}</p>` : ''}
       ${howTo ? `<h2>How to use</h2><p>${esc(howTo)}</p>` : ''}
       ${size ? `<h2>Size</h2><p>${esc(size)}</p>` : ''}
       ${p.ingredients ? `<h2>Full ingredient list</h2><p>${esc(p.ingredients)}</p>` : ''}
-      <h2>Supply in Singapore and Malaysia</h2>
+      <h2>Supply in Singapore (and Malaysia)</h2>
       <p>${esc(SUPPLY)}</p>
       <p><a href="/contact.html?product=${encodeURIComponent(name)}">Enquire about ${esc(name)}</a> or WhatsApp +65 9693 8980 for trade pricing.</p>
       ${related.length ? `<h2>Related products</h2><ul>${related.map(r => `<li><a href="${productHref(r)}">${esc(String(r.name).replace('[Set] ', ''))}${r.code && !r.slug ? ' Hydrojelly Mask' : ''}</a></li>`).join('')}</ul>` : ''}
