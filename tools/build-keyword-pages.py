@@ -117,7 +117,7 @@ peel_faqs = [
     ('Can individuals buy Esthemax peels?', 'Esthemax is a professional range labelled for use by licensed professionals, so we supply clinics, spas, salons and training academies rather than individual shoppers.'),
     ('Do you supply Malaysia?', 'Yes. Esthemax Singapore is the official distributor for Singapore and for both West and East Malaysia, including Sabah and Sarawak.'),
 ]
-PAGES.append(dict(
+PEEL_PAGE = dict(  # On hold (KIV) per Meng, 29 Nov 2026. Not built; add to PAGES to publish.
     path='professional-peels/',
     title='Professional Peels for Spas &amp; Clinics | No Downtime, Instant Glow | Esthemax',
     desc='Esthemax professional peels for clinics, spas and salons in Singapore and Malaysia: no downtime, an instant glow, radiance, lightening and hydration, for all skin types and conditions.',
@@ -146,7 +146,7 @@ PAGES.append(dict(
     ) + sec('Questions buyers ask', faq_block(peel_faqs)) + related(['peelcare', 'laser', 'training', 'guide']) + cta(
         'Get trade pricing for peels', 'Tell us your business name and the facials you offer, and we will send trade pricing. Samples are available on request.',
         "Hi Esthemax, I'd like trade pricing for your professional peels.", 'peels page'),
-))
+)
 
 # 5. Post-laser guide
 laser_faqs = [
@@ -208,13 +208,13 @@ PAGES.append(dict(
         '<strong>Hydrate.</strong> A light hydrating serum and moisturiser help skin feel comfortable.',
         '<strong>Protect from the sun.</strong> Daily ' + item('sun-spf50', 'SPF 50+') + ' matters even more in Singapore and Malaysia\'s sun.',
         '<strong>Do not pick or peel flaking skin.</strong> Let it come away on its own.',
-    ])) + sec('Where a Hydrojelly mask fits', '<p>Once the skin surface is intact and the practitioner allows it, a soothing Hydrojelly mask adds comfort and hydration. After a gentle, no-downtime peel such as the <a href="professional-peels/">Esthemax professional peels</a>, the mask is the normal next step in the same facial.</p>' + ul([
+    ])) + sec('Where a Hydrojelly mask fits', '<p>Once the skin surface is intact and the practitioner allows it, a soothing Hydrojelly mask adds comfort and hydration.</p>' + ul([
         mask('Intensive Aftercare') + ': soothe and comfort',
         mask('Cica Complexion Care') + ': calm and balance',
         mask('Hyaluronic Acid') + ': plump and replenish',
         mask('Blue Glacier Cryo') + ': a cooling feel',
     ])) + sec('Words to use with clients', '<p>Talk about comfort, hydration and a fresh-looking glow. Avoid promising that a mask "heals" or "repairs" the skin.</p>'
-    ) + sec('Questions clients ask', faq_block(peelcare_faqs)) + related(['peels', 'laser', 'sensitive', 'guide']) + cta(
+    ) + sec('Questions clients ask', faq_block(peelcare_faqs)) + related(['laser', 'sensitive', 'guide']) + cta(
         'Stock after-peel masks', 'Tell us your business name and the peels you offer, and we will suggest formulas and send trade pricing.',
         "Hi Esthemax, I'd like trade pricing for after-peel Hydrojelly masks.", 'after peel guide'),
 ))
@@ -286,7 +286,7 @@ PAGES.append(concern_page(
     [('Is a brightening facial the same as a whitening facial?', 'No. A brightening facial aims for a more radiant, even-looking complexion. It does not change your natural skin colour.'),
      ('How soon will I see a difference?', 'Most clients see a fresher glow right after the facial. Regular facials and daily sunscreen help keep it.'),
      ('Where can I get a brightening facial with Esthemax?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
-    ['tone', 'hydrating', 'peels', 'partners']))
+    ['tone', 'hydrating', 'partners']))
 
 PAGES.append(concern_page(
     'acne-prone', 'skin-concerns/acne-prone-skin-facial/',
@@ -302,7 +302,7 @@ PAGES.append(concern_page(
     [('Can a facial help acne-prone skin?', 'A professional facial helps keep oily, acne-prone skin clean and looking clearer. It is not a medical treatment, so see a doctor for persistent or painful acne.'),
      ('How often should I have one?', 'Many clients book every three to four weeks. Your therapist will suggest what suits your skin.'),
      ('Where can I get this facial with Esthemax?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
-    ['sensitive', 'peels', 'partners', 'guide']))
+    ['sensitive', 'partners', 'guide']))
 
 PAGES.append(concern_page(
     'uneven-tone', 'skin-concerns/uneven-skin-tone-facial/',
@@ -318,7 +318,7 @@ PAGES.append(concern_page(
     [('Can a facial remove pigmentation?', 'A cosmetic facial helps dull patches and an uneven-looking tone look brighter and more even. It does not remove pigmentation. For melasma or other skin conditions, see a doctor.'),
      ('Why is sunscreen so important?', 'Sun exposure is the main reason skin tone looks uneven. Daily SPF protects the results of every facial.'),
      ('Where can I get this facial with Esthemax?', 'At partner clinics, spas and salons across Singapore and Malaysia. WhatsApp +65 9693 8980 for a partner near you.')],
-    ['brightening', 'peels', 'partners', 'guide']))
+    ['brightening', 'partners', 'guide']))
 
 PAGES.append(concern_page(
     'sensitive', 'skin-concerns/sensitive-skin-facial/',
@@ -355,11 +355,10 @@ PAGES.append(dict(
         'Mixing and applying Hydrojelly masks: water ratio, thickness, timing and a clean one-piece lift-off.',
         'Choosing the right formula for each treatment goal and pairing it with serums and ampoules.',
         'Using Hydrojelly with LED, including LED Light See-Through.',
-        'Adding <a href="professional-peels/">Esthemax peels</a> to your facial menu.',
         'Comfort steps after laser and peels, and the cosmetic wording to use with clients.',
     ]) + '<p>We shape each session around your products and your team.</p>'
     ) + sec('Who it is for', ul(['Aesthetic and skin clinics', 'Medispas and hotel spas', 'Beauty centres and facial salons', 'Beauty training academies'])
-    ) + sec('Questions', faq_block(training_faqs)) + related(['guide', 'peels', 'laser']) + cta(
+    ) + sec('Questions', faq_block(training_faqs)) + related(['guide', 'laser']) + cta(
         'Request training', 'Tell us your business name, team size and the products you use, and we will arrange a session.',
         "Hi Esthemax, I'd like to request training for my team.", 'training page'),
 ))
