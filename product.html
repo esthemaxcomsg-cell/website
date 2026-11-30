@@ -107,6 +107,7 @@
   /* accordions */
   .acc-wrap { max-width: 1360px; margin: 0 auto; }
   .acc { border-bottom: 1px solid var(--line); }
+  #ingredients { scroll-margin-top: 110px; }
   .acc:first-of-type { border-top: 1px solid var(--line); }
   .acc-q { width: 100%; background: none; border: none; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); text-align: left; padding: 24px 4px; display: flex; justify-content: space-between; align-items: center; gap: 20px; cursor: pointer; }
   .acc-q .icon { position: relative; width: 14px; height: 14px; flex: 0 0 auto; }
@@ -293,7 +294,7 @@
         <p class="lead">${esc(firstSentence)}</p>
         <div class="cta-row">
           <a class="btn-dark" href="contact.html?product=${encodeURIComponent(cleanName)}">Enquire About This Formula</a>
-          ${p.ingredients ? '<a class="text-link" href="#details">View Full Ingredients ↓</a>' : ''}
+          ${p.ingredients ? '<a class="text-link" id="view-ingredients" href="' + location.pathname + '#ingredients">View Full Ingredients ↓</a>' : ''}
         </div>
       </div>
     </div>`;
@@ -328,7 +329,7 @@
     <section class="section wrap" id="details">
       <div class="acc-wrap">
         ${accs.map(a => `
-        <div class="acc">
+        <div class="acc"${a[0] === 'Full Ingredient List' ? ' id="ingredients"' : ''}>
           <button class="acc-q" aria-expanded="false">${a[0]}<span class="icon" aria-hidden="true"></span></button>
           <div class="acc-a">${a[2] ? a[1] : '<p>' + esc(a[1]) + '</p>'}</div>
         </div>`).join('')}
@@ -354,6 +355,19 @@
       a.style.maxHeight = open ? a.scrollHeight + 'px' : '0px';
     });
   });
+
+  // "View Full Ingredients" stays on this product page: open the ingredient list and scroll to it
+  function showIngredients(e) {
+    const item = document.getElementById('ingredients');
+    if (!item) return;
+    if (e) e.preventDefault();
+    if (!item.classList.contains('open')) item.querySelector('.acc-q').click();
+    item.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search + '#ingredients');
+  }
+  const ingLink = document.getElementById('view-ingredients');
+  if (ingLink) ingLink.addEventListener('click', showIngredients);
+  if (location.hash === '#ingredients') setTimeout(showIngredients, 50);
 })();
 </script>
 <script src="assets/cart.js?v=1"></script>
