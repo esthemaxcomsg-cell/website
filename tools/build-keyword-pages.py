@@ -79,6 +79,8 @@ RELATED = {
     'whymask': ('guides/why-mask-after-facial/', 'Why a mask after a facial matters'),
     'supplier': ('guides/hydrojelly-mask-supplier-singapore/', 'How to choose a Hydrojelly mask supplier in Singapore'),
     'korean': ('guides/korean-facial-singapore/', 'Korean facial in Singapore'),
+    'spa': ('guides/spa-supplies-singapore/', 'Spa supplies in Singapore: a facial treatment-room checklist'),
+    'pdrn': ('guides/pdrn-facial-singapore/', 'What is PDRN? A guide to the PDRN facial in Singapore'),
 }
 
 
@@ -577,6 +579,110 @@ PAGES.append(dict(
         "Hi ESTHEMAX, I'd like a Korean-style facial with a Hydrojelly mask. Which partner is near me?", 'korean facial article'),
 ))
 
+# 18. Blog article, week of 7 Dec 2026 (cycle week 2, B2B post, Tue 8 Dec).
+# Keyword: "spa supplies singapore" (Google SG 10/mo, KD 32, esthemax.com.sg not ranking, 6 Dec 2026).
+# Rotation pick; "professional skincare wholesale singapore" has no Google volume. SERP is equipment and
+# massage-oil shops (massagesupplies.com.sg, beautygarage.sg, accordsupplies.sg, comfortel.com.sg), with
+# no checklist for facial treatment-room skincare, so this guide covers the skincare side of spa supplies.
+spa_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=spa-supplies-singapore'
+spa_faqs = [
+    ('What spa supplies does a facial treatment room need?', 'Five groups of professional skincare: cleansers and exfoliating prep, toners, serums and ampoules, a professional mask, massage and finishing creams, and sun care. Add consumables such as towels, bowls and spatulas from your usual equipment supplier.'),
+    ('Where can spas buy professional facial supplies in Singapore?', 'From an official distributor that keeps stock locally. ESTHEMAX Singapore Pte Ltd, 2 Jurong East Street 21, #04-13A IMM Building, Singapore 609601, is the official ESTHEMAX distributor for Singapore and Malaysia and supplies clinics, spas and salons island-wide.'),
+    ('Can I try products before I stock them?', 'Yes. Samples are available on request for clinics, spas and salons, so your therapists can test texture, scent and how each product works in your own facials.'),
+    ('What is the minimum order and how much do professional spa supplies cost?', 'Trade pricing, minimum order and delivery terms are sent with our trade price list and depend on your business. WhatsApp +65 9693 8980 or email enquiry@esthemax.com.sg with your business name.'),
+    ('Do you supply spas in Malaysia?', 'Yes. ESTHEMAX Singapore supplies clinics, spas and salons in both West and East Malaysia from our Singapore office.'),
+]
+PAGES.append(dict(
+    path='guides/spa-supplies-singapore/', date='2026-12-06',
+    title='Spa Supplies Singapore: Facial Room Checklist | ESTHEMAX',
+    desc='The skincare a Singapore spa needs for facials: prep, serums, Hydrojelly Masks, creams and SPF. A checklist from the official ESTHEMAX distributor.',
+    eyebrow='Guide for spas and clinics · Singapore',
+    h1='Spa supplies in Singapore: a facial treatment-room checklist',
+    intro='The skincare side of spa supplies comes down to five groups: cleansers and prep, serums and ampoules, a professional mask, massage and finishing creams, and sun care. Buy them from a distributor that keeps stock in Singapore, sends samples and trains your team. ESTHEMAX Singapore supplies all five to clinics, spas and salons island-wide from IMM Building, Jurong East.',
+    image='assets/banners/hero-resource.jpg', alt='Mixing bowl with pink ESTHEMAX Hydrojelly Mask, towel and spatula in a treatment room',
+    crumb='Spa supplies in Singapore', kind='Article', faqs=spa_faqs,
+    body=sec('Equipment or skincare: two kinds of spa supplies', '<p>When Singapore spa owners search for spa supplies, they usually mean one of two things. The first is equipment and furniture: beds, trolleys, steamers, towels and hot-stone sets. The second is the professional skincare used on every client, sometimes called back-bar products. Equipment is a one-off purchase. Skincare is what you reorder every month, and it is what clients see and feel in the result. This checklist covers the skincare side.</p>'
+    ) + sec('The facial back-bar checklist', '<p>A well-stocked facial room needs one or two trusted products in each group, so every therapist can build the same facial for every client.</p>' + ol([
+        '<strong>Cleanse and prep.</strong> A gentle cleanser, a toner and a light exfoliant. For example ' + item('normal-cleanser', 'Normal Cleanser') + ', ' + item('moisture-skin-solution', 'Moisture Skin Solution') + ', ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + ' and ' + item('enzyme-powder', 'Enzyme Powder') + '. See <a href="cleansers.html">cleansers, peeling gel and toners</a>.',
+        '<strong>Serums and ampoules.</strong> The active step chosen for each skin type, such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ' for skin that feels dry or tight, or ' + item('hydro-serum', 'Hydro Serum') + '. See all <a href="serums.html">serums and ampoules</a>.',
+        '<strong>A professional mask.</strong> The finishing step clients remember. ESTHEMAX Hydrojelly Masks are mixed fresh with water, set over the serum and lift off in one piece. Start with ' + mask('Hyaluronic Acid') + ', ' + mask('Blue Glacier Cryo') + ' and ' + mask('Cica Complexion Care') + ', then add formulas as your menu grows.',
+        '<strong>Massage and finishing creams.</strong> A massage cream with good slip, plus a finishing cream: ' + item('collagen-massage-cream', 'Collagen Massage Cream') + ', ' + item('vitamin-massage-cream', 'Vitamin Massage Cream') + ' or ' + item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream') + '. See <a href="massage-body.html">massage and body</a> and <a href="innovation-creams.html">creams</a>.',
+        '<strong>Sun care.</strong> Every daytime facial in Singapore should end with SPF, such as ' + item('sun-spf50', 'Sun SPF50') + ', so skin stays comfortable outdoors.',
+    ])) + sec('Why the mask matters most', '<p>Clients rarely remember the toner, but they remember the cool mask that peels off in one piece and the glow in the mirror afterwards. That moment is often what turns a facial into a rebooking (see <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>). ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and offers it in 38 formulas, so one supplier covers every skin need. Compare them by treatment goal in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('How to choose a spa supplier in Singapore', ul([
+        '<strong>Official distributor.</strong> Genuine stock straight from the brand, with a local team you can call. ESTHEMAX Singapore Pte Ltd has been the official ESTHEMAX distributor for Singapore and Malaysia since 2020.',
+        '<strong>Local stock, stored well.</strong> Powders, serums and creams should be kept cool and dry, which matters in Singapore\'s humidity.',
+        '<strong>Samples first.</strong> A professional supplier lets your therapists try products in your own treatment room before you commit.',
+        '<strong>Training.</strong> Ask who shows your team how to use each product. We offer <a href="training/">training on request</a>.',
+        '<strong>Cosmetic compliance.</strong> Cosmetic products sold in Singapore must be notified to HSA by the local supplier, and your client-facing wording should follow the ASAS advertising code. Ask your supplier about both.',
+        '<strong>One range across the facial.</strong> Products made to work together save time at the trolley and keep results consistent between therapists.',
+    ]) + '<p>More on this in our guide to <a href="guides/hydrojelly-mask-supplier-singapore/">choosing a Hydrojelly Mask supplier in Singapore</a>.</p>'
+    ) + sec('Plan your stock before the festive rush', '<p>December and the weeks before Chinese New Year (6 and 7 February 2027) are the busiest facial months in Singapore. Check your back-bar now, list the facials you plan to promote, and tell us early so we can confirm stock and delivery with you.</p>'
+    ) + sec('How to open a trade account', ol([
+        'Send your business name and the products you are interested in, on WhatsApp +65 9693 8980, by email to enquiry@esthemax.com.sg or through our <a href="' + spa_utm + '">trade page</a>.',
+        'We send our trade price list within two business days, with minimum order and delivery details. Samples are available on request.',
+        'We confirm your order and delivery with you directly.',
+    ])) + sec('Questions spa owners ask', faq_block(spa_faqs)) + related(['guide', 'supplier', 'whymask', 'training']) + cta(
+        'Stock your treatment room with ESTHEMAX', 'Tell us your business name and the facials you offer, and we will suggest a starter set and send trade pricing. Samples are available on request. Or <a href="' + spa_utm + '">open a trade account</a>.',
+        "Hi ESTHEMAX, I read your spa supplies checklist and would like trade pricing and samples.", 'spa supplies guide'),
+))
+
+# 19. Blog article, week of 7 Dec 2026 (cycle week 2, consumer post, Thu 10 Dec).
+# Planned keyword "post-laser facial / after-laser care singapore" is owned by /guides/post-laser-skin-comfort/,
+# so this week uses PDRN (Meng made it a target keyword on 29 Nov 2026). Google SG, 6 Dec 2026:
+# "what is pdrn" 1,300/mo KD 10, "pdrn mask" 260/mo KD 1, "pdrn facial" 30/mo; esthemax.com.sg not ranking.
+# Cosmetic wording only: no regeneration, repair, healing or collagen claims; injectables are out of scope.
+pdrn_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=pdrn-facial-singapore'
+pdrn_faqs = [
+    ('What is PDRN in skincare?', 'PDRN stands for polydeoxyribonucleotide, a mixture of purified DNA fragments, most often from salmon. On ingredient lists it usually appears as sodium DNA. In skincare it is used in serums, creams and masks for skin that feels hydrated and looks smoother and more radiant.'),
+    ('Is a PDRN facial the same as a PDRN injection?', 'No. PDRN skin boosters are injectable treatments carried out by doctors in medical aesthetic clinics. A PDRN facial uses PDRN on the surface of the skin, in products such as a serum or the ESTHEMAX Salmon DNA PDRN Hydrojelly Mask. There are no needles and it is a cosmetic facial.'),
+    ('How often should I get a PDRN facial?', 'Your therapist will suggest a rhythm that suits your skin, routine and budget, especially in the busy weeks before Christmas and Chinese New Year.'),
+    ('Is retinol or PDRN better?', 'They do different jobs, so it is not either-or. Tell your therapist which products you use at home, and they will plan the facial around them.'),
+    ('Where can I get a PDRN facial in Singapore?', 'ESTHEMAX facials are offered by partner clinics, spas and salons island-wide in Singapore. WhatsApp +65 9693 8980 with your area or nearest MRT station and we will suggest a partner that uses the Salmon DNA PDRN Hydrojelly Mask.'),
+]
+PAGES.append(dict(
+    path='guides/pdrn-facial-singapore/', date='2026-12-06',
+    title='What Is PDRN? PDRN Facial in Singapore | ESTHEMAX',
+    desc='What PDRN (salmon DNA) is, how a PDRN facial works in Singapore, how it differs from injections, and where to get one with the ESTHEMAX Hydrojelly Mask.',
+    eyebrow='Facial guide · Singapore',
+    h1='What is PDRN? A guide to the PDRN facial in Singapore',
+    intro='PDRN (polydeoxyribonucleotide) is a skincare ingredient made from purified DNA fragments, usually from salmon, and listed on labels as sodium DNA. In a facial it is applied to the skin, not injected, for skin that feels hydrated and looks smoother and more radiant. In Singapore, ESTHEMAX partner spas use it in the Salmon DNA PDRN Hydrojelly Mask.',
+    image='assets/banners/hero2-salmon.jpg', alt='Woman with a pink ESTHEMAX Salmon DNA PDRN Hydrojelly Mask',
+    crumb='What is PDRN? PDRN facial in Singapore', kind='Article', faqs=pdrn_faqs,
+    body=sec('What PDRN is, in plain words', '<p>PDRN is short for polydeoxyribonucleotide. It is a mixture of small DNA fragments, most often purified from salmon, which is why you will also hear it called salmon DNA. It became popular in Korean skincare, and searches for it in Singapore have more than doubled over the past year. In cosmetics you will usually find it on the label as <strong>sodium DNA</strong>.</p>' + ul([
+        '<strong>Where it comes from:</strong> purified DNA fragments, usually from salmon.',
+        '<strong>What it is in:</strong> serums, ampoules, creams and masks.',
+        '<strong>What clients notice in a facial:</strong> skin that feels hydrated, soft and comfortable, and looks smoother, plumper and more radiant.',
+    ])) + sec('PDRN facial vs PDRN injection', '<p>It is easy to mix the two up, because the same ingredient name is used for very different treatments.</p>' + ul([
+        '<strong>PDRN injections (skin boosters)</strong> are medical procedures. They are carried out by doctors in medical aesthetic clinics, and you should ask your doctor about them.',
+        '<strong>A PDRN facial</strong> is a cosmetic treatment. PDRN is applied to the surface of the skin in a serum or mask during a professional facial. There are no needles.',
+    ]) + '<p>This guide is about the PDRN facial.</p>'
+    ) + sec('What happens in a PDRN facial', ol([
+        '<strong>Skin check and cleanse.</strong> Your therapist looks at your skin and removes make-up and sunscreen gently.',
+        '<strong>Light exfoliation</strong> suited to your skin, for example with ' + item('enzyme-powder', 'Enzyme Powder') + '.',
+        '<strong>Serum or ampoule.</strong> A hydrating serum such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ' is pressed into the skin.',
+        '<strong>Facial massage</strong> to relax the face and help the serum absorb.',
+        '<strong>Salmon DNA PDRN Hydrojelly Mask.</strong> The mask powder is mixed fresh with water, smoothed over the serum and left for at least 15 minutes. As it sets, it forms a seal over the skin, then peels off in one piece.',
+        '<strong>Moisturiser and SPF</strong> such as ' + item('sun-spf50', 'Sun SPF50') + ', so skin stays comfortable in Singapore\'s sun.',
+    ])) + sec('Inside the ESTHEMAX Salmon DNA PDRN Hydrojelly Mask', '<p>The ' + mask('Salmon DNA PDRN') + ' is one of 38 ESTHEMAX Hydrojelly formulas and is a favourite for premium facials for mature or tired-looking skin. Its ingredient list includes:</p>' + ul([
+        '<strong>Sodium DNA (PDRN)</strong>, the salmon DNA ingredient.',
+        '<strong>Sodium hyaluronate</strong>, a form of hyaluronic acid, for a hydrated feel.',
+        '<strong>Acerola, blueberry and strawberry fruit</strong>, certified organic.',
+        '<strong>Arbutin</strong>, often used for a brighter-looking complexion.',
+        '<strong>Electrolytes</strong> (sodium chloride, magnesium sulfate, potassium chloride). ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes.',
+    ]) + '<p>Like every ESTHEMAX Hydrojelly Mask, it is made in California and activated with water alone. ESTHEMAX Hydrojelly is the No. 1 Hydrojelly Mask in Singapore and Malaysia: the original Hydrojelly, supplied here by its official distributor since 2020. Because PDRN usually comes from fish, tell your therapist if you have a fish allergy or very reactive skin before your facial.</p>'
+    ) + sec('Who a PDRN facial suits', ul([
+        'Skin that feels dry or tight from air-conditioning.',
+        'Skin that looks dull or tired after a busy month or late nights.',
+        'Anyone who wants a smoother, more radiant look before a festive event, Christmas or Chinese New Year.',
+    ]) + '<p>Your therapist will check your skin first and may pair or swap the mask with another formula. See also our <a href="skin-concerns/hydrating-facial/">hydrating facial</a> and <a href="guides/korean-facial-singapore/">Korean facial</a> guides, or compare masks in the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('Where to get a PDRN facial in Singapore', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and ask for a facial with the Salmon DNA PDRN Hydrojelly Mask, and we will suggest a partner close to you.</p>'
+    ) + sec('Questions clients ask', faq_block(pdrn_faqs)) + related(['partners', 'korean', 'hydrating', 'guide']) + sec(
+        'Run a spa or clinic?', '<p>Clients are asking about PDRN. Add a PDRN facial to your menu with the ' + mask('Salmon DNA PDRN') + '. <a href="' + pdrn_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Find a PDRN facial near you', 'Tell us your area in Singapore, and we will suggest a partner clinic, spa or salon that offers a facial with the ESTHEMAX Salmon DNA PDRN Hydrojelly Mask.',
+        "Hi ESTHEMAX, I'd like a PDRN facial with the Salmon DNA PDRN Hydrojelly Mask. Which partner is near me?", 'pdrn facial article'),
+))
+
 # ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
@@ -597,7 +703,7 @@ def render(p, pre, mid, post):
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
         {"@context": "https://schema.org", "@type": p['kind'], "headline": strip_tags(p['h1']), "name": strip_tags(p['h1']),
-         "url": url, "datePublished": TODAY, "dateModified": TODAY, "inLanguage": "en-SG",
+         "url": url, "datePublished": p.get('date', TODAY), "dateModified": p.get('date', TODAY), "inLanguage": "en-SG",
          "author": {"@type": "Organization", "name": "ESTHEMAX Singapore Pte Ltd", "url": f"{SITE}/"},
          "publisher": {"@type": "Organization", "name": "ESTHEMAX Singapore Pte Ltd", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/logo-esthemax.png"}},
          "image": f'{SITE}/{p["image"]}'},
