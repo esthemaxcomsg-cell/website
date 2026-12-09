@@ -262,7 +262,11 @@
     const draft = JSON.parse(localStorage.getItem('em_posts'));
     if (Array.isArray(draft) && draft.length) POSTS = draft;
   } catch (e) {}
-  POSTS = POSTS.slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  // CMS posts that were replaced by a full article: hidden from the list, old links forward to the article.
+  const MOVED = { 'how-to-use-hydrojelly': '/guides/how-to-use-hydrojelly-mask/' };
+  const movedTo = MOVED[new URLSearchParams(location.search).get('id')];
+  if (movedTo) location.replace(movedTo);
+  POSTS = POSTS.filter(p => !MOVED[p.id]).slice().sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s || '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
