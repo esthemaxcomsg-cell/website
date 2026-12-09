@@ -5,6 +5,9 @@ training) from the shared page shell in best-hydrojelly-masks/index.html.
 Run from the repository root after editing the PAGES content below:
     python3 tools/build-keyword-pages.py
 
+Every guides/ page is an article: the script also lists it on the Articles hub
+(beauty-resource.html), and adds it to sitemap.xml and llms.txt.
+
 Each page is written to <path>/index.html. The header, footer, styles and scripts come
 from the buyer's guide, so the pages match the rest of the site.
 
@@ -81,6 +84,8 @@ RELATED = {
     'korean': ('guides/korean-facial-singapore/', 'Korean facial in Singapore'),
     'spa': ('guides/spa-supplies-singapore/', 'Spa supplies in Singapore: a facial treatment-room checklist'),
     'pdrn': ('guides/pdrn-facial-singapore/', 'What is PDRN? A guide to the PDRN facial in Singapore'),
+    'ampoule': ('guides/ampoule-vs-serum/', 'Ampoule vs serum: what is the difference?'),
+    'glass': ('guides/glass-skin-facial-singapore/', 'Glass skin facial in Singapore'),
 }
 
 
@@ -684,6 +689,228 @@ PAGES.append(dict(
 ))
 
 # ---------------------------------------------------------------------------
+# Articles batch, 9 Dec 2026 (Meng: "putting up blog posts to boost SEO in the Articles tab").
+# Keyword data: DataForSEO Labs, Google, 9 Dec 2026 (monthly averages to Oct 2026).
+# ---------------------------------------------------------------------------
+
+# 20. How to use a Hydrojelly Mask (parked on 29 Nov 2026, now published). Keyword: "how to use hydrojelly mask",
+# plus "peel off mask" (SG 90/mo) and "modelling mask" (SG 40/mo) variants. B2B, for therapists.
+HOWTO_PAGE['date'] = '2026-12-09'
+PAGES.append(HOWTO_PAGE)
+
+# 21. Ampoule vs serum. Keyword: "ampoule vs serum" (Google SG 390/mo, MY 390/mo), "what is ampoule" (SG 140/mo).
+# SERP (SG, 9 Dec 2026): foreign K-beauty blogs (soulbeauty.se, boomdeahdah.com.my, cellak.com, moidaus.com,
+# tanatasa.sg); no professional or Singapore supplier view. PAA: can I use an ampoule and serum together, can I use
+# an ampoule every day, what is an ampoule used for. ESTHEMAX's range has 100 mL professional serums (no separate
+# ampoule line is listed), so the article explains both and shows how therapists use the serum/ampoule step.
+amp_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=ampoule-vs-serum'
+amp_faqs = [
+    ('What is the difference between an ampoule and a serum?', 'Both are lightweight treatment steps used after toner and before moisturiser. A serum is usually made for steady, everyday use. An ampoule is usually more concentrated and is used as a short booster course or before a special occasion. There is no official definition, so read the ingredient list and directions of each product.'),
+    ('Which comes first, ampoule or serum?', 'Apply the thinnest, most watery texture first and the thicker one after. In most routines that means toner, then ampoule, then serum, then moisturiser. In a professional facial the therapist usually picks one product for this step and seals it under a mask.'),
+    ('Can I use an ampoule and a serum together?', 'Yes, if they suit your skin and do not double up on strong actives. Many people use one or the other, or keep the ampoule for a short course. If your skin feels sensitive, use fewer products and ask your therapist.'),
+    ('Can I use an ampoule every day?', 'Some ampoules are made for daily use for a set number of days and others are weekly boosters. Follow the directions on the product, and stop if your skin feels uncomfortable.'),
+    ('Where can spas in Singapore buy professional serums?', 'ESTHEMAX Singapore Pte Ltd, 2 Jurong East Street 21, #04-13A IMM Building, Singapore 609601, is the official ESTHEMAX distributor for Singapore and also supplies West and East Malaysia. WhatsApp +65 9693 8980 for trade pricing and samples.'),
+]
+PAGES.append(dict(
+    path='guides/ampoule-vs-serum/', date='2026-12-09', tag='Skincare explained',
+    title='Ampoule vs Serum: What\'s the Difference? | ESTHEMAX',
+    desc='Ampoule vs serum explained: strength, texture, when to use each, the right order, and how Singapore spas use them under a Hydrojelly Mask in a facial.',
+    eyebrow='Skincare explained · Singapore',
+    h1='Ampoule vs serum: what is the difference, and how do professionals use them?',
+    intro='An ampoule and a serum are both lightweight treatment steps that go on after toner and before moisturiser. The usual difference is strength and purpose: a serum is made for steady, everyday care, while an ampoule is a more concentrated booster for a short course or a big day. In a professional facial in Singapore, the therapist picks one for your skin, presses it in, and seals it under a Hydrojelly Mask.',
+    image='assets/banners/menu-jars.jpg', alt='ESTHEMAX professional serums and Hydrojelly Mask jars on a treatment-room shelf',
+    crumb='Ampoule vs serum', kind='Article', faqs=amp_faqs,
+    body=sec('Ampoule vs serum at a glance', ul([
+        '<strong>Serum:</strong> a light gel or fluid with a moderate amount of active ingredients, made for daily use over weeks and months. Good for ongoing goals such as hydration or a more even-looking tone.',
+        '<strong>Ampoule:</strong> usually a more concentrated formula, often sold in small bottles or sealed vials. Used as a short course, or when skin feels dry, dull or stressed, for example before an event or after travel.',
+        '<strong>Essence:</strong> the lightest of the three, almost watery. It goes on after toner to prepare the skin for the next steps.',
+    ]) + '<p>These names come from Korean skincare and are not official categories. One brand\'s serum can be stronger than another brand\'s ampoule, so the label matters more than the name.</p>'
+    ) + sec('How to tell what you are buying', ul([
+        '<strong>Read the first ingredients.</strong> Ingredients are listed from the highest amount down. If the active you want is near the top, there is more of it.',
+        '<strong>Check what it is for.</strong> Hydration, a brighter look, or comfort for sensitive-feeling skin each call for different formulas.',
+        '<strong>Follow the directions.</strong> Daily, twice a week or a seven-day course: the brand tells you how it was designed to be used.',
+        '<strong>Patch-test new products</strong>, especially strong actives, and stop if your skin feels uncomfortable.',
+    ])) + sec('Can you use an ampoule and a serum together?', '<p>Yes. Layer from the thinnest texture to the thickest: toner, essence, ampoule, serum, then moisturiser and, in the morning, sunscreen. Two rules keep it simple:</p>' + ul([
+        'Do not stack several strong actives at once. If both products contain exfoliating acids or retinoids, pick one.',
+        'More layers are not always better. In Singapore\'s heat and humidity, one well-chosen hydrating step under a light moisturiser is often enough.',
+    ])) + sec('How therapists use the serum or ampoule step in a facial', '<p>In a professional facial, the serum or ampoule is the step where the treatment is tailored to your skin. A typical ESTHEMAX facial runs like this:</p>' + ol([
+        '<strong>Cleanse</strong> with a gentle cleanser such as ' + item('normal-cleanser', 'Normal Cleanser') + '.',
+        '<strong>Exfoliate lightly</strong> with ' + item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + '.',
+        '<strong>Tone</strong> with ' + item('moisture-skin-solution', 'Moisture Skin Solution') + '.',
+        '<strong>Serum or ampoule</strong>, chosen for the skin on the day and pressed in with the hands.',
+        '<strong>Massage</strong> to relax the face.',
+        '<strong>Hydrojelly Mask on top.</strong> The mask is mixed fresh with cold water and smoothed over the serum. As it sets, it forms a seal that keeps the serum in contact with the skin for at least 15 minutes, then lifts off in one piece.',
+        '<strong>Finish</strong> with a cream and ' + item('sun-spf50', 'Sun SPF 50+') + ' for daytime.',
+    ]) + '<p>This is why the serum and the mask are chosen together. See <a href="guides/how-to-use-hydrojelly-mask/">how to use a Hydrojelly Mask</a> for the full method.</p>'
+    ) + sec('ESTHEMAX professional serums and the masks they pair with', '<p>ESTHEMAX serums come in 100 mL professional sizes for the treatment room. Each one pairs naturally with a Hydrojelly formula:</p>' + ul([
+        item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ': a high dose of hyaluronic acid in a short ingredient list, for skin that feels dry or dehydrated. Pairs with the ' + mask('Hyaluronic Acid') + '.',
+        item('hydro-serum', 'Hydro Serum') + ': urea, sodium hyaluronate and panthenol for skin that feels dry and tight. Pairs with the ' + mask('Cica Complexion Care') + ' for sensitive-feeling skin.',
+        item('nano-egf-serum', 'Nano EGF Serum') + ': sh-Oligopeptide-1 (EGF) with squalane and ceramide, for mature-looking skin. Pairs with the ' + mask('Resilience Caviar') + ' or ' + mask('Salmon DNA PDRN') + '.',
+        item('ala-13-serum', 'ALA-13 Serum') + ': made for professional facials for acne-prone skin, often used with blue LED. Pairs with the ' + mask('Purifying Activated Charcoal') + ' or ' + mask('Green Tea Tree') + '.',
+    ]) + '<p>See all <a href="serums.html">professional serums</a>, or compare the 38 Hydrojelly formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('Want the professional version?', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and we will suggest a partner close to you in Singapore.</p>'
+    ) + sec('Questions people ask', faq_block(amp_faqs)) + related(['howto', 'guide', 'spa', 'hydrating']) + sec(
+        'Run a spa, clinic or salon?', '<p>Stock professional serums in back-bar sizes and pair them with Hydrojelly Masks for a facial clients remember. <a href="' + amp_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. Training is available on request. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Get trade pricing for serums and masks', 'Tell us your business name and the facials you offer, and we will suggest serum and Hydrojelly pairings and send trade pricing. Samples are available on request.',
+        "Hi ESTHEMAX, I read your ampoule vs serum guide and would like trade pricing for serums and Hydrojelly Masks.", 'ampoule vs serum article'),
+))
+
+# 22. Glass skin facial. Keywords: "glass skin" (Google SG 390/mo KD 14; MY 880/mo KD 8), "glass skin facial"
+# (SG 70/mo, MY 50/mo), "glass skin facial singapore". SERP (SG, 9 Dec 2026): map pack of Korean facial salons,
+# Lemon8, a medical clinic, Lifestyle Asia, Facebook (BB Glow), Her World (Rejuran). PAA: "What is a glass skin facial?".
+# Cosmetic wording only; medical "glass skin" procedures (skin boosters, BB Glow, lasers) are out of scope.
+glass_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=glass-skin-facial-singapore'
+glass_faqs = [
+    ('What is a glass skin facial?', 'A glass skin facial is a professional facial designed for the Korean "glass skin" look: skin that looks smooth, clear, plump with hydration and naturally luminous. It combines gentle cleansing and exfoliation, layers of hydration, facial massage and a Hydrojelly Mask. It is a cosmetic facial with no needles.'),
+    ('How long does the glass skin look last after a facial?', 'Skin usually looks its most radiant straight after the facial and in the days that follow. How long the look lasts depends on your skin and your daily routine, especially gentle cleansing, a moisturiser and daily sunscreen.'),
+    ('Is a glass skin facial suitable for sensitive skin?', 'Often, yes, because it is built on hydration rather than strong exfoliation. Tell your therapist if your skin is sensitive or reactive, and they can choose gentler steps and a soothing mask such as the Cica Complexion Care Hydrojelly Mask.'),
+    ('Is a glass skin facial the same as BB Glow or a skin booster?', 'No. Skin boosters and similar injectable or needle-based treatments are medical procedures carried out by doctors. A glass skin facial is a cosmetic facial using products on the surface of the skin. Ask a doctor about medical treatments.'),
+    ('Where can I get a glass skin facial in Singapore?', 'ESTHEMAX Hydrojelly Masks are used by partner clinics, spas and salons island-wide in Singapore. WhatsApp +65 9693 8980 with your area or nearest MRT station and we will suggest a partner near you.'),
+]
+PAGES.append(dict(
+    path='guides/glass-skin-facial-singapore/', date='2026-12-09', tag='Facial guide',
+    title='Glass Skin Facial in Singapore: What to Expect | ESTHEMAX',
+    desc='What a glass skin facial is, the steps behind the Korean glass skin look, how to keep the glow, and where to get one with ESTHEMAX Hydrojelly in Singapore.',
+    eyebrow='Facial guide · Singapore',
+    h1='Glass skin facial in Singapore: what it is and what to expect',
+    intro='"Glass skin" is a Korean beauty term for skin that looks so smooth, hydrated and luminous that it seems to reflect light like glass. A glass skin facial is a professional facial built around that look: gentle cleansing and exfoliation, layers of hydration, massage, and a Hydrojelly Mask to finish. It is a cosmetic facial, so it is about how your skin looks and feels, with no needles involved.',
+    image='assets/banners/hero-lady-bg.jpg', alt='Woman with glowing, hydrated-looking skin after a facial with an ESTHEMAX Hydrojelly Mask',
+    crumb='Glass skin facial in Singapore', kind='Article', faqs=glass_faqs,
+    body=sec('What "glass skin" means', '<p>The glass skin look became popular through Korean skincare and is now one of the most requested facial results in Singapore. It describes four things together:</p>' + ul([
+        '<strong>Smooth-looking texture</strong>, with fewer visible flakes and rough patches.',
+        '<strong>Plump hydration</strong>, so skin looks bouncy rather than tight.',
+        '<strong>An even-looking tone</strong>, with a clear, fresh look.',
+        '<strong>A natural, dewy glow</strong>: luminous, not oily.',
+    ]) + '<p>Nobody has poreless skin, and the glass skin look is a goal rather than a promise. A good facial moves skin towards it by focusing on hydration and gentle care rather than harsh treatments.</p>'
+    ) + sec('What happens in a glass skin facial', '<p>Every spa has its own menu, but a glass skin facial with ESTHEMAX products usually follows these steps:</p>' + ol([
+        '<strong>Skin check and cleanse.</strong> Your therapist looks at your skin and removes make-up and sunscreen with a gentle cleanser such as ' + item('normal-cleanser', 'Normal Cleanser') + '.',
+        '<strong>Gentle exfoliation</strong> to smooth the surface, for example ' + item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + '.',
+        '<strong>Toner</strong> such as ' + item('moisture-skin-solution', 'Moisture Skin Solution') + ' to prepare the skin.',
+        '<strong>Hydration layer.</strong> A hyaluronic acid serum such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ', pressed in with the hands.',
+        '<strong>Facial massage</strong> with a cream such as ' + item('collagen-massage-cream', 'Collagen Massage Cream') + ', which relaxes the face and gives a fresh look.',
+        '<strong>Hydrojelly Mask.</strong> Mixed fresh with cold water, smoothed over the serum and left for at least 15 minutes. As it sets it forms a seal over the skin, then peels off in one piece to reveal the glow.',
+        '<strong>Dewy finish.</strong> A light cream such as ' + item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream') + ', and ' + item('sun-spf50', 'Sun SPF 50+') + ' for daytime.',
+    ])) + sec('The Hydrojelly Masks therapists choose for the glass skin look', '<p>The mask is the step that brings the look together. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and these formulas are popular for a glass skin facial:</p>' + ul([
+        mask('Hyaluronic Acid') + ': for skin that feels dry or dull.',
+        mask('Radiance Biotin') + ': for skin that looks dull, with uneven-looking texture.',
+        mask('Illuminating Orange') + ': for a brighter, more radiant-looking complexion.',
+        mask('Brightening Complex') + ': for a more even-looking skin tone.',
+    ]) + '<p>Your therapist may mix and match by area or choose another of the 38 formulas for your skin. Compare them in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or see the <a href="hydrojelly-collection.html">full Hydrojelly collection</a>.</p>'
+    ) + sec('Glass skin facial vs medical "glass skin" treatments', '<p>Some clinics in Singapore use the words "glass skin" for medical procedures such as skin boosters, needle-based treatments or lasers. Those are carried out by doctors, and you should ask a doctor about them. This guide is about the cosmetic glass skin facial offered by spas and salons, which uses products on the surface of the skin only.</p>'
+    ) + sec('Keeping the glow in Singapore\'s climate', ul([
+        '<strong>Cleanse gently</strong> morning and night. Stripping cleansers leave skin tight and dull-looking.',
+        '<strong>Hydrate in layers</strong>, especially if you spend long hours in air-conditioning.',
+        '<strong>Wear sunscreen every day.</strong> UV exposure is one of the biggest reasons skin looks uneven.',
+        '<strong>Do not over-exfoliate.</strong> Exfoliating too often works against the smooth, calm look.',
+        '<strong>Plan facials ahead of big days.</strong> Chinese New Year falls on 6 and 7 February 2027, and pre-festive slots fill up early. A facial a few days before an event lets skin settle and glow.',
+    ]) + '<p>Your therapist will suggest how often to come back, based on your skin and routine.</p>'
+    ) + sec('Where to get a glass skin facial in Singapore', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and ask for a hydrating facial with an ESTHEMAX Hydrojelly Mask, and we will suggest a partner close to you. See also our <a href="guides/korean-facial-singapore/">Korean facial guide</a> and the <a href="skin-concerns/hydrating-facial/">hydrating facial</a>.</p>'
+    ) + sec('Questions clients ask', faq_block(glass_faqs)) + related(['korean', 'hydrating', 'brightening', 'pdrn']) + sec(
+        'Run a spa or salon?', '<p>Clients are searching for glass skin facials. Build one around ESTHEMAX serums and Hydrojelly Masks. <a href="' + glass_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Find a glass skin facial near you', 'Tell us your area in Singapore, and we will suggest a partner clinic, spa or salon that uses ESTHEMAX Hydrojelly Masks.',
+        "Hi ESTHEMAX, I'd like a glass skin facial with a Hydrojelly Mask. Which partner is near me?", 'glass skin facial article'),
+))
+
+# ---------------------------------------------------------------------------
+# Articles hub (/beauty-resource.html), sitemap.xml and llms.txt
+# Every page under guides/ is an article. Running this script lists it on the Articles hub
+# (static HTML, crawlable), adds it to sitemap.xml and adds it to llms.txt, so a new weekly
+# article only needs a PAGES entry. Give new articles a `date` and a `tag`.
+# ---------------------------------------------------------------------------
+
+ARTICLE_TAGS = {  # tags for articles written before `tag` existed
+    'guides/post-laser-skin-comfort/': 'For spas &amp; clinics',
+    'guides/after-chemical-peel-care/': 'For spas &amp; clinics',
+    'guides/why-mask-after-facial/': 'For spas &amp; clinics',
+    'guides/hydrojelly-mask-supplier-singapore/': 'For spas &amp; clinics',
+    'guides/korean-facial-singapore/': 'Facial guide',
+    'guides/spa-supplies-singapore/': 'For spas &amp; clinics',
+    'guides/pdrn-facial-singapore/': 'Facial guide',
+    'guides/how-to-use-hydrojelly-mask/': 'For spas &amp; clinics',
+}
+EXTRA_ARTICLES = [  # articles not built by this script
+    dict(path='best-hydrojelly-masks/', date='2026-11-29', tag='Buyer\'s guide',
+         h1='Best Hydrojelly masks in Singapore',
+         desc='How clinics, spas and salons in Singapore and Malaysia choose the best Hydrojelly Mask, with picks by treatment goal.',
+         image='assets/banners/why-hydrojelly.jpg'),
+]
+HUB = 'beauty-resource.html'
+
+
+def articles():
+    arts = [p for p in PAGES if p['path'].startswith('guides/')] + EXTRA_ARTICLES
+    return sorted(arts, key=lambda p: (p.get('date', TODAY), p['path']), reverse=True)
+
+
+def fmt_date(d):
+    y, m, dd = d.split('-')
+    months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']
+    return f'{int(dd)} {months[int(m) - 1]} {y}'
+
+
+def replace_between(s, start, end, new):
+    a, b = s.index(start) + len(start), s.index(end)
+    return s[:a] + new + s[b:]
+
+
+def build_hub():
+    arts = articles()
+    cards = ''.join(
+        f'\n      <a class="post-card" href="/{p["path"]}">'
+        f'<div class="pc-media"><img src="{p["image"]}" alt="{html.escape(strip_tags(p["h1"]))}" loading="lazy"></div>'
+        f'<div class="pc-body"><div class="pc-meta"><span class="pc-tag">{p.get("tag") or ARTICLE_TAGS.get(p["path"], "Article")}</span>'
+        f'<span class="pc-date">{fmt_date(p.get("date", TODAY))}</span></div>'
+        f'<h3>{p["h1"]}</h3><p>{p["desc"]}</p><span class="pc-more">Read article &rarr;</span></div></a>'
+        for p in arts)
+    grid = f'\n    <div class="post-grid">{cards}\n    </div>\n    '
+    hub_url = f'{SITE}/{HUB}'
+    ld = [
+        {"@context": "https://schema.org", "@type": "CollectionPage", "name": "ESTHEMAX articles", "url": hub_url,
+         "inLanguage": "en-SG", "description": "Articles and guides for spas, clinics and salons in Singapore and Malaysia, and facial guides for their clients.",
+         "publisher": {"@type": "Organization", "name": "ESTHEMAX Singapore Pte Ltd", "url": f"{SITE}/"},
+         "mainEntity": {"@type": "ItemList", "itemListElement": [
+             {"@type": "ListItem", "position": i + 1, "url": f'{SITE}/{p["path"]}', "name": strip_tags(p['h1'])} for i, p in enumerate(arts)]}},
+        {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{SITE}/"},
+            {"@type": "ListItem", "position": 2, "name": "Articles", "item": hub_url}]},
+    ]
+    ld_html = '\n' + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld)
+    path = os.path.join(ROOT, HUB)
+    s = open(path, encoding='utf-8').read()
+    s = replace_between(s, '<!-- ARTICLES:START (generated by tools/build-keyword-pages.py) -->', '<!-- ARTICLES:END -->', grid)
+    s = replace_between(s, '<!-- ARTICLES-LD:START (generated by tools/build-keyword-pages.py) -->', '<!-- ARTICLES-LD:END -->', ld_html)
+    open(path, 'w', encoding='utf-8').write(s)
+    print('wrote', HUB, f'({len(arts)} articles)')
+
+
+def update_sitemap():
+    path = os.path.join(ROOT, 'sitemap.xml')
+    s = open(path, encoding='utf-8').read()
+    added = []
+    for p in PAGES:
+        loc = f'<url><loc>{SITE}/{p["path"]}</loc></url>'
+        if loc not in s:
+            s = s.replace('</urlset>', f'  {loc}\n</urlset>')
+            added.append(p['path'])
+    open(path, 'w', encoding='utf-8').write(s)
+    print('sitemap.xml: added', added or 'nothing')
+
+
+def update_llms():
+    path = os.path.join(ROOT, 'llms.txt')
+    lines = open(path, encoding='utf-8').read().split('\n')
+    added = []
+    for p in articles():
+        url = f'{SITE}/{p["path"]}'
+        if any(f'({url})' in l for l in lines):
+            continue
+        last = max(i for i, l in enumerate(lines) if f'({SITE}/guides/' in l)
+        lines.insert(last + 1, f'- [{strip_tags(p.get("crumb", p["h1"]))}]({url}): {strip_tags(p.get("llms", p["desc"]))}')
+        added.append(p['path'])
+    open(path, 'w', encoding='utf-8').write('\n'.join(lines))
+    print('llms.txt: added', added or 'nothing')
+
+# ---------------------------------------------------------------------------
 # Rendering
 # ---------------------------------------------------------------------------
 
@@ -740,6 +967,9 @@ def main():
         with open(out, 'w', encoding='utf-8') as f:
             f.write(render(p, pre, mid, post))
         print('wrote', p['path'])
+    build_hub()
+    update_sitemap()
+    update_llms()
 
 
 if __name__ == '__main__':

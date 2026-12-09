@@ -416,6 +416,11 @@
       "permanent": true
     },
     {
+      "source": "/articles{/}?",
+      "destination": "/beauty-resource.html",
+      "permanent": true
+    },
+    {
       "source": "/blog{/}?",
       "destination": "/beauty-resource.html",
       "permanent": true
