@@ -12,17 +12,6 @@ window.EM_POSTS = [
     "pdf": ""
   },
   {
-    "id": "how-to-use-hydrojelly",
-    "title": "How to use a Hydrojelly mask, step by step",
-    "date": "2026-08-22",
-    "tag": "Blog",
-    "cover": "assets/banners/collection-slide-1.jpg",
-    "excerpt": "From powder to peel: the mixing ratio, the timing, and the small habits that separate a good Hydrojelly treatment from a great one.",
-    "body": "<p>Every Hydrojelly mask is mixed fresh for each client. The steps are simple, but a few details make a real difference to how the mask sets, how it feels and how cleanly it peels.</p>\n<h3>1. Mix</h3>\n<p>Use 1½ measuring cups of powder to 1 measuring cup of cold distilled water. Cold water only: warm or hot water changes the way the jelly sets. Do not use any other liquid, such as milk or yogurt. If the mix is too thin, add a little more powder. Each formula's key ingredient can change how it mixes, applies and peels, so expect small differences between masks.</p>\n<h3>2. Prepare the skin</h3>\n<p>Ampoules and serums applied under the mask are absorbed more completely, so this is the moment to use them. Talk the application through with the client, including whether to cover the eyes or lips, which some clients prefer left open.</p>\n<h3>3. Apply</h3>\n<p>The mask starts to set within 5 to 6 minutes, so apply the activated jelly as soon as it is mixed. Spread it upward for a lifting effect, and go thicker along the edges, which makes peeling easier. Where the client is comfortable, cover the whole face including the eyelids and lips: a complete mask lifts off in one piece.</p>\n<h3>4. Rest</h3>\n<p>Leave the mask on for at least 15 minutes.</p>\n<h3>5. Peel</h3>\n<p>Lift the mask in the direction of the client's hair growth, never against it. A well-applied Hydrojelly comes away in a single piece.</p>\n<h3>6. Clean up</h3>\n<p>Never put Hydrojelly down the sink. Wipe any excess into the bin with a paper towel, and once the bowl is clear, wipe it out with a damp paper towel.</p>\n<h3>Pairing with LED</h3>\n<p>Not every Hydrojelly is transparent, so for LED treatments use <a href=\"product.html?id=793\">LED Light See-Through</a>, which was created for better light penetration and skin protection. <a href=\"product.html?id=790\">Spot Diminishing ALA</a> is different: its acne-fighting ingredients are activated by blue LED light, and the mask is removed before the LED session begins.</p>\n<h3>Beyond the face</h3>\n<p>Hydrojelly can also be used on other parts of the body to calm irritation and inflammation, for example after laser treatments or waxing. The formulas used for repair are <a href=\"product.html?id=781\">Intensive Aftercare</a>, <a href=\"product.html?id=796\">Blue Glacier Cryo</a>, <a href=\"product.html?id=794\">Discoloration Alpha Arbutin</a>, <a href=\"product.html?id=776\">Pure Himalayan White Tea</a>, <a href=\"product.html?id=799\">Green Tea Tree</a> and <a href=\"product.html?id=805\">Salmon DNA PDRN</a>.</p>",
-    "youtube": "",
-    "pdf": ""
-  },
-  {
     "id": "hydrojelly-by-skin-type",
     "title": "Which Hydrojelly for which skin? A guide by skin type",
     "date": "2026-09-01",

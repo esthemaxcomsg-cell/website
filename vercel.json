@@ -416,6 +416,11 @@
       "permanent": true
     },
     {
+      "source": "/articles{/}?",
+      "destination": "/beauty-resource.html",
+      "permanent": true
+    },
+    {
       "source": "/blog{/}?",
       "destination": "/beauty-resource.html",
       "permanent": true
@@ -423,6 +428,18 @@
     {
       "source": "/blog/:path+",
       "destination": "/beauty-resource.html",
+      "permanent": true
+    },
+    {
+      "source": "/beauty-resource.html",
+      "has": [
+        {
+          "type": "query",
+          "key": "id",
+          "value": "how-to-use-hydrojelly"
+        }
+      ],
+      "destination": "/guides/how-to-use-hydrojelly-mask/",
       "permanent": true
     },
     {
