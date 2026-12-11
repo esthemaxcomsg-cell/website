@@ -32,6 +32,9 @@ function brand(v) {
   return v;
 }
 
+// Withdrawn products (by code): never served, even if a copy is still in the CMS. Their old URLs return 404.
+const GONE = ['791'];
+
 async function loadCatalog() {
   try {
     const key = await sbKey();
@@ -40,7 +43,7 @@ async function loadCatalog() {
     });
     if (r.ok) {
       const rows = await r.json();
-      const masks = rows.filter(x => x.kind === 'mask').map(x => brand(x.data));
+      const masks = rows.filter(x => x.kind === 'mask' && !GONE.includes(String(x.data && x.data.code))).map(x => brand(x.data));
       const skincare = rows.filter(x => x.kind === 'skincare').map(x => brand(x.data));
       if (masks.length || skincare.length) return { masks, skincare };
     }

@@ -23,7 +23,7 @@ and blog data are loaded as scripts. Use the local server above.)
 | --- | --- |
 | `index.html` | Home. Video hero, Hydrojelly collection strip, category grid, why-us, FAQ, contact |
 | `shop.html` | Collection landing. Video hero and the five product categories |
-| `hydrojelly-collection.html` | All 38 Hydrojelly masks, filterable, plus sets and samples |
+| `hydrojelly-collection.html` | All 37 Hydrojelly masks, filterable, plus sets and samples |
 | `serums.html` | Serums |
 | `innovation-creams.html` | Innovation creams |
 | `cleansers.html` | Cleansers, enzyme powder, toner |

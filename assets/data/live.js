@@ -17,8 +17,23 @@
     if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = brand(v[k]); return o; }
     return v;
   }
+  /* Withdrawn products (by code): kept off every page even if a copy is still in the CMS,
+     together with any post links that point to them. */
+  var GONE = ['791'];
+  function drop(rows) {
+    return rows.filter(function (r) {
+      return !(r && r.kind === 'mask' && r.data && GONE.indexOf(String(r.data.code)) > -1);
+    }).map(function (r) {
+      if (!r || r.kind !== 'post' || !r.data || typeof r.data.body !== 'string') return r;
+      var body = r.data.body;
+      GONE.forEach(function (c) { body = body.replace(new RegExp('<li><a href="(?:/)?product\\.html\\?id=' + c + '">[^<]*</a></li>', 'g'), ''); });
+      var d = {}; for (var k in r.data) d[k] = r.data[k]; d.body = body;
+      return { kind: r.kind, id: r.id, ord: r.ord, data: d };
+    });
+  }
   function apply(rows) {
     if (!Array.isArray(rows) || !rows.length) return false;
+    rows = drop(rows);
     var by = {};
     rows.forEach(function (r) { (by[r.kind] = by[r.kind] || []).push(brand(r.data)); });
     var old = window.EM || {};
