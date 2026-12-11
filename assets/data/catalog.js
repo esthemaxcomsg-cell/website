@@ -264,19 +264,6 @@ window.EM = {
    "ingredients": "Potassium Alginate, Algin, *Oryza Sativa (Rice) Powder, Sodium Hyaluronate, Glucose, *Cocos Nucifera (Coconut) Fruit Powder, *Salix Alba (Willow) Bark Extract, Calcium Sulfate, Diatomaceous Earth, Sodium Chloride, \u0003Magnesium Sulfate, 5-Aminolevulinic acid, Potassium Chloride, Eucalyptus Globulus Leaf Oil, Mentha Piperita\u0003 (Peppermint) Oil, Ultramarines. *Certified Organic Ingredients."
   },
   {
-   "code": "791",
-   "name": "CBD 1000mg Dope",
-   "dot": "#6B7A2A",
-   "tags": "Calm · Balance",
-   "cats": [
-    "calm"
-   ],
-   "img": "assets/products/us/791.jpg",
-   "desc": "CBD is a nearly perfect skin care extract suitable for all skin types. It shows significant promise as an anti-inflammatory, balancing skin hydration, helping oily skin, and controlling oil production.",
-   "concerns": "Breakouts, Acne-Prone, Sensitive, Redness, Eczema, Psoriasis, Rosacea, Atopic Dermatitis.",
-   "ingredients": "Potassium Alginate, Algin, *Oryza Sativa (Rice) Powder, Sodium Hyaluronate, *Camellia Sinensis (Green Tea) Leaf Powder, Glucose, *Cocos Nucifera (Coconut) Fruit Powder, *Salix Alba (Willow) Bark Extract,\u0003 *Centella Asiatica (Gotu Kola) Extract, Calcium Sulfate, Diatomaceous Earth, Cannabidiol, Magnesium Sulfate, \u0003Potassium Chloride, Sodium Chloride, Chromium Oxide Greens. *Certified Organic Ingredients."
-  },
-  {
    "code": "792",
    "name": "Youthful Elixir",
    "dot": "#C9A227",

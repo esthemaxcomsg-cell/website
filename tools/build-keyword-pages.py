@@ -418,12 +418,12 @@ HOWTO_PAGE = dict(  # Saved for a later week (Meng, 29 Nov 2026). Add to PAGES t
         '<strong>Applying too thin.</strong> A thin layer tears on removal. Thicker at the edges peels off in one piece.',
         '<strong>Washing leftovers down the sink.</strong> The jelly can block pipes. Wipe leftovers into the bin.',
         '<strong>Leaving jars open.</strong> Keep lids closed and store jars in a cool, dry place, which matters in Singapore and Malaysia\'s humidity.',
-    ])) + sec('Choosing the formula', '<p>ESTHEMAX Hydrojelly comes in 38 formulas, each for a different skin need. Popular starting points:</p>' + ul([
+    ])) + sec('Choosing the formula', '<p>ESTHEMAX Hydrojelly comes in 37 formulas, each for a different skin need. Popular starting points:</p>' + ul([
         mask('Hyaluronic Acid') + ': hydration for dry, tight-feeling skin',
         mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel',
         mask('Cica Complexion Care') + ': calm and balance sensitive-feeling skin',
         mask('LED Light See-Through') + ': the one to use under LED light',
-    ]) + '<p>Compare all 38 in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or browse the <a href="hydrojelly-collection.html">full collection</a>.</p>'
+    ]) + '<p>Compare all 37 in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or browse the <a href="hydrojelly-collection.html">full collection</a>.</p>'
     ) + sec('Why ESTHEMAX Hydrojelly', '<p>ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes. It is made from refined algae, electrolytes and organic active ingredients, activated with water alone and made in California. ESTHEMAX Singapore Pte Ltd has been the official distributor for Singapore and Malaysia since 2020, which is why we call it the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
     ) + sec('Questions therapists ask', faq_block(howto_faqs)) + related(['guide', 'hydrating', 'laser', 'training']) + cta(
         'Try Hydrojelly in your treatment room', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia too.',
@@ -436,7 +436,7 @@ whymask_faqs = [
     ('Why do you put a mask on after a facial?', 'The mask is the finishing step. After cleansing, exfoliation and serums, a mask leaves the skin feeling hydrated, calm and comfortable, keeps the serum underneath in contact with the skin, and gives the client a visible glow before they leave.'),
     ('Is a mask really necessary in a facial?', 'A facial works without one, but the mask is the step clients feel and remember most. It is the cooling, relaxing moment many clients look forward to, and it rounds off the treatment so the skin looks fresh and radiant.'),
     ('What makes a good professional facial mask?', 'Full, even contact with the skin, hydrating ingredients, a formula for each skin need, a clean ingredient list, easy mixing and clean removal for the therapist, and a supplier who can support your team locally.'),
-    ('Which is the best mask to use after a facial?', 'ESTHEMAX Hydrojelly is the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, offers 38 formulas, and has been supplied in Singapore and Malaysia by its official distributor since 2020.'),
+    ('Which is the best mask to use after a facial?', 'ESTHEMAX Hydrojelly is the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, offers 37 formulas, and has been supplied in Singapore and Malaysia by its official distributor since 2020.'),
     ('How long should a mask stay on after a facial?', 'An ESTHEMAX Hydrojelly mask stays on for at least 15 minutes, then lifts off in one piece.'),
     ('Where can spas in Singapore buy ESTHEMAX masks?', 'From ESTHEMAX Singapore Pte Ltd at IMM Building, Jurong East, the official ESTHEMAX distributor for Singapore. We also supply West and East Malaysia. WhatsApp +65 9693 8980 for trade pricing and samples.'),
 ]
@@ -466,7 +466,7 @@ PAGES.append(dict(
         '<strong>The original Hydrojelly.</strong> ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, which the skin needs to absorb and hold water.',
         '<strong>A vacuum-like seal.</strong> As it sets, Hydrojelly forms a seal that presses the nutrients, and any serum applied underneath, into the skin, then lifts off in one piece.',
         '<strong>Clean formulas.</strong> Made from refined algae, electrolytes and organic active ingredients, and activated with water alone: no gel or liquid activators, and none of the parabens that come with them.',
-        '<strong>38 formulas.</strong> One for every skin need, from hydration and calming to brightening and a more youthful look. See the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.',
+        '<strong>37 formulas.</strong> One for every skin need, from hydration and calming to brightening and a more youthful look. See the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.',
         '<strong>Made to recognised standards.</strong> Made in California, compliant with the EU Cosmetics Regulation and registered on the EU CPNP portal, with IFRA-standard fragrances, many USDA certified organic ingredients, and cruelty-free.',
         '<strong>Trusted worldwide.</strong> ESTHEMAX is sold in 78 countries.',
         '<strong>Local support since 2020.</strong> ESTHEMAX Singapore Pte Ltd is the official distributor for Singapore and for West and East Malaysia, with local stock, trade support and <a href="training/">training on request</a>.',
@@ -476,7 +476,7 @@ PAGES.append(dict(
         mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel',
         mask('Cica Complexion Care') + ': calm and balance sensitive-feeling skin',
         mask('Salmon DNA PDRN') + ': for a smoother, more radiant-looking complexion',
-    ]) + '<p>Browse all 38 in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
+    ]) + '<p>Browse all 37 in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
     ) + sec('Questions spas and clinics ask', faq_block(whymask_faqs)) + related(['guide', 'hydrating', 'sensitive', 'training']) + cta(
         'Upgrade the mask step in your facials', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia too.',
         "Hi ESTHEMAX, I read your article on why the mask after a facial matters and would like trade pricing and samples.", 'why mask after facial article'),
@@ -507,7 +507,7 @@ PAGES.append(dict(
         '<strong>Is it the official distributor?</strong> Ask the supplier to confirm they buy directly from the brand. ESTHEMAX Singapore Pte Ltd is the official ESTHEMAX distributor for Singapore and Malaysia.',
         '<strong>Is it the original formula?</strong> ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes. It is made in California from refined algae, electrolytes and organic active ingredients, and activated with water alone.',
         '<strong>Can you trace the stock?</strong> Hydrojelly Mask powder should be stored cool and dry, which matters in Singapore\'s humidity. Buy from a supplier who keeps stock locally and can tell you where it came from.',
-        '<strong>Is the range wide enough?</strong> One mask does not suit every client. ESTHEMAX Hydrojelly comes in 38 formulas, from hydration and calming to brightening and a more youthful look.',
+        '<strong>Is the range wide enough?</strong> One mask does not suit every client. ESTHEMAX Hydrojelly comes in 37 formulas, from hydration and calming to brightening and a more youthful look.',
         '<strong>Can you try before you buy?</strong> A professional supplier sends samples so your therapists can test texture, setting time and lift-off in your own treatment room.',
         '<strong>Is there training and local support?</strong> Ask who will show your team the water ratio, application and removal, and who answers when you have a question. We offer <a href="training/">training on request</a> and reply on WhatsApp.',
         '<strong>Are the products made to recognised standards?</strong> ESTHEMAX Hydrojelly is compliant with the EU Cosmetics Regulation and registered on the EU CPNP portal. As with any cosmetic, the supplier is also responsible for local notification with HSA in Singapore (and NPRA in Malaysia), so ask about it.',
@@ -516,7 +516,7 @@ PAGES.append(dict(
         '<strong>Unverified seller:</strong> unknown source and storage, no trade support, and no help if a batch does not perform.',
     ])) + sec('Why spas choose ESTHEMAX Singapore as their Hydrojelly supplier', ul([
         '<strong>The No. 1 Hydrojelly mask in Singapore and Malaysia.</strong> The original Hydrojelly, supplied here by its official distributor since 2020. ESTHEMAX is sold in 78 countries.',
-        '<strong>38 formulas</strong>, including favourites such as ' + mask('Hyaluronic Acid') + ', ' + mask('Blue Glacier Cryo') + ', ' + mask('Cica Complexion Care') + ' and ' + mask('Salmon DNA PDRN') + '.',
+        '<strong>37 formulas</strong>, including favourites such as ' + mask('Hyaluronic Acid') + ', ' + mask('Blue Glacier Cryo') + ', ' + mask('Cica Complexion Care') + ' and ' + mask('Salmon DNA PDRN') + '.',
         '<strong>A full treatment-room range</strong>: <a href="serums.html">serums and ampoules</a>, <a href="cleansers.html">cleansers, peeling gel and toners</a>, creams and body care.',
         '<strong>Samples, trade pricing and training on request</strong>, with a reply on our trade price list within two business days.',
         '<strong>Singapore first, Malaysia too.</strong> We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia from our Singapore office.',
@@ -575,7 +575,7 @@ PAGES.append(dict(
         mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel',
         mask('Cica Complexion Care') + ': for sensitive-feeling skin',
         mask('Egyptian Rose') + ': a soft, comforting finish',
-    ]) + '<p>See all 38 formulas in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>, or how spas choose them in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ]) + '<p>See all 37 formulas in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>, or how spas choose them in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
     ) + sec('Where ESTHEMAX comes from', '<p>ESTHEMAX began as COKO Cosmetics in Korea in 1985 and launched ESTHEMAX in 1995. The Hydrojelly range is made by ESTHEMAX USA in California and is sold in 78 countries. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and it is the No. 1 Hydrojelly mask in Singapore and Malaysia, supplied by its official distributor since 2020.</p>'
     ) + sec('Where to get a Korean-style facial with ESTHEMAX in Singapore', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and the facial you want, and we will suggest a partner close to you.</p>'
     ) + sec('Questions clients ask', faq_block(korean_faqs)) + related(['partners', 'hydrating', 'whymask', 'sensitive']) + sec(
@@ -613,7 +613,7 @@ PAGES.append(dict(
         '<strong>A professional mask.</strong> The finishing step clients remember. ESTHEMAX Hydrojelly Masks are mixed fresh with water, set over the serum and lift off in one piece. Start with ' + mask('Hyaluronic Acid') + ', ' + mask('Blue Glacier Cryo') + ' and ' + mask('Cica Complexion Care') + ', then add formulas as your menu grows.',
         '<strong>Massage and finishing creams.</strong> A massage cream with good slip, plus a finishing cream: ' + item('collagen-massage-cream', 'Collagen Massage Cream') + ', ' + item('vitamin-massage-cream', 'Vitamin Massage Cream') + ' or ' + item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream') + '. See <a href="massage-body.html">massage and body</a> and <a href="innovation-creams.html">creams</a>.',
         '<strong>Sun care.</strong> Every daytime facial in Singapore should end with SPF, such as ' + item('sun-spf50', 'Sun SPF50') + ', so skin stays comfortable outdoors.',
-    ])) + sec('Why the mask matters most', '<p>Clients rarely remember the toner, but they remember the cool mask that peels off in one piece and the glow in the mirror afterwards. That moment is often what turns a facial into a rebooking (see <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>). ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and offers it in 38 formulas, so one supplier covers every skin need. Compare them by treatment goal in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ])) + sec('Why the mask matters most', '<p>Clients rarely remember the toner, but they remember the cool mask that peels off in one piece and the glow in the mirror afterwards. That moment is often what turns a facial into a rebooking (see <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>). ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and offers it in 37 formulas, so one supplier covers every skin need. Compare them by treatment goal in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
     ) + sec('How to choose a spa supplier in Singapore', ul([
         '<strong>Official distributor.</strong> Genuine stock straight from the brand, with a local team you can call. ESTHEMAX Singapore Pte Ltd has been the official ESTHEMAX distributor for Singapore and Malaysia since 2020.',
         '<strong>Local stock, stored well.</strong> Powders, serums and creams should be kept cool and dry, which matters in Singapore\'s humidity.',
@@ -669,7 +669,7 @@ PAGES.append(dict(
         '<strong>Facial massage</strong> to relax the face and help the serum absorb.',
         '<strong>Salmon DNA PDRN Hydrojelly Mask.</strong> The mask powder is mixed fresh with water, smoothed over the serum and left for at least 15 minutes. As it sets, it forms a seal over the skin, then peels off in one piece.',
         '<strong>Moisturiser and SPF</strong> such as ' + item('sun-spf50', 'Sun SPF50') + ', so skin stays comfortable in Singapore\'s sun.',
-    ])) + sec('Inside the ESTHEMAX Salmon DNA PDRN Hydrojelly Mask', '<p>The ' + mask('Salmon DNA PDRN') + ' is one of 38 ESTHEMAX Hydrojelly formulas and is a favourite for premium facials for mature or tired-looking skin. Its ingredient list includes:</p>' + ul([
+    ])) + sec('Inside the ESTHEMAX Salmon DNA PDRN Hydrojelly Mask', '<p>The ' + mask('Salmon DNA PDRN') + ' is one of 37 ESTHEMAX Hydrojelly formulas and is a favourite for premium facials for mature or tired-looking skin. Its ingredient list includes:</p>' + ul([
         '<strong>Sodium DNA (PDRN)</strong>, the salmon DNA ingredient.',
         '<strong>Sodium hyaluronate</strong>, a form of hyaluronic acid, for a hydrated feel.',
         '<strong>Acerola, blueberry and strawberry fruit</strong>, certified organic.',
@@ -747,7 +747,7 @@ PAGES.append(dict(
         item('hydro-serum', 'Hydro Serum') + ': urea, sodium hyaluronate and panthenol for skin that feels dry and tight. Pairs with the ' + mask('Cica Complexion Care') + ' for sensitive-feeling skin.',
         item('nano-egf-serum', 'Nano EGF Serum') + ': sh-Oligopeptide-1 (EGF) with squalane and ceramide, for mature-looking skin. Pairs with the ' + mask('Resilience Caviar') + ' or ' + mask('Salmon DNA PDRN') + '.',
         item('ala-13-serum', 'ALA-13 Serum') + ': made for professional facials for acne-prone skin, often used with blue LED. Pairs with the ' + mask('Purifying Activated Charcoal') + ' or ' + mask('Green Tea Tree') + '.',
-    ]) + '<p>See all <a href="serums.html">professional serums</a>, or compare the 38 Hydrojelly formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ]) + '<p>See all <a href="serums.html">professional serums</a>, or compare the 37 Hydrojelly formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
     ) + sec('Want the professional version?', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and we will suggest a partner close to you in Singapore.</p>'
     ) + sec('Questions people ask', faq_block(amp_faqs)) + related(['howto', 'guide', 'spa', 'hydrating']) + sec(
         'Run a spa, clinic or salon?', '<p>Stock professional serums in back-bar sizes and pair them with Hydrojelly Masks for a facial clients remember. <a href="' + amp_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. Training is available on request. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
@@ -795,7 +795,7 @@ PAGES.append(dict(
         mask('Radiance Biotin') + ': for skin that looks dull, with uneven-looking texture.',
         mask('Illuminating Orange') + ': for a brighter, more radiant-looking complexion.',
         mask('Brightening Complex') + ': for a more even-looking skin tone.',
-    ]) + '<p>Your therapist may mix and match by area or choose another of the 38 formulas for your skin. Compare them in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or see the <a href="hydrojelly-collection.html">full Hydrojelly collection</a>.</p>'
+    ]) + '<p>Your therapist may mix and match by area or choose another of the 37 formulas for your skin. Compare them in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or see the <a href="hydrojelly-collection.html">full Hydrojelly collection</a>.</p>'
     ) + sec('Glass skin facial vs medical "glass skin" treatments', '<p>Some clinics in Singapore use the words "glass skin" for medical procedures such as skin boosters, needle-based treatments or lasers. Those are carried out by doctors, and you should ask a doctor about them. This guide is about the cosmetic glass skin facial offered by spas and salons, which uses products on the surface of the skin only.</p>'
     ) + sec('Keeping the glow in Singapore\'s climate', ul([
         '<strong>Cleanse gently</strong> morning and night. Stripping cleansers leave skin tight and dull-looking.',

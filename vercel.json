@@ -808,24 +808,6 @@
         {
           "type": "query",
           "key": "id",
-          "value": "791"
-        }
-      ],
-      "missing": [
-        {
-          "type": "query",
-          "key": "cms"
-        }
-      ],
-      "destination": "/products/cbd-1000mg-dope-hydrojelly-mask",
-      "permanent": true
-    },
-    {
-      "source": "/product.html",
-      "has": [
-        {
-          "type": "query",
-          "key": "id",
           "value": "792"
         }
       ],
