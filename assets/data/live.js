@@ -1,6 +1,6 @@
 /* Loads the published content from Supabase and swaps it in for the files
    shipped with the site (catalog.js / posts.js), which stay as a fallback.
-   Runs before each page's own script so the page simply renders live data.
+   Runs before each page's own script. It never blocks: see the note near the bottom.
    A copy is kept in this browser so later pages open instantly; it is refreshed
    in the background and used only while it is fresh. */
 (function () {
@@ -48,24 +48,31 @@
 
   var cached = null;
   try { cached = JSON.parse(localStorage.getItem(KEY)); } catch (e) {}
-  var fresh = cached && cached.rows && Date.now() - cached.t < FRESH;
+  var AGE = cached && cached.rows ? Date.now() - cached.t : Infinity;
+  var fresh = AGE < FRESH;
+  var usable = AGE < 30 * 24 * 60 * 60 * 1000;
 
-  if (fresh) {
-    apply(cached.rows);
-  } else {
-    /* first visit (or stale copy): fetch before the page draws, so it never shows old content */
-    var got = false;
-    try {
-      var x = new XMLHttpRequest();
-      x.open('GET', url, false);
-      x.setRequestHeader('apikey', cfg.key); x.setRequestHeader('Authorization', 'Bearer ' + cfg.key);
-      x.send(null);
-      if (x.status === 200) { var rows = JSON.parse(x.responseText); if (apply(rows)) { save(rows); got = true; } }
-    } catch (e) {}
-    if (!got && cached && cached.rows) apply(cached.rows);
+  /* Nothing here waits on the network any more: the page draws at once from this browser's copy
+     (or the files shipped with the site on a first visit), then the live content is fetched in the
+     background. If it differs from what was drawn, the page reloads once so it shows the live
+     version; the fresh copy then makes every later page instant. */
+  /* posts are only compared on pages that load posts.js; on the others a difference there changes nothing on screen */
+  var hadPosts = !!window.EM_POSTS;
+  var snap = function () { return JSON.stringify([brand(window.EM), hadPosts ? brand(window.EM_POSTS) : 0]); };
+  if (usable) apply(cached.rows);
+
+  if (!fresh && window.fetch) {
+    var drawn = snap();
+    fetch(url, { headers: headers }).then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rows) {
+        if (!Array.isArray(rows) || !rows.length) return;
+        save(rows);
+        apply(rows);
+        if (snap() === drawn) return;
+        var last = 0; try { last = +sessionStorage.getItem('em_live_reload') || 0; } catch (e) {}
+        if (Date.now() - last < 60000) return;            /* never loop */
+        try { sessionStorage.setItem('em_live_reload', String(Date.now())); } catch (e) {}
+        location.reload();
+      }).catch(function () {});
   }
-
-  /* keep the copy current for the next page */
-  if (window.fetch) fetch(url, { headers: headers }).then(function (r) { return r.ok ? r.json() : null; })
-    .then(function (rows) { if (Array.isArray(rows) && rows.length) save(rows); }).catch(function () {});
 })();

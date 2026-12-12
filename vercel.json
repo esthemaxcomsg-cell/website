@@ -1371,5 +1371,16 @@
     "api/product-page.js": {
       "includeFiles": "{product.html,assets/data/catalog.js,assets/data/supabase-config.js,assets/product-url.js}"
     }
-  }
+  },
+  "headers": [
+    {
+      "source": "/assets/(.*)\\.(jpg|jpeg|png|webp|mp4|svg|ico|woff2)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=86400, stale-while-revalidate=604800"
+        }
+      ]
+    }
+  ]
 }

@@ -13,7 +13,8 @@
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
   :root {
     --cream: #F7F1E6;
@@ -1146,10 +1147,14 @@
     // the film only downloads once the visitor starts scrolling towards it, so the first view of the page stays light
     let loaded = false;
     const loadFilm = () => { if (loaded) return; loaded = true; v.preload = 'auto'; v.load(); };
+    // ...and only after the visitor has scrolled at all, so a tall desktop screen does not pull it in at first paint
+    let near = false, scrolled = window.scrollY > 40;
+    const maybeLoad = () => { if (near && scrolled) loadFilm(); };
+    addEventListener('scroll', () => { scrolled = true; maybeLoad(); }, { once: true, passive: true });
     if ('IntersectionObserver' in window) {
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { loadFilm(); io.disconnect(); } }, { rootMargin: '0px 0px 10% 0px' });
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { near = true; maybeLoad(); io.disconnect(); } }, { rootMargin: '0px 0px 10% 0px' });
       io.observe(track);
-    } else loadFilm();
+    } else { near = true; maybeLoad(); }
 
     // ?pdrn=0..1 freezes the section at a given progress (handy for stills)
     const forced = parseFloat(new URLSearchParams(location.search).get('pdrn'));
