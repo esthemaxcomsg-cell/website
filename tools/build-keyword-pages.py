@@ -812,6 +812,222 @@ PAGES.append(dict(
 ))
 
 # ---------------------------------------------------------------------------
+# Week of 14 Dec 2026 (cycle week 3). Helpers for the claude-blog article format
+# (key takeaways, comparison tables, cited external sources).
+# ---------------------------------------------------------------------------
+
+def takeaways(items):
+    return sec('Key takeaways', ul(items))
+
+
+def table(headers, rows):
+    th = ''.join(f'<th style="text-align:left;padding:10px 12px;border-bottom:2px solid #d9cfc2">{h}</th>' for h in headers)
+    trs = ''.join('<tr>' + ''.join(f'<td style="padding:10px 12px;border-bottom:1px solid #ece4d9;vertical-align:top">{c}</td>' for c in r) + '</tr>' for r in rows)
+    return f'<div style="overflow-x:auto;margin-top:12px"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6">{"<thead><tr>" + th + "</tr></thead>"}<tbody>{trs}</tbody></table></div>'
+
+
+def ext(url, text):
+    return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
+
+
+HSA_OVERVIEW = 'https://www.hsa.gov.sg/cosmetic-products/overview/'
+ASEAN_CLAIMS = 'https://hsa.gov.sg/docs/default-source/hprg-cosmetics/appendix-iii-asean-cosmetic-claims-guidelines.pdf'
+HSA_SUPPLIER_ADVISORY = 'https://hsa.gov.sg/docs/default-source/hprg-cosmetics/advisory-for-suppliers-of-cosmetic-products_30jul2024.pdf'
+AAD_FACE_WASH = 'https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101'
+AAD_SUNSCREEN = 'https://www.aad.org/sun-protection/how-to-apply-sunscreen'
+NEA_UV = 'https://www.nea.gov.sg/corporate-functions/weather/ultraviolet-index/uv-radiation-uv-index'
+CC_DOUBLE = 'https://health.clevelandclinic.org/double-cleansing-explained'
+PMC_CLEANSING = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8954092/'
+
+RELATED.update({
+    'salon': ('guides/salon-supplies-singapore/', 'Salon supplies in Singapore: the skincare you need to add facials'),
+    'aftercare': ('guides/what-to-do-after-a-facial/', 'What to do after a facial in Singapore'),
+    'cleanse': ('guides/double-cleansing/', 'Double cleansing: what it is and how to do it'),
+})
+
+# 23. Salon supplies Singapore (B2B, Tue 15 Dec 2026). Google SG, 13 Dec 2026: "salon supplies singapore" 40/mo,
+# KD 49, up 67% month on month; esthemax.com.sg not ranking. SERP: hair-product local pack (Lux Select, Trend Supply,
+# Top Secret), singaporeshoppingmall.com directory, Paragon Traders (equipment), Beauty Garage (hair salon), Parlour
+# Supply. Nobody covers the skincare a beauty salon needs to offer facials, so this article targets that gap and
+# links to the spa supplies checklist (treatment-room angle) to avoid cannibalisation.
+salon_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=salon-supplies-singapore'
+salon_faqs = [
+    ('Where can beauty salons buy professional skincare in Singapore?', 'From an official distributor that keeps stock in Singapore. ESTHEMAX Singapore Pte Ltd, 2 Jurong East Street 21, #04-13A IMM Building, Singapore 609601, is the official ESTHEMAX distributor for Singapore and Malaysia and supplies beauty salons, spas and clinics island-wide.'),
+    ('What skincare does a salon need to start offering facials?', 'A gentle cleanser, a toner, a light exfoliant, one or two serums, a professional mask, a massage or finishing cream and sunscreen. Start small with products that suit most skin types, then add formulas as your facial menu grows.'),
+    ('Do salons need a licence to sell or use cosmetic products?', 'In Singapore, the company that supplies a cosmetic product must notify HSA before it is sold. Salons should buy from suppliers who have done this, and keep the wording they use with clients cosmetic. Ask your supplier to confirm notification for each product.'),
+    ('Can I try products before I stock them?', 'Yes. Samples are available on request for salons, spas and clinics, so your team can test texture, scent and fit with your services first.'),
+    ('Do you supply beauty salons in Malaysia?', 'Yes. ESTHEMAX Singapore supplies salons, spas and clinics in both West and East Malaysia from our Singapore office.'),
+]
+PAGES.append(dict(
+    path='guides/salon-supplies-singapore/', date='2026-12-13', tag='For spas &amp; clinics',
+    title='Salon Supplies Singapore: Skincare to Add Facials | ESTHEMAX',
+    desc='Adding facials to your salon? The skincare a Singapore beauty salon needs, how to buy it safely, and a starter kit from the ESTHEMAX distributor.',
+    eyebrow='Guide for salons · Singapore',
+    h1='Salon supplies in Singapore: the skincare you need to add facials',
+    intro='Most salon supplies in Singapore are hair products, nail tools and equipment. If your salon wants to add facials, you also need professional skincare: a cleanser, toner, exfoliant, serum, mask, finishing cream and sunscreen, in back-bar sizes. Buy it from an official distributor with local stock, samples and training. ESTHEMAX Singapore supplies beauty salons island-wide from IMM Building, Jurong East.',
+    image='assets/banners/menu-jars.jpg', alt='ESTHEMAX professional skincare and Hydrojelly Mask jars ready for a salon facial',
+    crumb='Salon supplies in Singapore', kind='Article', faqs=salon_faqs,
+    body=takeaways([
+        'Salon supplies cover hair, nails, equipment and skincare. Facials need the skincare group.',
+        'A starter facial kit has seven steps: cleanse, tone, exfoliate, serum, mask, cream and SPF.',
+        'Buy from a supplier that has notified each cosmetic product to HSA and gives samples and training.',
+        'A Hydrojelly Mask is an easy add-on that turns a short facial into a memorable one.',
+    ]) + sec('What counts as salon supplies?', '<p><strong>Salon supplies</strong> are the products and tools a beauty or hair salon uses on clients and sells over the counter. In Singapore searches they fall into four groups:</p>' + ul([
+        '<strong>Hair:</strong> colour, treatments, shampoos and styling products.',
+        '<strong>Nails and lashes:</strong> gels, polish, tools and disinfectants.',
+        '<strong>Equipment and furniture:</strong> beds, trolleys, steamers, towels and lamps.',
+        '<strong>Professional skincare:</strong> the products used in facials, also called back-bar products.',
+    ]) + '<p>Hair and equipment suppliers are easy to find. In contrast, professional skincare for facials is harder to source, because it should come from a brand\'s official distributor. This guide covers that group. If you run a dedicated facial room, see our <a href="guides/spa-supplies-singapore/">spa supplies checklist</a> as well.</p>'
+    ) + sec('A starter facial kit for a beauty salon', '<p>You do not need a full spa range to start. One product per step, in professional sizes, lets every therapist give the same facial:</p>' + table(
+        ['Step', 'What it does', 'ESTHEMAX example'],
+        [
+            ['1. Cleanse', 'Removes make-up, sunscreen and sweat', item('normal-cleanser', 'Normal Cleanser') + ' (1,000 mL, all skin types)'],
+            ['2. Tone', 'Refreshes and preps the skin', item('moisture-skin-solution', 'Moisture Skin Solution') + ' (1,000 mL)'],
+            ['3. Exfoliate', 'Smooths the surface for a fresh look', item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel')],
+            ['4. Serum', 'Tailors the facial to the skin', item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ' or ' + item('hydro-serum', 'Hydro Serum') + ' (100 mL)'],
+            ['5. Mask', 'The step clients remember', mask('Hyaluronic Acid') + ' or ' + mask('Cica Complexion Care') + ' Hydrojelly Mask'],
+            ['6. Cream', 'Massage and finish', item('collagen-massage-cream', 'Collagen Massage Cream') + ' or ' + item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream')],
+            ['7. Protect', 'Finishes every daytime facial', item('sun-spf50', 'Sun SPF 50+')],
+        ]) + '<p>Specifically, start with formulas that suit most skin types, then add masks for specific goals once you know what your clients ask for. Compare all 37 Hydrojelly formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('Three easy ways to add facials to a salon menu', ol([
+        '<strong>Express facial.</strong> Cleanse, tone, serum and a Hydrojelly Mask. It fits between hair or nail appointments and needs only a reclining chair.',
+        '<strong>Mask add-on.</strong> Offer a Hydrojelly Mask as an upgrade to an existing service, for example during hair colour processing time if your set-up allows it.',
+        '<strong>Signature facial.</strong> The full seven steps with massage, for salons with a quiet room and a trained therapist.',
+    ]) + '<p>However you start, train your team on the same steps. Our <a href="guides/how-to-use-hydrojelly-mask/">Hydrojelly Mask how-to</a> shows the mixing and application method, and we offer <a href="training/">training on request</a>.</p>'
+    ) + sec('How to buy salon skincare safely in Singapore', ul([
+        '<strong>Check HSA notification.</strong> Cosmetic products must usually be notified to the Health Sciences Authority by the supplier before they are sold in Singapore. Notification is not an approval, and the supplier stays responsible for the product (' + ext(HSA_OVERVIEW, 'HSA: regulatory overview of cosmetic products') + ').',
+        '<strong>Keep claims cosmetic.</strong> Salon menus and posts should describe how skin looks and feels, not medical results. Claims for cosmetics follow the ' + ext(ASEAN_CLAIMS, 'ASEAN Cosmetic Claims Guideline') + ' and the Singapore Code of Advertising Practice.',
+        '<strong>Buy from the official distributor.</strong> You get genuine stock, correct labels and a local team to call. HSA also reminds suppliers of their duties in its ' + ext(HSA_SUPPLIER_ADVISORY, 'advisory for suppliers of cosmetic products') + '.',
+        '<strong>Ask for samples and training</strong> before you commit, so your team is confident on day one.',
+        '<strong>Check storage.</strong> Powders, serums and creams should be kept cool and dry, which matters in Singapore\'s humidity.',
+    ])) + sec('Plan stock before the festive season', '<p>December and the weeks before Chinese New Year (6 and 7 February 2027) are busy for beauty salons. Therefore, if you plan to launch facials or a festive mask add-on, tell us early so we can confirm stock and delivery with you. Trade pricing and samples are on request; we do not publish a minimum order because it depends on your business.</p>'
+    ) + sec('Questions salon owners ask', faq_block(salon_faqs)) + related(['spa', 'supplier', 'guide', 'howto']) + sec(
+        'Open a trade account', '<p>ESTHEMAX Singapore Pte Ltd has been the official ESTHEMAX distributor for Singapore and Malaysia since 2020. <a href="' + salon_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Get a salon starter kit quote', 'Tell us your salon name and the services you offer, and we will suggest a starter facial kit and send trade pricing. Samples are available on request.',
+        "Hi ESTHEMAX, I run a beauty salon and would like trade pricing for a starter facial kit.", 'salon supplies guide'),
+))
+
+# 24. What to do after a facial (consumer, Thu 17 Dec 2026). Planned week-3 keyword "acne facial singapore" is owned
+# by /skin-concerns/acne-prone-skin-facial/, so this week uses facial aftercare. Google SG, 13 Dec 2026:
+# "what to do after facial" 20/mo KD 36 (Nov searches up 200% vs Oct), "what to do after a facial" 20/mo;
+# esthemax.com.sg not ranking. SERP: AI Overview, beautyaffairs.sg, Pinterest, Mamamia, BodyB Spa, a Facebook post.
+# PAA: what to do and not to do after a facial; how many days to get glow after facial; should I break out after a facial.
+after_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=what-to-do-after-a-facial'
+after_faqs = [
+    ('What should you not do after a facial?', 'For the first day or two, avoid strong exfoliants and retinoid products, saunas and hot yoga, long sun exposure, swimming in chlorinated pools and picking at your skin. Your therapist may add advice for the facial you had.'),
+    ('Can I wear make-up after a facial?', 'Many therapists suggest waiting until the evening or the next morning, so your skin can settle and keep the serum and mask benefits. If you need make-up the same day, use clean brushes and a light layer.'),
+    ('How many days does it take to see the glow after a facial?', 'Skin usually looks fresh and more radiant straight after a facial, especially after a Hydrojelly Mask. Some people find their skin looks its best over the next day or two as it settles. A simple routine at home helps the look last.'),
+    ('Is it normal to break out after a facial?', 'A few small spots can sometimes appear after a facial, especially if extractions were done. Keep your routine gentle and avoid picking. If your skin feels sore, hot or uncomfortable, contact your therapist, and see a doctor if it does not settle.'),
+    ('Can I exercise after a facial?', 'Light activity is fine for most people. Avoid heavy sweating for the rest of the day if you can, and wash your face gently as soon as possible after a workout.'),
+]
+PAGES.append(dict(
+    path='guides/what-to-do-after-a-facial/', date='2026-12-13', tag='Facial guide',
+    title='What to Do After a Facial in Singapore | ESTHEMAX',
+    desc='What to do after a facial: the first 48 hours, sunscreen in Singapore, make-up, exercise and a simple routine to keep the Hydrojelly Mask glow for longer.',
+    eyebrow='Facial guide · Singapore',
+    h1='What to do after a facial: aftercare tips for Singapore skin',
+    intro='After a facial, keep your skin clean, hydrated and protected from the sun, and go easy on strong products and heat for the next 24 to 48 hours. In Singapore that means sunscreen every day, a gentle cleanser, a light moisturiser, and no saunas, hot yoga or harsh scrubs for a day or two. These simple steps help the fresh, glowing look from your facial last longer.',
+    image='assets/banners/hero-lady-bg.jpg', alt='Woman with fresh, hydrated-looking skin after a facial with an ESTHEMAX Hydrojelly Mask',
+    crumb='What to do after a facial', kind='Article', faqs=after_faqs,
+    body=takeaways([
+        'Keep the next 24 to 48 hours gentle: clean, hydrate, protect.',
+        'Wear broad-spectrum sunscreen, SPF 30 or higher, and reapply when outdoors.',
+        'Skip strong actives, heat and heavy sweating for a day or two.',
+        'Follow any extra advice your therapist gives for your facial.',
+    ]) + sec('Why aftercare matters', '<p><strong>Facial aftercare</strong> is the simple routine you follow in the hours and days after a professional facial. During a facial your skin is cleansed, exfoliated, massaged and hydrated, often finished with a mask such as a Hydrojelly Mask. Afterwards, however, your skin can feel more sensitive than usual for a short time. Gentle care keeps it comfortable. In addition, it helps the fresh, hydrated look stay.</p>'
+    ) + sec('The first 48 hours: do and avoid', table(
+        ['Do', 'Avoid'],
+        [
+            ['Cleanse gently with lukewarm water and a mild cleanser, then pat dry', 'Scrubs, exfoliating acids and retinoid products'],
+            ['Use a light moisturiser or hydrating serum', 'Saunas, steam rooms, hot yoga and very hot showers'],
+            ['Wear sunscreen and stay in the shade at midday', 'Long sun exposure, especially between 11 am and 3 pm'],
+            ['Drink water and sleep on a clean pillowcase', 'Picking or squeezing spots'],
+            ['Ask your therapist if anything feels uncomfortable', 'Trying several new products at once'],
+        ]) + '<p>The American Academy of Dermatology recommends washing with lukewarm water, using your fingertips rather than a washcloth, and patting dry with a soft towel (' + ext(AAD_FACE_WASH, 'AAD: face washing 101') + '). Likewise, that gentle approach suits the days after a facial.</p>'
+    ) + sec('Sunscreen after a facial in Singapore', '<p>Freshly exfoliated skin needs good sun protection. Moreover, Singapore\'s UV levels are high all year. The National Environment Agency notes that UV levels typically reach Very High and Extreme in the four hours between 11 am and 3 pm on days with little cloud (' + ext(NEA_UV, 'NEA: UV index') + ').</p>' + ul([
+        'Use a broad-spectrum sunscreen with SPF 30 or higher (' + ext(AAD_SUNSCREEN, 'AAD: how to apply sunscreen') + ').',
+        'Apply at least a teaspoon for the face and neck.',
+        'Reapply every two hours outdoors, and after sweating or swimming.',
+    ]) + '<p>For this reason, many ESTHEMAX partner spas finish daytime facials with ' + item('sun-spf50', 'Sun SPF 50+') + '.</p>'
+    ) + sec('Your evening routine after a facial', ol([
+        '<strong>Cleanse gently</strong> to remove sunscreen and sweat. If you wore make-up, see our guide to <a href="guides/double-cleansing/">double cleansing</a>.',
+        '<strong>Hydrate</strong> with a simple serum, for example one with hyaluronic acid.',
+        '<strong>Moisturise</strong> with a light cream that suits the humidity.',
+        '<strong>Leave out strong actives</strong> such as exfoliating acids and retinoids for a day or two, unless your therapist says otherwise.',
+    ])) + sec('Make-up, exercise and swimming', ul([
+        '<strong>Make-up:</strong> many therapists suggest waiting until the evening or next morning. Use clean brushes and a light layer if you need it sooner.',
+        '<strong>Exercise:</strong> light activity is fine. Wash your face gently as soon as you can after heavy sweating.',
+        '<strong>Swimming:</strong> wait a day before chlorinated pools, and wear sunscreen at outdoor pools.',
+    ])) + sec('How the Hydrojelly Mask helps your glow', '<p>Many Singapore spas finish a facial with an ESTHEMAX Hydrojelly Mask. It is mixed fresh with cold water, smoothed over the serum and peels off in one piece after about 15 minutes, leaving skin feeling cool, soft and hydrated. Popular finishing formulas include the ' + mask('Intensive Aftercare') + ', ' + mask('Hyaluronic Acid') + ' and ' + mask('Blue Glacier Cryo') + '. Read <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>, or compare formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('Planning facials before Christmas and Chinese New Year', '<p>If you want fresh-looking skin for a festive event, book your facial a few days before rather than on the day. That way, your skin has time to settle. Chinese New Year falls on 6 and 7 February 2027, and pre-festive slots fill up early.</p>'
+    ) + sec('Where to get a facial with ESTHEMAX in Singapore', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and we will suggest a partner near you.</p>'
+    ) + sec('Questions clients ask', faq_block(after_faqs)) + related(['whymask', 'glass', 'korean', 'hydrating']) + sec(
+        'Run a spa, clinic or salon?', '<p>Give clients an aftercare card and finish every facial with a Hydrojelly Mask and SPF. <a href="' + after_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Find a facial near you', 'Tell us your area in Singapore and we will suggest a partner clinic, spa or salon that uses ESTHEMAX Hydrojelly Masks.',
+        "Hi ESTHEMAX, I'd like a facial with a Hydrojelly Mask. Which partner is near me?", 'facial aftercare article'),
+))
+
+# 25. Double cleansing (skincare explained, Sat 19 Dec 2026). Google SG, 13 Dec 2026: "double cleansing" 170/mo KD 2,
+# "double cleanse" 170/mo KD 2; esthemax.com.sg not ranking. SERP: Allure, CeraVe, Skincare.com, Fresh,
+# Cleveland Clinic, NYT Wirecutter, Medik8; shopping packs. PAA: what is the double cleanse method, is it good to
+# double cleanse every day, can I use micellar water as a double cleanser, who should avoid double cleansing.
+# ESTHEMAX has no oil cleanser in its range, so the article does not claim one.
+dc_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=double-cleansing'
+dc_faqs = [
+    ('What is the double cleanse method?', 'Double cleansing means washing your face twice in one routine: first with an oil-based cleanser, balm or make-up remover to lift sunscreen and make-up, then with a water-based cleanser to remove what is left, such as sweat and dirt.'),
+    ('Is it good to double cleanse every day?', 'Most people only need to double cleanse in the evening, and only on days they wore sunscreen or make-up. In the morning one gentle cleanse is usually enough. If your skin feels tight or dry, cleanse less.'),
+    ('Can I use micellar water as a first cleanse?', 'Yes. Micellar water is a common first step for light make-up and sunscreen. Follow it with a gentle water-based cleanser and rinse.'),
+    ('Who should avoid double cleansing?', 'People with dry or sensitive skin, and anyone who does not wear make-up or water-resistant sunscreen, may do better with one gentle cleanse. Washing too much can leave skin dry and irritated.'),
+    ('Do therapists double cleanse in a facial?', 'Yes, in most professional facials. The therapist removes make-up and sunscreen first, then cleanses again so the skin is clean before exfoliation, serum and a Hydrojelly Mask.'),
+]
+PAGES.append(dict(
+    path='guides/double-cleansing/', date='2026-12-13', tag='Skincare explained',
+    title='Double Cleansing: What It Is and How to Do It | ESTHEMAX',
+    desc='Double cleansing explained: what it is, who needs it in Singapore\'s humidity, how to do it step by step, and why therapists double cleanse before a facial.',
+    eyebrow='Skincare explained · Singapore',
+    h1='Double cleansing: what it is and how to do it',
+    intro='Double cleansing means washing your face twice in one routine: first with an oil-based cleanser or make-up remover, then with a gentle water-based cleanser. The first step lifts sunscreen, make-up and oil; the second removes sweat and dirt. In Singapore, where most people wear sunscreen daily, it is most useful in the evening, while dry or sensitive skin may only need one gentle cleanse.',
+    image='assets/banners/hero-resource.jpg', alt='Mixing bowl with pink ESTHEMAX Hydrojelly Mask, towel and spatula ready after the cleansing step of a facial',
+    crumb='Double cleansing', kind='Article', faqs=dc_faqs,
+    body=takeaways([
+        'First cleanse: oil, balm or micellar water for sunscreen and make-up.',
+        'Second cleanse: a gentle water-based cleanser for sweat and dirt.',
+        'Usually an evening step; one gentle cleanse is enough in the morning.',
+        'Dry or sensitive skin may do better with one cleanse.',
+    ]) + sec('What is double cleansing?', '<p><strong>Double cleansing</strong> is a two-step cleansing method that came from Korean and Japanese skincare. Oil dissolves oil. As a result, an oil-based first cleanse breaks down water-resistant sunscreen, long-wear make-up and excess sebum. A water-based second cleanse then rinses away sweat, dirt and any residue. Cleveland Clinic describes it as "cleansing your face twice, first with an oil-based product" followed by a water-based cleanser (' + ext(CC_DOUBLE, 'Cleveland Clinic: double cleansing explained') + ').</p>'
+    ) + sec('First cleanse vs second cleanse', table(
+        ['', 'First cleanse', 'Second cleanse'],
+        [
+            ['Removes', 'Sunscreen, make-up, excess oil', 'Sweat, dirt, leftover residue'],
+            ['Typical products', 'Cleansing oil, balm, micellar water or make-up remover', 'Gel, foam, cream or milk cleanser'],
+            ['How to use', 'Massage onto dry skin, then emulsify with water and rinse', 'Lather with lukewarm water, rinse and pat dry'],
+            ['Time', 'About 60 seconds', 'About 30 to 60 seconds'],
+        ])
+    ) + sec('Who needs to double cleanse in Singapore?', '<p>Double cleansing is most helpful if you wear make-up or water-resistant sunscreen (' + ext(CC_DOUBLE, 'Cleveland Clinic') + '). In Singapore\'s heat and humidity, that includes many people who reapply sunscreen during the day. However, it is less necessary if:</p>' + ul([
+        'you do not wear make-up and use a light, non-water-resistant sunscreen;',
+        'your skin is dry or sensitive and feels tight after washing;',
+        'you are in the first day or two after a professional facial (see <a href="guides/what-to-do-after-a-facial/">what to do after a facial</a>).',
+    ]) + '<p>Cleveland Clinic also warns that over-washing can lead to dryness and irritation. Similarly, a 2022 scientific review of skin cleansers notes that harsh soaps used again and again can leave skin dry, rough and scaly (' + ext(PMC_CLEANSING, 'Molecules, 2022: soaps and syndets') + '). In other words, more cleansing is not always better, and the gentleness of the second cleanser matters.</p>'
+    ) + sec('How to double cleanse, step by step', ol([
+        '<strong>Start with dry hands and a dry face.</strong> Massage an oil or balm cleanser over the skin. In particular, cover the hairline and jaw, where sunscreen collects.',
+        '<strong>Emulsify.</strong> Add a little lukewarm water so the oil turns milky, then rinse.',
+        '<strong>Second cleanse.</strong> Use a gentle water-based cleanser with your fingertips, not a rough cloth.',
+        '<strong>Rinse and pat dry</strong> with a soft, clean towel. The American Academy of Dermatology recommends lukewarm water and no scrubbing (' + ext(AAD_FACE_WASH, 'AAD: face washing 101') + ').',
+        '<strong>Follow with toner, serum and moisturiser</strong> while the skin is still slightly damp.',
+    ])) + sec('Double cleansing in a professional facial', '<p>Most professional facials begin with a double cleanse. The therapist removes make-up and sunscreen first. Then they cleanse again so the skin is clean and ready. For example, in an ESTHEMAX facial the second cleanse often uses ' + item('normal-cleanser', 'Normal Cleanser') + ', a 1,000 mL professional cleanser for all skin types, followed by ' + item('moisture-skin-solution', 'Moisture Skin Solution') + ', gentle exfoliation with ' + item('enzyme-powder', 'Enzyme Powder') + ', a serum, and a Hydrojelly Mask. Importantly, clean skin lets the serum sit evenly under the mask. See <a href="guides/how-to-use-hydrojelly-mask/">how to use a Hydrojelly Mask</a> for the full method, or compare formulas such as the ' + mask('Hyaluronic Acid') + ' and ' + mask('Cica Complexion Care') + ' in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('Common double cleansing mistakes', ul([
+        '<strong>Using hot water.</strong> In fact, it can leave skin feeling tight and dry.',
+        '<strong>Scrubbing hard</strong> or using rough cloths every night.',
+        '<strong>Double cleansing in the morning</strong> when one gentle cleanse is enough.',
+        '<strong>Skipping moisturiser</strong> afterwards, even in humid weather.',
+        '<strong>Choosing a harsh second cleanser.</strong> Notably, if skin squeaks or feels tight, switch to a gentler one.',
+    ])) + sec('Questions people ask', faq_block(dc_faqs)) + related(['ampoule', 'aftercare', 'howto', 'glass']) + sec(
+        'Run a spa, clinic or salon?', '<p>A clean start makes every facial better. Therefore, stock professional cleansers, toners and Hydrojelly Masks in back-bar sizes. <a href="' + dc_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Get trade pricing for cleansers and masks', 'Tell us your business name and the facials you offer, and we will suggest a cleansing and Hydrojelly set and send trade pricing. Samples are available on request.',
+        "Hi ESTHEMAX, I read your double cleansing guide and would like trade pricing for cleansers and Hydrojelly Masks.", 'double cleansing article'),
+))
+
+# ---------------------------------------------------------------------------
 # Articles hub (/beauty-resource.html), sitemap.xml and llms.txt
 # Every page under guides/ is an article. Running this script lists it on the Articles hub
 # (static HTML, crawlable), adds it to sitemap.xml and adds it to llms.txt, so a new weekly
