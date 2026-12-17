@@ -8,6 +8,10 @@ Run from the repository root after editing the PAGES content below:
 Every guides/ page is an article: the script also lists it on the Articles hub
 (beauty-resource.html), and adds it to sitemap.xml and llms.txt.
 
+Upgrading an existing article: keep its 'date' (first published) and add
+'updated': 'YYYY-MM-DD'. That date becomes the Article schema's dateModified; the
+hub order and datePublished stay the same.
+
 Each page is written to <path>/index.html. The header, footer, styles and scripts come
 from the buyer's guide, so the pages match the rest of the site.
 
@@ -1146,7 +1150,7 @@ def render(p, pre, mid, post):
         {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": i + 1, "name": n, "item": u} for i, (n, u) in enumerate(crumbs)]},
         {"@context": "https://schema.org", "@type": p['kind'], "headline": strip_tags(p['h1']), "name": strip_tags(p['h1']),
-         "url": url, "datePublished": p.get('date', TODAY), "dateModified": p.get('date', TODAY), "inLanguage": "en-SG",
+         "url": url, "datePublished": p.get('date', TODAY), "dateModified": p.get('updated', p.get('date', TODAY)), "inLanguage": "en-SG",
          "author": {"@type": "Organization", "name": "ESTHEMAX Singapore Pte Ltd", "url": f"{SITE}/"},
          "publisher": {"@type": "Organization", "name": "ESTHEMAX Singapore Pte Ltd", "logo": {"@type": "ImageObject", "url": f"{SITE}/assets/logo-esthemax.png"}},
          "image": f'{SITE}/{p["image"]}'},
