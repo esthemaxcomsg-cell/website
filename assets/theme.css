@@ -459,6 +459,7 @@ h1 em { font-style: normal; color: #E2007E; }
 .main-nav { margin: 0; }
 
 /* header drop-down menus (Facials, Pro Knowledge) and the phone menu */
+.nav-dd-btn { display: none; }
 .main-nav { align-items: center; }
 .nav-dd { position: relative; display: inline-flex; align-items: center; }
 .nav-dd > a::after { content: ""; display: inline-block; width: 6px; height: 6px; margin-left: 7px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-3px) rotate(45deg); }
@@ -488,4 +489,74 @@ h1 em { font-style: normal; color: #E2007E; }
   .site-head.nav-open .main-nav { display: flex !important; flex-direction: column; align-items: stretch; gap: 0; position: absolute; top: 100%; right: 0; width: 320px; padding: 10px 20px 22px; background: #fff; border: 1px solid var(--line, #D9CDBB); box-shadow: 0 18px 30px rgba(23,19,14,.1); }
   .site-head.nav-open .nav-dd { display: block; }
   .site-head.nav-open .nav-dd-menu { position: static; opacity: 1; visibility: visible; transform: none; box-shadow: none; border: 0; border-left: 2px solid #F1C4D6; border-radius: 0; padding: 0 0 8px; min-width: 0; }
+}
+
+
+/* ============================================================
+   PHONES AND SMALL TABLETS (Dec 2026 mobile pass)
+   One place for the small-screen fixes, so every page gets them.
+   ============================================================ */
+@media (max-width: 900px) {
+  /* forms: 16px text stops iPhones zooming in when a field is tapped */
+  input, select, textarea { font-size: 16px !important; }
+
+  /* menu button: a full 44px tap target, and an X while the menu is open */
+  .nav-toggle { width: 44px; height: 44px; align-items: center; justify-content: center; margin-right: -10px; }
+  .site-header.nav-open .main-nav, .site-head.nav-open .main-nav { max-height: calc(100vh - 72px); max-height: calc(100dvh - 72px); overscroll-behavior: contain; }
+  html.nav-lock, html.nav-lock body { overflow: hidden; }
+
+  /* menu drop-downs fold away on phones; the arrow button opens them */
+  .nav-dd { position: relative; }
+  .nav-dd-menu { display: none; }
+  .nav-dd.open .nav-dd-menu { display: block; }
+  .nav-dd-btn { position: absolute; top: 2px; right: -8px; width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: var(--ink); cursor: pointer; }
+  .nav-dd-btn::before { content: ""; width: 8px; height: 8px; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .25s ease; }
+  .nav-dd.open .nav-dd-btn::before { transform: translateY(2px) rotate(-135deg); }
+  .nav-open .main-nav > a, .nav-open .nav-dd > a { display: block; border-bottom: 1px solid var(--line) !important; }
+  .main-nav .nav-dd-menu a { padding: 11px 14px; }
+
+  /* breadcrumbs: readable and tappable */
+  .crumbs { font-size: 12.5px !important; letter-spacing: 0.06em !important; line-height: 2; }
+  .crumbs a { display: inline-block; padding: 6px 0; }
+
+  /* footer links: room for a thumb */
+  .footer-grid li { margin-bottom: 2px !important; }
+  .footer-grid a, footer.footer ul a { display: inline-block; padding: 8px 0; font-size: 14.5px !important; }
+  .footer-grid { column-gap: 24px !important; }
+  .site-footer, footer.footer { padding-bottom: 72px; }   /* keeps the last line clear of the WhatsApp button */
+
+  /* category pages (serums, creams, cleansers, massage): one swipeable row of tabs instead of a tall sticky block */
+  .toolbar .tb-in { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-top: 10px; padding-bottom: 10px; }
+  .toolbar .tb-in::-webkit-scrollbar { display: none; }
+  .toolbar .pill { flex: 0 0 auto; white-space: nowrap; padding: 10px 16px; }
+
+  /* Hydrojelly collection: filter chips in one swipeable row, no dummy Filter/Sort labels */
+  .toolbar .pills { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin: 0 -20px; padding: 2px 20px; }
+  .toolbar .pills::-webkit-scrollbar { display: none; }
+  .toolbar .pills .pill { flex: 0 0 auto; white-space: nowrap; border-color: var(--line); }
+  .toolbar .pills .pill.is-active { border-color: var(--ink); }
+  .toolbar-utils { display: none !important; }
+  .toolbar-count { order: -1; width: 100%; }
+}
+
+@media (max-width: 560px) {
+  /* two-up product cards: slimmer padding so names and links are not squeezed */
+  .jelly-card, .pcard, .prod, .rel-card { padding: 12px 10px 18px !important; }
+  .prod-meta h3, .prod-meta h3 a, .jelly-card h3, .rel-card h3 { font-size: 15px !important; line-height: 1.3; }
+  .prod-tags { font-size: 12.5px !important; }
+  .prod-link, .pcard .view { font-size: 13px !important; white-space: nowrap; }
+  .grid { gap: 14px 12px !important; padding-left: 16px !important; padding-right: 16px !important; }
+  .cat-grid { gap: 12px !important; }
+  .cat-card:not(.feature) { padding: 22px 12px 20px !important; }
+  .cat-grid > .cat-card:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* no lonely half-width card at the end */
+
+  /* slider dots: bigger hit area, same look */
+  .dots button { position: relative; }
+  .dots button::after { content: ""; position: absolute; inset: -12px; }
+}
+@media (max-width: 900px) {
+  /* small round buttons keep their look but get a finger-sized hit area */
+  .quick-add::after, .em-qty button::after { content: ""; position: absolute; inset: -8px; }
+  .em-qty button { position: relative; }
+  .footer-contact a { display: inline-block; padding: 6px 0; }
 }
