@@ -167,7 +167,7 @@ PEEL_PAGE = dict(  # On hold (KIV) per Meng, 29 Nov 2026. Not built; add to PAGE
 laser_faqs = [
     ('When can a Hydrojelly mask be used after laser?', 'Only once the skin surface is intact and the practitioner\'s protocol allows a mask. Hydrojelly is a cosmetic mask for comfort and hydration. It is not a wound dressing and is not for broken or freshly resurfaced skin.'),
     ('Which Hydrojelly masks feel most soothing after a laser session?', 'Clinics often choose Intensive Aftercare, Cica Complexion Care, Blue Glacier Cryo for a cooling feel, or Hyaluronic Acid for hydration.'),
-    ('Do Hydrojelly masks need an activator?', 'No. Hydrojelly is a dry powder activated with cold water alone, so there are no gel or liquid activators and none of the preservatives that come with them.'),
+    ('Do Hydrojelly masks need an activator?', 'No. Hydrojelly is a dry powder activated with water alone, so there are no gel or liquid activators and none of the preservatives that come with them.'),
     ('Can clinics in Malaysia order these masks?', 'Yes. ESTHEMAX Singapore supplies clinics in both West and East Malaysia, including Sabah and Sarawak.'),
 ]
 PAGES.append(dict(
@@ -184,7 +184,7 @@ PAGES.append(dict(
         '<strong>A cooling, calming feel</strong> that clients notice straight away.',
         '<strong>Hydration</strong> for skin that feels tight or dry after treatment.',
         '<strong>A premium finish</strong> that turns a review visit into a comfortable treatment.',
-        '<strong>No activator.</strong> Hydrojelly mixes with cold water alone and lifts off in one piece.',
+        '<strong>No activator.</strong> Hydrojelly mixes with water alone and lifts off in one piece.',
     ])) + sec('Masks clinics choose for comfort', ul([
         mask('Intensive Aftercare') + ': soothe and comfort',
         mask('Cica Complexion Care') + ': calm and balance',
@@ -194,7 +194,7 @@ PAGES.append(dict(
         'Confirm with the practitioner that the skin is intact and a mask is allowed.',
         'Cleanse very gently.',
         'Apply a light hydrating serum such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + '.',
-        'Mix the Hydrojelly mask with cold water and apply a thick, even layer. Leave for 15 to 20 minutes, then lift off in one piece.',
+        'Mix the Hydrojelly mask with water and apply a thick, even layer. Leave for 15 to 20 minutes, then lift off in one piece.',
         'Finish with a gentle moisturiser and ' + item('sun-spf50', 'SPF 50+') + '.',
     ])) + sec('Words to use with clients', '<p>Describe the mask as "soothing", "cooling" and "hydrating", and the result as "comfortable, hydrated-feeling skin". Avoid "heals", "repairs damaged skin" or "wound care". Those are medical claims, and in Malaysia some post-procedure products are regulated as medical devices.</p>'
     ) + sec('Questions clinics ask', faq_block(laser_faqs)) + related(['peelcare', 'sensitive', 'guide', 'training']) + cta(
@@ -342,11 +342,11 @@ PAGES.append(concern_page(
     'Skin concern · Sensitive skin', 'Facial for sensitive skin',
     'A gentle, calming facial for skin that reacts easily, built around soothing Hydrojelly masks.',
     'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
-    ('What this facial does', '<p>Sensitive skin needs fewer steps and gentler products. This facial skips harsh scrubs and uses a cool, soothing Hydrojelly mask, so skin feels calm and comfortable. Hydrojelly needs only cold water to activate, with no gel or liquid activator.</p>'),
+    ('What this facial does', '<p>Sensitive skin needs fewer steps and gentler products. This facial skips harsh scrubs and uses a cool, soothing Hydrojelly mask, so skin feels calm and comfortable. Hydrojelly needs only water to activate, with no gel or liquid activator.</p>'),
     ['Cleanse gently.', 'Skip strong exfoliation, or use a very gentle enzyme step if the skin allows.', 'Apply a calming serum.', 'Seal it in with a soothing Hydrojelly mask, then finish with a light moisturiser and SPF.'],
     [mask('Cica Complexion Care') + ': calm and balance', mask('Intensive Aftercare') + ': soothe and comfort', mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel', mask('Pure Himalayan White Tea') + ': clarify and soothe'],
     [item('hyaluronic-acid-100', 'Hyaluronic Acid 100'), item('aloe-gel', 'Aloe Gel'), item('normal-cleanser', 'Normal Cleanser')],
-    [('Is a Hydrojelly mask suitable for sensitive skin?', 'Many therapists choose Hydrojelly for sensitive skin because it activates with cold water alone and lifts off in one piece. As always, the therapist checks the ingredient list and the skin first.'),
+    [('Is a Hydrojelly mask suitable for sensitive skin?', 'Many therapists choose Hydrojelly for sensitive skin because it activates with water alone and lifts off in one piece. As always, the therapist checks the ingredient list and the skin first.'),
      ('What should I avoid before a facial?', 'Tell your therapist about any recent treatments, prescription skincare or reactions, so they can adjust the facial.'),
      ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
     ['laser', 'hydrating', 'partners', 'guide']))
@@ -381,9 +381,9 @@ PAGES.append(dict(
 # 14. Blog article (29 Nov 2026): how to use a Hydrojelly Mask. Keyword: "how to use hydrojelly mask".
 # ESTHEMAX USA HQ rule (4 Dec 2026): never write "jelly mask"; Hydrojelly Masks and jelly masks are different products. No other page owns this informational term.
 howto_faqs = [
-    ('How do you use a Hydrojelly Mask?', 'Mix 1½ measuring cups of Hydrojelly powder with 1 measuring cup of cold distilled water, stir quickly into a smooth paste and apply it straight away, thicker at the edges and in upward strokes. Leave it on for at least 15 minutes, then lift it off in one piece in the direction of hair growth.'),
+    ('How do you use a Hydrojelly Mask?', 'Mix 1½ measuring cups of Hydrojelly powder with 1 measuring cup of water, stir quickly into a smooth paste and apply it straight away, thicker at the edges and in upward strokes. Leave it on for at least 15 minutes, then lift it off in one piece in the direction of hair growth.'),
     ('How long do you leave a Hydrojelly Mask on?', 'At least 15 minutes. The jelly starts to set within 5 to 6 minutes of mixing, then keeps firming into a rubbery layer that peels off in one piece.'),
-    ('Can you mix a Hydrojelly Mask with warm water or toner?', 'No. Use cold distilled water only. Warm water or other liquids change how the jelly sets. Hydrojelly needs no gel or liquid activator.'),
+    ('Can you mix a Hydrojelly Mask with toner or another liquid?', 'No. Use water only. Toner or other liquids change how the jelly sets. Hydrojelly needs no gel or liquid activator.'),
     ('Can you put serum under a Hydrojelly Mask?', 'Yes. Apply a serum or ampoule first, then the jelly on top. As the mask sets it forms a seal over the serum, which is why therapists use it as the last step of a facial.'),
     ('Can a Hydrojelly Mask be used with LED?', 'Use LED Light See-Through, which is made to let the light through. Most other Hydrojelly masks are not transparent. Spot Diminishing ALA is activated by blue LED light and is removed before the LED session.'),
     ('Where can spas in Singapore and Malaysia buy professional Hydrojelly Masks?', 'ESTHEMAX Singapore Pte Ltd is the official ESTHEMAX distributor for Singapore and for West and East Malaysia. Clinics, spas and salons can WhatsApp +65 9693 8980 for trade pricing and samples.'),
@@ -394,31 +394,31 @@ HOWTO_PAGE = dict(  # Saved for a later week (Meng, 29 Nov 2026). Add to PAGES t
     desc='How to use a Hydrojelly Mask in a professional facial: the powder to water ratio, timing, application, removal and common mistakes. A guide for spas and clinics in SG and MY.',
     eyebrow='Guide for therapists · Singapore &amp; Malaysia',
     h1='How to use a Hydrojelly Mask: a step-by-step guide for therapists',
-    intro='To use a Hydrojelly Mask, mix 1½ measuring cups of powder with 1 cup of cold distilled water, apply it straight away in a thick, even layer, leave it for at least 15 minutes and lift it off in one piece. Here is the full professional method, with the mistakes to avoid.',
+    intro='To use a Hydrojelly Mask, mix 1½ measuring cups of powder with 1 cup of water, apply it straight away in a thick, even layer, leave it for at least 15 minutes and lift it off in one piece. Here is the full professional method, with the mistakes to avoid.',
     image='assets/banners/hero-resource.jpg', alt='A freshly mixed ESTHEMAX Hydrojelly mask in a bowl',
     crumb='How to use a Hydrojelly Mask', kind='Article', faqs=howto_faqs,
-    body=sec('The short answer', '<p>A Hydrojelly Mask is a professional peel-off mask powder that you mix with cold water into a paste. It sets on the skin into a soft, rubbery layer and peels off in one piece. With ESTHEMAX Hydrojelly, the method is always the same:</p>' + ul([
-        '<strong>Ratio:</strong> 1½ measuring cups of powder to 1 measuring cup of cold distilled water.',
+    body=sec('The short answer', '<p>A Hydrojelly Mask is a professional peel-off mask powder that you mix with water into a paste. It sets on the skin into a soft, rubbery layer and peels off in one piece. With ESTHEMAX Hydrojelly, the method is always the same:</p>' + ul([
+        '<strong>Ratio:</strong> 1½ measuring cups of powder to 1 measuring cup of water.',
         '<strong>Timing:</strong> the jelly starts to set in 5 to 6 minutes, so apply it as soon as it is mixed.',
         '<strong>Wear time:</strong> at least 15 minutes.',
         '<strong>Removal:</strong> lift off in one piece, in the direction of hair growth.',
     ])) + sec('What you need before you mix', ul([
         'A clean mixing bowl and spatula, plus the measuring cup.',
-        'Cold distilled water. Not warm water, toner or any other liquid.',
+        'Water. Not toner or any other liquid.',
         'The Hydrojelly formula you chose for the client (see <a href="best-hydrojelly-masks/">how to choose a Hydrojelly mask</a>).',
         'Your serum or ampoule for the step underneath, ready on the trolley.',
     ]) + '<p>Get everything ready first. Once the water goes in, you have only a few minutes before the jelly sets.</p>'
     ) + sec('Step by step: using a Hydrojelly Mask in a facial', ol([
         '<strong>Cleanse</strong> the skin and exfoliate if it suits the facial, for example with ' + item('enzyme-powder', 'Enzyme Powder') + '.',
         '<strong>Apply a serum or ampoule</strong>, such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + '. The mask goes on top and seals it in.',
-        '<strong>Mix</strong> 1½ measuring cups of powder with 1 measuring cup of cold distilled water. Stir fast until smooth, with no lumps.',
+        '<strong>Mix</strong> 1½ measuring cups of powder with 1 measuring cup of water. Stir fast until smooth, with no lumps.',
         '<strong>Apply straight away</strong> with the spatula, working upward from the neck and jaw. Make the layer thick and even, and a little thicker at the edges so it lifts off cleanly.',
         '<strong>Leave it for at least 15 minutes.</strong> The client can relax while it sets into a cool, rubbery layer.',
         '<strong>Peel it off in one piece</strong>, starting at the edges and lifting in the direction of hair growth.',
         '<strong>Finish</strong> with moisturiser and, for daytime, ' + item('sun-spf50', 'SPF 50+') + '.',
     ])) + sec('Common mistakes to avoid', ul([
         '<strong>Mixing too early.</strong> The jelly sets in 5 to 6 minutes, so mix only when the client is ready.',
-        '<strong>Using warm water or another liquid.</strong> Cold distilled water only. Hydrojelly needs no activator.',
+        '<strong>Using another liquid.</strong> Water only. Hydrojelly needs no activator.',
         '<strong>Applying too thin.</strong> A thin layer tears on removal. Thicker at the edges peels off in one piece.',
         '<strong>Washing leftovers down the sink.</strong> The jelly can block pipes. Wipe leftovers into the bin.',
         '<strong>Leaving jars open.</strong> Keep lids closed and store jars in a cool, dry place, which matters in Singapore and Malaysia\'s humidity.',
@@ -743,7 +743,7 @@ PAGES.append(dict(
         '<strong>Tone</strong> with ' + item('moisture-skin-solution', 'Moisture Skin Solution') + '.',
         '<strong>Serum or ampoule</strong>, chosen for the skin on the day and pressed in with the hands.',
         '<strong>Massage</strong> to relax the face.',
-        '<strong>Hydrojelly Mask on top.</strong> The mask is mixed fresh with cold water and smoothed over the serum. As it sets, it forms a seal that keeps the serum in contact with the skin for at least 15 minutes, then lifts off in one piece.',
+        '<strong>Hydrojelly Mask on top.</strong> The mask is mixed fresh with water and smoothed over the serum. As it sets, it forms a seal that keeps the serum in contact with the skin for at least 15 minutes, then lifts off in one piece.',
         '<strong>Finish</strong> with a cream and ' + item('sun-spf50', 'Sun SPF 50+') + ' for daytime.',
     ]) + '<p>This is why the serum and the mask are chosen together. See <a href="guides/how-to-use-hydrojelly-mask/">how to use a Hydrojelly Mask</a> for the full method.</p>'
     ) + sec('ESTHEMAX professional serums and the masks they pair with', '<p>ESTHEMAX serums come in 100 mL professional sizes for the treatment room. Each one pairs naturally with a Hydrojelly formula:</p>' + ul([
@@ -792,7 +792,7 @@ PAGES.append(dict(
         '<strong>Toner</strong> such as ' + item('moisture-skin-solution', 'Moisture Skin Solution') + ' to prepare the skin.',
         '<strong>Hydration layer.</strong> A hyaluronic acid serum such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ', pressed in with the hands.',
         '<strong>Facial massage</strong> with a cream such as ' + item('collagen-massage-cream', 'Collagen Massage Cream') + ', which relaxes the face and gives a fresh look.',
-        '<strong>Hydrojelly Mask.</strong> Mixed fresh with cold water, smoothed over the serum and left for at least 15 minutes. As it sets it forms a seal over the skin, then peels off in one piece to reveal the glow.',
+        '<strong>Hydrojelly Mask.</strong> Mixed fresh with water, smoothed over the serum and left for at least 15 minutes. As it sets it forms a seal over the skin, then peels off in one piece to reveal the glow.',
         '<strong>Dewy finish.</strong> A light cream such as ' + item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream') + ', and ' + item('sun-spf50', 'Sun SPF 50+') + ' for daytime.',
     ])) + sec('The Hydrojelly Masks therapists choose for the glass skin look', '<p>The mask is the step that brings the look together. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and these formulas are popular for a glass skin facial:</p>' + ul([
         mask('Hyaluronic Acid') + ': for skin that feels dry or dull.',
@@ -962,7 +962,7 @@ PAGES.append(dict(
         '<strong>Make-up:</strong> many therapists suggest waiting until the evening or next morning. Use clean brushes and a light layer if you need it sooner.',
         '<strong>Exercise:</strong> light activity is fine. Wash your face gently as soon as you can after heavy sweating.',
         '<strong>Swimming:</strong> wait a day before chlorinated pools, and wear sunscreen at outdoor pools.',
-    ])) + sec('How the Hydrojelly Mask helps your glow', '<p>Many Singapore spas finish a facial with an ESTHEMAX Hydrojelly Mask. It is mixed fresh with cold water, smoothed over the serum and peels off in one piece after about 15 minutes, leaving skin feeling cool, soft and hydrated. Popular finishing formulas include the ' + mask('Intensive Aftercare') + ', ' + mask('Hyaluronic Acid') + ' and ' + mask('Blue Glacier Cryo') + '. Read <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>, or compare formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ])) + sec('How the Hydrojelly Mask helps your glow', '<p>Many Singapore spas finish a facial with an ESTHEMAX Hydrojelly Mask. It is mixed fresh with water, smoothed over the serum and peels off in one piece after about 15 minutes, leaving skin feeling cool, soft and hydrated. Popular finishing formulas include the ' + mask('Intensive Aftercare') + ', ' + mask('Hyaluronic Acid') + ' and ' + mask('Blue Glacier Cryo') + '. Read <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>, or compare formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
     ) + sec('Planning facials before Christmas and Chinese New Year', '<p>If you want fresh-looking skin for a festive event, book your facial a few days before rather than on the day. That way, your skin has time to settle. Chinese New Year falls on 6 and 7 February 2027, and pre-festive slots fill up early.</p>'
     ) + sec('Where to get a facial with ESTHEMAX in Singapore', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and we will suggest a partner near you.</p>'
     ) + sec('Questions clients ask', faq_block(after_faqs)) + related(['whymask', 'glass', 'korean', 'hydrating']) + sec(
