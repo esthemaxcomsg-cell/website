@@ -98,6 +98,35 @@ def related(keys):
     return sec('Related guides', f'<ul>{links}</ul>')
 
 
+# ---------------------------------------------------------------------------
+# Helpers (added week of 14 Dec 2026) for the claude-blog article format
+# (key takeaways, comparison tables, cited external sources).
+# ---------------------------------------------------------------------------
+
+def takeaways(items):
+    return sec('Key takeaways', ul(items))
+
+
+def table(headers, rows):
+    th = ''.join(f'<th style="text-align:left;padding:10px 12px;border-bottom:2px solid #d9cfc2">{h}</th>' for h in headers)
+    trs = ''.join('<tr>' + ''.join(f'<td style="padding:10px 12px;border-bottom:1px solid #ece4d9;vertical-align:top">{c}</td>' for c in r) + '</tr>' for r in rows)
+    return f'<div style="overflow-x:auto;margin-top:12px"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6">{"<thead><tr>" + th + "</tr></thead>"}<tbody>{trs}</tbody></table></div>'
+
+
+def ext(url, text):
+    return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
+
+
+HSA_OVERVIEW = 'https://www.hsa.gov.sg/cosmetic-products/overview/'
+ASEAN_CLAIMS = 'https://hsa.gov.sg/docs/default-source/hprg-cosmetics/appendix-iii-asean-cosmetic-claims-guidelines.pdf'
+HSA_SUPPLIER_ADVISORY = 'https://hsa.gov.sg/docs/default-source/hprg-cosmetics/advisory-for-suppliers-of-cosmetic-products_30jul2024.pdf'
+AAD_FACE_WASH = 'https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101'
+AAD_SUNSCREEN = 'https://www.aad.org/sun-protection/how-to-apply-sunscreen'
+NEA_UV = 'https://www.nea.gov.sg/corporate-functions/weather/ultraviolet-index/uv-radiation-uv-index'
+CC_DOUBLE = 'https://health.clevelandclinic.org/double-cleansing-explained'
+PMC_CLEANSING = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8954092/'
+
+
 FIND_FACIAL = ('<p>ESTHEMAX facials are offered by partner clinics, spas and salons island-wide in Singapore, with partners across Malaysia too. '
                '<a href="find-an-esthemax-facial/">Ask us for a partner near you</a>.</p>')
 FOR_SPAS = ('<p>Run a clinic, spa or salon in Singapore? <a href="trade/">Open a Singapore trade account</a> for trade pricing and samples. '
@@ -202,35 +231,61 @@ PAGES.append(dict(
         "Hi ESTHEMAX, I'd like samples of soothing Hydrojelly masks for after laser.", 'post laser guide'),
 ))
 
-# 6. After-peel guide
+# 6. After-peel guide. First published 29 Nov 2026; upgraded 26 Dec 2026 (article-qa.md gate).
+# Google SG, 20 Dec 2026: "after chemical peel care", "chemical peel aftercare", "after peel care",
+# "what to do after chemical peel" about 10/mo each; esthemax.com.sg not ranking. SERP: AI Overview, Glowday,
+# sk:n, CareCredit, a US dermatology clinic, doctorbermejo.com, Dermalogica, drplus.asia. PAA: what not to do after
+# a chemical peel; the worst days after a peel; how long until skin looks better; what to put on the skin.
+AAD_PEELS = 'https://www.aad.org/public/cosmetic/younger-looking/chemical-peels-faqs'
+peel_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=after-chemical-peel-care'
 peelcare_faqs = [
-    ('What should skin feel like after a chemical peel?', 'It is common for skin to feel tight, dry or warm for a short while. Follow the practitioner\'s aftercare instructions, and see them if anything feels wrong.'),
-    ('Can you use a mask after a peel?', 'A soothing, hydrating mask can be part of the follow-up once the skin surface is intact and the practitioner allows it. For a gentle ESTHEMAX peel, a Hydrojelly mask is a normal next step in the same facial.'),
-    ('Should you moisturise after a peel?', 'Yes. Gentle hydration and daily sunscreen are the basics of after-peel care.'),
-    ('Which Hydrojelly mask is best after a peel?', 'Intensive Aftercare, Cica Complexion Care and Hyaluronic Acid are popular for comfort and hydration.'),
+    ('What should you not do after a chemical peel?', 'Do not pick or pull at flaking skin. Skip scrubs, retinoids and other strong actives until the practitioner says the skin has settled. Avoid saunas, steam, hot showers on the face and long hours in the sun.'),
+    ('What are the worst days after a chemical peel?', 'For a light peel, skin often feels tightest and looks pinkest in the first one to three days. Any flaking usually follows over the next few days. Deeper peels take longer, so follow the timeline your practitioner gives you.'),
+    ('What should you put on your skin after a chemical peel?', 'A mild, soap-free cleanser, a plain moisturiser and a broad-spectrum sunscreen of SPF 30 or higher every day. Add other products only when the practitioner says it is time.'),
+    ('Can you use a mask after a chemical peel?', 'Yes, a soothing, hydrating mask can be part of the follow-up once the skin surface is intact and the practitioner allows it. For a gentle ESTHEMAX peel, a Hydrojelly Mask is a normal next step in the same facial.'),
+    ('How long after a chemical peel does skin look better?', 'After a light peel, many people find their skin looks fresher within about a week, once any redness and flaking have passed. Results and timing vary with the peel and the skin.'),
 ]
 PAGES.append(dict(
-    path='guides/after-chemical-peel-care/',
+    path='guides/after-chemical-peel-care/', updated='2026-12-26',
     title='After a Chemical Peel: Skin Comfort Guide for Singapore Spas | ESTHEMAX',
     desc='How spas and clinics in Singapore (and Malaysia) care for the skin after a chemical peel: the first days, hydration, sun care and soothing Hydrojelly masks.',
-    eyebrow='Guide for spas and clinics',
+    eyebrow='Guide for spas and clinics · Singapore',
     h1='After a chemical peel: how spas care for the skin',
-    intro='The comfort steps professionals use after a peel, from the first hours to the follow-up facial.',
-    image='assets/banners/hero-jelly.jpg', alt='Hydrojelly mask texture',
+    intro='After a chemical peel, keep skin care simple: a mild cleanser with cool water, a plain moisturiser and sunscreen every day. Leave flaking skin alone, and skip scrubs, strong actives and heat until the practitioner says the skin has settled. In a spa, a soothing Hydrojelly Mask fits in once the skin surface is intact.',
+    image='assets/banners/hero-jelly.jpg', alt='ESTHEMAX Hydrojelly Mask texture for comfort after a peel',
     crumb='After a chemical peel', kind='Article', faqs=peelcare_faqs,
-    body=sec('The first days', ul([
-        '<strong>Keep it gentle.</strong> Use a mild cleanser and skip scrubs and strong actives until the practitioner says otherwise.',
-        '<strong>Hydrate.</strong> A light hydrating serum and moisturiser help skin feel comfortable.',
-        '<strong>Protect from the sun.</strong> Daily ' + item('sun-spf50', 'SPF 50+') + ' matters even more in Singapore\'s (and Malaysia\'s) strong sun.',
-        '<strong>Do not pick or peel flaking skin.</strong> Let it come away on its own.',
-    ])) + sec('Where a Hydrojelly mask fits', '<p>Once the skin surface is intact and the practitioner allows it, a soothing Hydrojelly mask adds comfort and hydration.</p>' + ul([
-        mask('Intensive Aftercare') + ': soothe and comfort',
-        mask('Cica Complexion Care') + ': calm and balance',
-        mask('Hyaluronic Acid') + ': plump and replenish',
-        mask('Blue Glacier Cryo') + ': a cooling feel',
-    ])) + sec('Words to use with clients', '<p>Talk about comfort, hydration and a fresh-looking glow. Avoid promising that a mask "heals" or "repairs" the skin.</p>'
-    ) + sec('Questions clients ask', faq_block(peelcare_faqs)) + related(['laser', 'sensitive', 'guide']) + cta(
-        'Stock after-peel masks', 'Tell us your business name and the peels you offer, and we will suggest formulas and send trade pricing.',
+    body=takeaways([
+        'The first days are about comfort: cleanse gently, moisturise and use sunscreen daily.',
+        'Light peels usually settle within about a week; deeper peels take longer.',
+        'Never pick at flaking skin, and pause strong actives until the practitioner says so.',
+        'A Hydrojelly Mask adds cool comfort and hydration once the skin surface is intact.',
+    ]) + sec('What is after-peel care?', '<p><strong>After-peel care</strong> is the gentle routine that follows a chemical peel, from the first hours to the follow-up facial. A <strong>chemical peel</strong> is a treatment that uses an acid solution to exfoliate the outer layers of the skin. Peels range from light "lunchtime" peels to deeper peels that only doctors perform.</p>'
+        '<p>The American Academy of Dermatology lists 1 to 7 days of recovery for a light peel, with redness and then possible scaling for 3 to 7 days. It advises moisturiser as directed and sunscreen every day (' + ext(AAD_PEELS, 'AAD: chemical peels FAQs') + '). The practitioner\'s own instructions always come first.</p>'
+    ) + sec('After a light peel: a day-by-day guide', '<p>Timing differs with the peel and the skin. This is a typical pattern after a light peel:</p>' + table(
+        ['When', 'How skin may feel', 'What to do', 'What to avoid'],
+        [
+            ['Day 1', 'Warm, tight, slightly pink', 'Cool-water cleanse, plain moisturiser, stay out of strong sun', 'Heat, steam and heavy sweating; make-up until the practitioner says it is fine'],
+            ['Days 2 to 4', 'Dry; light flaking may start', 'Moisturise whenever skin feels tight; SPF every morning', 'Picking or peeling flakes, scrubs, retinoids, exfoliating acids'],
+            ['Days 5 to 7', 'Calmer, fresher-looking', 'Keep the routine simple; book the follow-up facial', 'Starting new actives before the practitioner agrees'],
+            ['Week 2 onward', 'Settled', 'Follow-up facial with a soothing mask; daily SPF continues', 'Skipping sunscreen'],
+        ])
+    ) + sec('A simple after-peel routine for clients', ol([
+        '<strong>Cleanse gently.</strong> Use a mild, soap-free cleanser and cool or lukewarm water, and pat dry.',
+        '<strong>Moisturise.</strong> A plain, fragrance-free moisturiser helps skin feel comfortable.',
+        '<strong>Protect from the sun.</strong> Apply a broad-spectrum SPF 30+ every morning, such as ' + item('sun-spf50', 'SPF 50+') + ', and reapply when outdoors (' + ext(AAD_SUNSCREEN, 'AAD: how to apply sunscreen') + '). Singapore\'s UV levels are high all year, so check the daily ' + ext(NEA_UV, 'NEA UV index') + ' too.',
+        '<strong>Leave flakes alone.</strong> Let them come away on their own.',
+        '<strong>Wait for the all-clear.</strong> Bring back exfoliants and retinoids only when the practitioner says so.',
+    ])) + sec('Where a Hydrojelly Mask fits', '<p>Once the skin surface is intact and the practitioner allows it, a soothing Hydrojelly Mask adds comfort and hydration. It is mixed with cold water, so it feels cool on warm-feeling skin, and it lifts off in one piece without rubbing. Good choices for after-peel facials:</p>' + ul([
+        mask('Intensive Aftercare') + ': for a soothed, comfortable feel',
+        mask('Cica Complexion Care') + ': helps skin look calm and balanced',
+        mask('Hyaluronic Acid') + ': for plump, replenished-feeling skin',
+        mask('Blue Glacier Cryo') + ': for an extra-cool feel',
+    ]) + '<p>Compare all 37 formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>, or see the <a href="hydrojelly-collection.html">Hydrojelly collection</a>.</p>'
+    ) + sec('Words to use with clients', '<p>Talk about comfort, hydration and a fresh-looking glow. Avoid saying a mask "heals" or "repairs" the skin: in Singapore and Malaysia, cosmetics may only make cosmetic claims (' + ext(ASEAN_CLAIMS, 'ASEAN Cosmetic Claims Guideline') + '). If a client\'s skin feels sore, hot or blistered, refer them back to the practitioner or a doctor.</p>'
+    ) + sec('Questions clients ask', faq_block(peelcare_faqs)) + related(['laser', 'sensitive', 'whymask', 'guide']) + sec(
+        'Stock after-peel masks', '<p>ESTHEMAX Singapore Pte Ltd is the official ESTHEMAX distributor for Singapore and Malaysia. <a href="' + peel_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta(
+        'Ask for after-peel formulas', 'Tell us your business name and the peels you offer, and we will suggest formulas and send trade pricing.',
         "Hi ESTHEMAX, I'd like trade pricing for after-peel Hydrojelly masks.", 'after peel guide'),
 ))
 
@@ -434,54 +489,70 @@ HOWTO_PAGE = dict(  # Saved for a later week (Meng, 29 Nov 2026). Add to PAGES t
         "Hi ESTHEMAX, I read your Hydrojelly Mask guide and would like trade pricing and samples.", 'how to use hydrojelly mask guide'),
 )
 
-# 15. Blog article (29 Nov 2026, Meng's topic): why the mask after a facial matters, what makes a
-# good mask, and why ESTHEMAX Hydrojelly is No. 1 (claim approved by Meng 29 Nov, always with its basis).
+# 15. Blog article (29 Nov 2026, Meng's topic): why the mask after a facial matters. Upgraded 24 Dec 2026
+# (article-qa.md gate). Google SG, 20 Dec 2026: "mask after facial" about 10/mo; esthemax.com.sg not ranking.
+AAD_MASKS = 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/facial-masks-and-skin-care'
+JCD_MASKS = 'https://doi.org/10.1111/jocd.12730'
+whymask_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=why-mask-after-facial'
 whymask_faqs = [
-    ('Why do you put a mask on after a facial?', 'The mask is the finishing step. After cleansing, exfoliation and serums, a mask leaves the skin feeling hydrated, calm and comfortable, keeps the serum underneath in contact with the skin, and gives the client a visible glow before they leave.'),
-    ('Is a mask really necessary in a facial?', 'A facial works without one, but the mask is the step clients feel and remember most. It is the cooling, relaxing moment many clients look forward to, and it rounds off the treatment so the skin looks fresh and radiant.'),
-    ('What makes a good professional facial mask?', 'Full, even contact with the skin, hydrating ingredients, a formula for each skin need, a clean ingredient list, easy mixing and clean removal for the therapist, and a supplier who can support your team locally.'),
-    ('Which is the best mask to use after a facial?', 'ESTHEMAX Hydrojelly is the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, offers 37 formulas, and has been supplied in Singapore and Malaysia by its official distributor since 2020.'),
-    ('How long should a mask stay on after a facial?', 'An ESTHEMAX Hydrojelly mask stays on for at least 15 minutes, then lifts off in one piece.'),
+    ('Why do you put a mask on after a facial?', 'The mask is the finishing step. After cleansing, exfoliation and serums, it leaves skin feeling hydrated, calm and comfortable. It also keeps the serum underneath in contact with the skin and gives the client a visible glow before they leave.'),
+    ('Is a mask really necessary in a facial?', 'A facial works without one, but the mask is the step clients feel and remember most. It is the cool, quiet moment many clients look forward to, and it rounds off the treatment so skin looks fresh.'),
+    ('Which is the best mask to use after a facial?', 'ESTHEMAX Hydrojelly is the No. 1 Hydrojelly mask in Singapore and Malaysia. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes. It comes in 37 formulas, and its official distributor has supplied it in Singapore and Malaysia since 2020.'),
+    ('How long should a mask stay on after a facial?', 'An ESTHEMAX Hydrojelly Mask stays on for at least 15 minutes, then lifts off in one piece.'),
     ('Where can spas in Singapore buy ESTHEMAX masks?', 'From ESTHEMAX Singapore Pte Ltd at IMM Building, Jurong East, the official ESTHEMAX distributor for Singapore. We also supply West and East Malaysia. WhatsApp +65 9693 8980 for trade pricing and samples.'),
 ]
 PAGES.append(dict(
-    path='guides/why-mask-after-facial/',
+    path='guides/why-mask-after-facial/', updated='2026-12-24',
     title='Why a Mask After a Facial Matters | ESTHEMAX Hydrojelly',
-    desc='Why the mask is the key finishing step of a facial in Singapore spas and clinics, what makes a good professional mask, and why ESTHEMAX Hydrojelly is No. 1 in Singapore and Malaysia.',
+    desc='Why the mask is the key finishing step of a facial in Singapore spas and clinics, how mask types compare, and why ESTHEMAX Hydrojelly is No. 1 in Singapore and Malaysia.',
     eyebrow='Guide for spas and clinics · Singapore',
     h1='Why a mask after a facial matters, and why ESTHEMAX Hydrojelly is No. 1',
-    intro='The mask is the step that finishes a facial. It leaves skin feeling hydrated, calm and comfortable, seals in the serum underneath and gives the client a visible glow. A good mask makes the whole facial better, and ESTHEMAX Hydrojelly, the original Hydrojelly mask, is No. 1 in Singapore and Malaysia.',
-    image='assets/banners/why-hydrojelly.jpg', alt='ESTHEMAX Hydrojelly mask in a professional treatment room',
+    intro='The mask is the step that finishes a facial. It leaves skin feeling hydrated, calm and comfortable, keeps the serum underneath in contact with the skin, and gives the client a visible glow. ESTHEMAX Hydrojelly, the original Hydrojelly Mask, is No. 1 in Singapore and Malaysia.',
+    image='assets/banners/why-hydrojelly.jpg', alt='ESTHEMAX Hydrojelly Mask in a professional treatment room',
     crumb='Why a mask after a facial matters', kind='Article', faqs=whymask_faqs,
-    body=sec('Why the mask is the most important finishing step', '<p>Every facial builds up to the mask. Cleansing, exfoliation, extractions and massage prepare the skin, and the mask is where it all comes together. Here is what the mask step does:</p>' + ul([
-        '<strong>Hydration.</strong> After cleansing and exfoliation, skin can feel tight or dry. A hydrating mask leaves it feeling soft, plump and comfortable.',
-        '<strong>Calm and comfort.</strong> Extractions and active steps can leave skin feeling warm. A cooling mask soothes that feeling and helps the skin look calmer.',
-        '<strong>It seals in the serum.</strong> A mask over the serum or ampoule keeps it in contact with the skin instead of evaporating, so the client gets more from the products you used.',
+    body=takeaways([
+        'The mask is the finishing step: hydration, comfort and the glow clients see in the mirror.',
+        'A mask over the serum keeps it on the skin instead of letting it dry off.',
+        'Peel-off masks such as Hydrojelly form a closed layer over the skin while they set.',
+        'Choose a mask with full skin contact, a formula for each skin need and local supplier support.',
+    ]) + sec('What does a mask do in a facial?', '<p>A <strong>facial mask</strong> is a layer of product left on the skin for a set time, usually at the end of a facial. Every step before it, from cleansing to massage, prepares the skin. The mask is where it all comes together.</p>' + ul([
+        '<strong>Hydration.</strong> After cleansing and exfoliation, skin can feel tight. A hydrating mask leaves it feeling soft and comfortable.',
+        '<strong>Calm and comfort.</strong> Extractions and active steps can leave skin feeling warm. A cool mask soothes that feeling.',
+        '<strong>It keeps the serum in place.</strong> A mask over the serum keeps it in contact with the skin instead of letting it dry off.',
         '<strong>The visible result.</strong> The glow the client sees in the mirror is what turns a facial into a rebooking.',
-        '<strong>The experience.</strong> For many clients, the cool, quiet mask time is the part of the facial they love most.',
-    ])) + sec('Why a good mask matters', '<p>A weak mask undoes the work that came before it. One that dries out, cracks or slides off loses contact with the skin, and a basic formula can\'t match each client\'s needs. A good professional mask has:</p>' + ul([
+    ]) + '<p>The American Academy of Dermatology says masks can help with some skin concerns, and that a mask stays on long enough for its ingredients to work. It also advises washing a mask off at once if it itches, burns or stings (' + ext(AAD_MASKS, 'AAD: facial masks') + ').</p>'
+    ) + sec('How mask types compare', '<p>Each mask type suits a different job. Here is how the four most common types compare in a professional facial:</p>' + table(
+        ['Mask type', 'How it works', 'Feel on the skin', 'Good for'],
+        [
+            ['Sheet mask', 'A fabric or gel sheet soaked in serum', 'Wet, light', 'Quick hydration add-ons'],
+            ['Clay or mud mask', 'Spread on, left to dry, rinsed off', 'Tightens as it dries', 'Oily-looking skin, before the finishing step'],
+            ['Cream or gel mask', 'Spread on, wiped or rinsed off', 'Soft, cushiony', 'Dry-feeling skin, massage finishes'],
+            ['Hydrojelly Mask (peel-off)', 'Powder mixed with cold water, sets over the serum, lifts off in one piece', 'Cool, firm seal', 'The finishing step of any facial'],
+        ]) + '<p>A 2018 review of cosmeceutical masks in the <em>Journal of Cosmetic Dermatology</em> describes peel-off masks as creating occlusion, a closed layer over the skin (' + ext(JCD_MASKS, 'Nilforoushzadeh et al., 2018') + '). That is why a Hydrojelly Mask works well over a serum.</p>'
+    ) + sec('What makes a good professional mask?', '<p>A weak mask undoes the work that came before it. One that dries out, cracks or slides off loses contact with the skin. A good professional mask has:</p>' + ul([
         '<strong>Full, even contact</strong> with the skin from edge to edge.',
         '<strong>Hydrating ingredients</strong> that leave skin feeling replenished, not stripped.',
         '<strong>A formula for each skin need</strong>, from dry and dull to sensitive-feeling or mature skin.',
-        '<strong>A clean ingredient list</strong>, made to recognised cosmetic standards.',
         '<strong>Easy use for therapists</strong>: quick to mix, easy to apply, clean to remove.',
         '<strong>Local supply and support</strong>, so you never run out mid-season and your team knows how to use it.',
-    ])) + sec('Why ESTHEMAX Hydrojelly is the No. 1 mask in Singapore and Malaysia', ul([
-        '<strong>The original Hydrojelly.</strong> ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, which the skin needs to absorb and hold water.',
-        '<strong>A vacuum-like seal.</strong> As it sets, Hydrojelly forms a seal that presses the nutrients, and any serum applied underneath, into the skin, then lifts off in one piece.',
-        '<strong>Clean formulas.</strong> Made from refined algae, electrolytes and organic active ingredients, and activated with water alone: no gel or liquid activators, and none of the parabens that come with them.',
-        '<strong>37 formulas.</strong> One for every skin need, from hydration and calming to brightening and a more youthful look. See the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.',
-        '<strong>Made to recognised standards.</strong> Made in California, compliant with the EU Cosmetics Regulation and registered on the EU CPNP portal, with IFRA-standard fragrances, many USDA certified organic ingredients, and cruelty-free.',
+        '<strong>Proper notification and honest claims.</strong> In Singapore, the supplier must notify cosmetic products to HSA before they are sold (' + ext(HSA_OVERVIEW, 'HSA: cosmetic products overview') + '). Mask wording should stay cosmetic, as the ' + ext(ASEAN_CLAIMS, 'ASEAN Cosmetic Claims Guideline') + ' sets out.',
+    ])) + sec('Why ESTHEMAX Hydrojelly is the No. 1 mask in Singapore and Malaysia', '<p>A <strong>Hydrojelly Mask</strong> is a peel-off mask made from refined algae, electrolytes and active ingredients, activated with cold water alone. ESTHEMAX created it. Here is why we call it No. 1:</p>' + ul([
+        '<strong>The original Hydrojelly.</strong> ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes.',
+        '<strong>A vacuum-like seal.</strong> As it sets, it presses the serum underneath against the skin, then lifts off in one piece.',
+        '<strong>Water-activated.</strong> No gel or liquid activators, and none of the parabens that come with them.',
+        '<strong>37 formulas.</strong> One for every skin need. See the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.',
+        '<strong>Made to recognised standards.</strong> Made in California, compliant with the EU Cosmetics Regulation and registered on the EU CPNP portal, and cruelty-free.',
         '<strong>Trusted worldwide.</strong> ESTHEMAX is sold in 78 countries.',
-        '<strong>Local support since 2020.</strong> ESTHEMAX Singapore Pte Ltd is the official distributor for Singapore and for West and East Malaysia, with local stock, trade support and <a href="training/">training on request</a>.',
-    ]) + '<p>That is why we call ESTHEMAX Hydrojelly the No. 1 Hydrojelly mask in Singapore and Malaysia.</p>'
-    ) + sec('Masks to start with', ul([
+        '<strong>Local support since 2020.</strong> ESTHEMAX Singapore Pte Ltd is the official distributor for Singapore and for West and East Malaysia, with local stock and <a href="training/">training on request</a>.',
+    ])) + sec('Masks to start with', ul([
         mask('Hyaluronic Acid') + ': hydration for dry, tight-feeling skin',
         mask('Blue Glacier Cryo') + ': a cooling, de-puffing feel',
-        mask('Cica Complexion Care') + ': calm and balance sensitive-feeling skin',
-        mask('Salmon DNA PDRN') + ': for a smoother, more radiant-looking complexion',
-    ]) + '<p>Browse all 37 in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
-    ) + sec('Questions spas and clinics ask', faq_block(whymask_faqs)) + related(['guide', 'hydrating', 'sensitive', 'training']) + cta(
+        mask('Cica Complexion Care') + ': helps sensitive-feeling skin look calm',
+        mask('Salmon DNA PDRN') + ': for a smoother, more radiant look',
+    ]) + '<p>Browse all 37 in the <a href="hydrojelly-collection.html">Hydrojelly collection</a>, and see <a href="guides/how-to-use-hydrojelly-mask/">how to use a Hydrojelly Mask</a> step by step. ESTHEMAX is a professional range, labelled for use by licensed professionals.</p>'
+    ) + sec('Questions spas and clinics ask', faq_block(whymask_faqs)) + related(['guide', 'howto', 'hydrating', 'training']) + sec(
+        'Open a trade account', '<p><a href="' + whymask_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta(
         'Upgrade the mask step in your facials', 'Tell us your business name and the facials you offer, and we will suggest formulas and send trade pricing. Samples are available on request. We supply clinics, spas and salons island-wide in Singapore, and West and East Malaysia too.',
         "Hi ESTHEMAX, I read your article on why the mask after a facial matters and would like trade pricing and samples.", 'why mask after facial article'),
 ))
@@ -815,33 +886,6 @@ PAGES.append(dict(
         "Hi ESTHEMAX, I'd like a glass skin facial with a Hydrojelly Mask. Which partner is near me?", 'glass skin facial article'),
 ))
 
-# ---------------------------------------------------------------------------
-# Week of 14 Dec 2026 (cycle week 3). Helpers for the claude-blog article format
-# (key takeaways, comparison tables, cited external sources).
-# ---------------------------------------------------------------------------
-
-def takeaways(items):
-    return sec('Key takeaways', ul(items))
-
-
-def table(headers, rows):
-    th = ''.join(f'<th style="text-align:left;padding:10px 12px;border-bottom:2px solid #d9cfc2">{h}</th>' for h in headers)
-    trs = ''.join('<tr>' + ''.join(f'<td style="padding:10px 12px;border-bottom:1px solid #ece4d9;vertical-align:top">{c}</td>' for c in r) + '</tr>' for r in rows)
-    return f'<div style="overflow-x:auto;margin-top:12px"><table style="width:100%;border-collapse:collapse;font-size:15px;line-height:1.6">{"<thead><tr>" + th + "</tr></thead>"}<tbody>{trs}</tbody></table></div>'
-
-
-def ext(url, text):
-    return f'<a href="{url}" target="_blank" rel="noopener">{text}</a>'
-
-
-HSA_OVERVIEW = 'https://www.hsa.gov.sg/cosmetic-products/overview/'
-ASEAN_CLAIMS = 'https://hsa.gov.sg/docs/default-source/hprg-cosmetics/appendix-iii-asean-cosmetic-claims-guidelines.pdf'
-HSA_SUPPLIER_ADVISORY = 'https://hsa.gov.sg/docs/default-source/hprg-cosmetics/advisory-for-suppliers-of-cosmetic-products_30jul2024.pdf'
-AAD_FACE_WASH = 'https://www.aad.org/public/everyday-care/skin-care-basics/care/face-washing-101'
-AAD_SUNSCREEN = 'https://www.aad.org/sun-protection/how-to-apply-sunscreen'
-NEA_UV = 'https://www.nea.gov.sg/corporate-functions/weather/ultraviolet-index/uv-radiation-uv-index'
-CC_DOUBLE = 'https://health.clevelandclinic.org/double-cleansing-explained'
-PMC_CLEANSING = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8954092/'
 
 RELATED.update({
     'salon': ('guides/salon-supplies-singapore/', 'Salon supplies in Singapore: the skincare you need to add facials'),
@@ -1029,6 +1073,74 @@ PAGES.append(dict(
         'Run a spa, clinic or salon?', '<p>A clean start makes every facial better. Therefore, stock professional cleansers, toners and Hydrojelly Masks in back-bar sizes. <a href="' + dc_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
     ) + cta('Get trade pricing for cleansers and masks', 'Tell us your business name and the facials you offer, and we will suggest a cleansing and Hydrojelly set and send trade pricing. Samples are available on request.',
         "Hi ESTHEMAX, I read your double cleansing guide and would like trade pricing for cleansers and Hydrojelly Masks.", 'double cleansing article'),
+))
+
+# 25. Spa supplies Malaysia (B2B, cycle week 4 Malaysia post, Tue 22 Dec 2026). Google MY, 20 Dec 2026:
+# "spa supplies malaysia" 10/mo; "spa supplies" / "spa supplier" 20/mo (Nov 50); esthemax.com.sg not ranking.
+# SERP: AI Overview, Beauty Garage MY (hair/salon), Cemara Ayu (hotel and spa amenities), a pool-shop local pack,
+# The Spa Shop (Langkawi), Hair World, CT Hardware (pool and spa equipment), Mee Teck Beauty, Fabullite (OEM).
+# No page covers the professional skincare a Malaysian facial room needs, so this article targets that gap.
+# /my/ owns "beauty supplier malaysia"; this guide links to it, and to the Singapore spa supplies checklist.
+NPRA_NOTIFICATION = 'https://www.npra.gov.my/index.php/en/component/content/article/147-english/guidelines-cosmetic/1595-2-0-cosmetic-notification.html'
+MOH_COSMETICS_DATA = 'https://data.moh.gov.my/data-catalogue/cosmetic_notifications'
+spamy_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=spa-supplies-malaysia'
+spamy_faqs = [
+    ('Where can spas in Malaysia buy professional facial products?', 'From the brand\'s official distributor. ESTHEMAX Singapore Pte Ltd is the official ESTHEMAX distributor for Singapore and Malaysia, and supplies spas, clinics and salons in West and East Malaysia, including Kuala Lumpur, Selangor, Johor Bahru, Penang, Sabah and Sarawak.'),
+    ('Do cosmetic products need NPRA notification in Malaysia?', 'Yes. The notification holder must notify each cosmetic product to the Director of Pharmaceutical Services before it is manufactured, sold, supplied or imported, and a notification is valid for two years. Ask your supplier for the notification number of each product you stock.'),
+    ('Can a Singapore company supply my spa in Malaysia?', 'Yes. ESTHEMAX Singapore supplies Malaysian spas, clinics and salons from our Singapore office. We confirm each order and its delivery details with you directly.'),
+    ('Can I get samples before I order?', 'Yes. Samples are available on request for spas, clinics and salons, so your therapists can try a formula before you stock it.'),
+    ('What is the minimum order for Malaysian spas?', 'We do not publish a minimum order, because it depends on your business. Message us on WhatsApp +65 9693 8980 with your business name and we will send our trade price list.'),
+]
+PAGES.append(dict(
+    path='guides/spa-supplies-malaysia/', date='2026-12-20', tag='For spas &amp; clinics',
+    title='Spa Supplies Malaysia: Facial Room Checklist | ESTHEMAX',
+    desc='The professional skincare a Malaysian spa needs for facials, how to check NPRA notification, and how to order from the official ESTHEMAX distributor.',
+    eyebrow='Guide for spas and clinics · Malaysia',
+    h1='Spa supplies in Malaysia: a facial treatment-room checklist',
+    intro='A spa in Malaysia needs one product for each facial step: a cleanser, toner, exfoliant, serum, mask, massage cream and sunscreen, in professional sizes. Buy them from an official distributor whose products are notified to NPRA, and who offers samples and training. ESTHEMAX Singapore is the official ESTHEMAX distributor for Malaysia and supplies spas in West and East Malaysia.',
+    image='assets/banners/wholesale-jars.jpg', alt='ESTHEMAX professional skincare jars for a spa facial room in Malaysia',
+    crumb='Spa supplies in Malaysia', kind='Article', faqs=spamy_faqs,
+    body=takeaways([
+        'Facial spa supplies are the skincare used on clients, not the beds, towels or pool equipment.',
+        'A facial room needs seven steps: cleanse, tone, exfoliate, serum, mask, cream and SPF.',
+        'In Malaysia, each cosmetic product must be notified to NPRA before it is sold or supplied.',
+        'ESTHEMAX Singapore supplies West and East Malaysia, with samples and training on request.',
+    ]) + sec('What are spa supplies?', '<p><strong>Spa supplies</strong> are the products, tools and equipment a spa uses to run its treatments. In Malaysian search results they cover four very different groups:</p>' + ul([
+        '<strong>Equipment and furniture:</strong> facial beds, steamers, trolleys and lamps.',
+        '<strong>Amenities and linen:</strong> towels, robes, slippers and hotel spa amenities.',
+        '<strong>Pool and hot-tub supplies:</strong> chemicals and pumps, which share the word "spa".',
+        '<strong>Professional skincare:</strong> the back-bar products used in facials.',
+    ]) + '<p>Our methodology: we reviewed the top 10 Google Malaysia results for "spa supplies malaysia" on 20 December 2026. Three were pool and hot-tub shops, two were hair and salon suppliers, two sold hotel amenities and spa equipment, and three sold spa or skincare products. None explained what a facial room needs.</p>'
+    '<p>Equipment and amenity suppliers are easy to find. Professional skincare is harder, because it should come from a brand\'s official distributor. This guide covers that group, for example the cleanser, serum and mask a therapist uses in every facial. In Singapore, see our <a href="guides/spa-supplies-singapore/">Singapore spa supplies checklist</a>.</p>'
+    ) + sec('The facial treatment-room checklist', '<p>One product per step, in professional sizes, lets every therapist give the same facial:</p>' + table(
+        ['Step', 'What it does', 'ESTHEMAX example'],
+        [
+            ['1. Cleanse', 'Removes make-up, sunscreen and sweat', item('normal-cleanser', 'Normal Cleanser') + ' (1,000 mL)'],
+            ['2. Tone', 'Refreshes and preps the skin', item('moisture-skin-solution', 'Moisture Skin Solution') + ' (1,000 mL)'],
+            ['3. Exfoliate', 'Smooths the surface for a fresh look', item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel')],
+            ['4. Serum', 'Tailors the facial to the skin', item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ' or ' + item('hydro-serum', 'Hydro Serum')],
+            ['5. Mask', 'The step clients remember', mask('Hyaluronic Acid') + ' or ' + mask('Cica Complexion Care') + ' Hydrojelly Mask'],
+            ['6. Cream', 'Massage and finish', item('collagen-massage-cream', 'Collagen Massage Cream') + ' or ' + item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream')],
+            ['7. Protect', 'Finishes every daytime facial', item('sun-spf50', 'Sun SPF 50+')],
+        ]) + '<p>Start with formulas that suit most skin types. Then add masks for specific goals once you know what your clients ask for. Compare all 37 Hydrojelly formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+    ) + sec('How to check a skincare supplier in Malaysia', ul([
+        '<strong>Check NPRA notification.</strong> In Malaysia, the notification holder must notify each cosmetic product before it is manufactured, sold, supplied or imported. A notification is valid for two years (' + ext(NPRA_NOTIFICATION, 'NPRA: cosmetic notification') + ').',
+        '<strong>Look up the number.</strong> The Ministry of Health publishes the full list of notified cosmetic products as open data, with the notification number, product name and holder (' + ext(MOH_COSMETICS_DATA, 'MOH: notified cosmetic products') + ').',
+        '<strong>Keep claims cosmetic.</strong> Menus and posts should describe how skin looks and feels, not medical results. Cosmetic claims follow the ' + ext(ASEAN_CLAIMS, 'ASEAN Cosmetic Claims Guideline') + '.',
+        '<strong>Buy from the official distributor.</strong> You get genuine stock, correct labels and a team to call.',
+        '<strong>Ask for samples and training</strong> before you commit, so your therapists are confident on day one.',
+        '<strong>Check storage.</strong> Powders, serums and creams should be kept cool and dry, which matters in Malaysia\'s humidity.',
+    ])) + sec('How Malaysian spas order from ESTHEMAX', ol([
+        '<strong>Message us.</strong> WhatsApp +65 9693 8980 with your business name, your city and the facials you offer.',
+        '<strong>Get the price list and samples.</strong> We send trade pricing and can arrange samples.',
+        '<strong>Confirm your order.</strong> We confirm the order and delivery details with you directly.',
+    ]) + '<p>We supply Kuala Lumpur, Selangor, Johor Bahru, Penang and the rest of Peninsular Malaysia, as well as Sabah and Sarawak. More on our <a href="my/">ESTHEMAX Malaysia page</a>.</p>'
+    ) + sec('Why the mask matters most', '<p>Clients rarely remember the toner, but they remember a cool mask that lifts off in one piece. That moment often turns a facial into a rebooking (see <a href="guides/why-mask-after-facial/">why a mask after a facial matters</a>). ESTHEMAX Hydrojelly is the No. 1 Hydrojelly Mask in Singapore and Malaysia: ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and its official distributor has supplied it here since 2020. Train your team with our <a href="guides/how-to-use-hydrojelly-mask/">Hydrojelly Mask how-to</a>.</p>'
+    ) + sec('Plan stock for Chinese New Year', '<p>The weeks before Chinese New Year (6 and 7 February 2027) are busy for spas in Malaysia. If you plan festive facials, tell us early so we can confirm stock and delivery with you.</p>'
+    ) + sec('Questions Malaysian spa owners ask', faq_block(spamy_faqs)) + related(['spa', 'supplier', 'guide', 'howto']) + sec(
+        'Open a trade account', '<p>ESTHEMAX Singapore Pte Ltd has been the official ESTHEMAX distributor for Singapore and Malaysia since 2020. <a href="' + spamy_utm + '">Ask for a trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980.</p>'
+    ) + cta('Get a facial room quote', 'Tell us your spa name, city and the facials you offer, and we will suggest a starter facial kit and send trade pricing. Samples are available on request.',
+        "Hi ESTHEMAX, I run a spa in Malaysia and would like trade pricing for a facial room starter kit.", 'spa supplies malaysia guide'),
 ))
 
 # ---------------------------------------------------------------------------
