@@ -275,7 +275,7 @@ PAGES.append(dict(
         '<strong>Protect from the sun.</strong> Apply a broad-spectrum SPF 30+ every morning, such as ' + item('sun-spf50', 'SPF 50+') + ', and reapply when outdoors (' + ext(AAD_SUNSCREEN, 'AAD: how to apply sunscreen') + '). Singapore\'s UV levels are high all year, so check the daily ' + ext(NEA_UV, 'NEA UV index') + ' too.',
         '<strong>Leave flakes alone.</strong> Let them come away on their own.',
         '<strong>Wait for the all-clear.</strong> Bring back exfoliants and retinoids only when the practitioner says so.',
-    ])) + sec('Where a Hydrojelly Mask fits', '<p>Once the skin surface is intact and the practitioner allows it, a soothing Hydrojelly Mask adds comfort and hydration. It is mixed with cold water, so it feels cool on warm-feeling skin, and it lifts off in one piece without rubbing. Good choices for after-peel facials:</p>' + ul([
+    ])) + sec('Where a Hydrojelly Mask fits', '<p>Once the skin surface is intact and the practitioner allows it, a soothing Hydrojelly Mask adds comfort and hydration. It is mixed with water, feels cool on warm-feeling skin and lifts off in one piece without rubbing. Good choices for after-peel facials:</p>' + ul([
         mask('Intensive Aftercare') + ': for a soothed, comfortable feel',
         mask('Cica Complexion Care') + ': helps skin look calm and balanced',
         mask('Hyaluronic Acid') + ': for plump, replenished-feeling skin',
@@ -527,7 +527,7 @@ PAGES.append(dict(
             ['Sheet mask', 'A fabric or gel sheet soaked in serum', 'Wet, light', 'Quick hydration add-ons'],
             ['Clay or mud mask', 'Spread on, left to dry, rinsed off', 'Tightens as it dries', 'Oily-looking skin, before the finishing step'],
             ['Cream or gel mask', 'Spread on, wiped or rinsed off', 'Soft, cushiony', 'Dry-feeling skin, massage finishes'],
-            ['Hydrojelly Mask (peel-off)', 'Powder mixed with cold water, sets over the serum, lifts off in one piece', 'Cool, firm seal', 'The finishing step of any facial'],
+            ['Hydrojelly Mask (peel-off)', 'Powder mixed with water, sets over the serum, lifts off in one piece', 'Cool, firm seal', 'The finishing step of any facial'],
         ]) + '<p>A 2018 review of cosmeceutical masks in the <em>Journal of Cosmetic Dermatology</em> describes peel-off masks as creating occlusion, a closed layer over the skin (' + ext(JCD_MASKS, 'Nilforoushzadeh et al., 2018') + '). That is why a Hydrojelly Mask works well over a serum.</p>'
     ) + sec('What makes a good professional mask?', '<p>A weak mask undoes the work that came before it. One that dries out, cracks or slides off loses contact with the skin. A good professional mask has:</p>' + ul([
         '<strong>Full, even contact</strong> with the skin from edge to edge.',
@@ -536,7 +536,7 @@ PAGES.append(dict(
         '<strong>Easy use for therapists</strong>: quick to mix, easy to apply, clean to remove.',
         '<strong>Local supply and support</strong>, so you never run out mid-season and your team knows how to use it.',
         '<strong>Proper notification and honest claims.</strong> In Singapore, the supplier must notify cosmetic products to HSA before they are sold (' + ext(HSA_OVERVIEW, 'HSA: cosmetic products overview') + '). Mask wording should stay cosmetic, as the ' + ext(ASEAN_CLAIMS, 'ASEAN Cosmetic Claims Guideline') + ' sets out.',
-    ])) + sec('Why ESTHEMAX Hydrojelly is the No. 1 mask in Singapore and Malaysia', '<p>A <strong>Hydrojelly Mask</strong> is a peel-off mask made from refined algae, electrolytes and active ingredients, activated with cold water alone. ESTHEMAX created it. Here is why we call it No. 1:</p>' + ul([
+    ])) + sec('Why ESTHEMAX Hydrojelly is the No. 1 mask in Singapore and Malaysia', '<p>A <strong>Hydrojelly Mask</strong> is a peel-off mask made from refined algae, electrolytes and active ingredients, activated with water alone. ESTHEMAX created it. Here is why we call it No. 1:</p>' + ul([
         '<strong>The original Hydrojelly.</strong> ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes.',
         '<strong>A vacuum-like seal.</strong> As it sets, it presses the serum underneath against the skin, then lifts off in one piece.',
         '<strong>Water-activated.</strong> No gel or liquid activators, and none of the parabens that come with them.',
