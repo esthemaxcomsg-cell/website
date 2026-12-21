@@ -17,6 +17,17 @@
     if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = brand(v[k]); return o; }
     return v;
   }
+  /* HQ usage rule: Hydrojelly is mixed with water, never "cold water" or "cold distilled water".
+     Fixes any CMS text still written the old way. */
+  function water(v) {
+    if (typeof v === 'string') return v
+      .replace(/Cold water only: warm or hot water changes the way the jelly sets\. Do not use any other liquid/g, 'Water only: do not use any other liquid')
+      .replace(/, never warm water or any other liquid\./g, ', and no other liquid.')
+      .replace(/cold (distilled )?water/g, 'water').replace(/Cold (distilled )?water/g, 'Water');
+    if (Array.isArray(v)) return v.map(water);
+    if (v && typeof v === 'object') { var o = {}; for (var k in v) o[k] = water(v[k]); return o; }
+    return v;
+  }
   /* Withdrawn products (by code): kept off every page even if a copy is still in the CMS,
      together with any post links that point to them. */
   var GONE = ['791'];
@@ -35,7 +46,7 @@
     if (!Array.isArray(rows) || !rows.length) return false;
     rows = drop(rows);
     var by = {};
-    rows.forEach(function (r) { (by[r.kind] = by[r.kind] || []).push(brand(r.data)); });
+    rows.forEach(function (r) { (by[r.kind] = by[r.kind] || []).push(water(brand(r.data))); });
     var old = window.EM || {};
     window.EM = {
       masks: by.mask || [], sets: [], skincare: by.skincare || [],

@@ -136,7 +136,7 @@
     return all.filter(m => n.includes(String(m.name).toLowerCase())).sort((a, b) => b.name.length - a.name.length)[0] || null;
   }
   const points = d => String(d || '').replace(/^\s*(BENEFITS?|WHAT IT IS)\s*[\u2013\u2014:-]?\s*/i, '').split(/\s+[\u2013\u2014]\s+/).map(s => s.trim()).filter(Boolean);
-  const HOWTO = 'Mix 1&frac12; measuring cups of powder with 1 measuring cup of cold distilled water. Apply straight away, upward and thicker at the edges, leave on for at least 15 minutes, then peel off in one piece in the direction of hair growth. Do not put Hydrojelly down the sink.';
+  const HOWTO = 'Mix 1&frac12; measuring cups of powder with 1 measuring cup of water. Apply straight away, upward and thicker at the edges, leave on for at least 15 minutes, then peel off in one piece in the direction of hair growth. Do not put Hydrojelly down the sink.';
 
   function render(p) {
     document.title = p.name + ' | ESTHEMAX';
