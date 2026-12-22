@@ -1369,7 +1369,7 @@
   ],
   "functions": {
     "api/product-page.js": {
-      "includeFiles": "{product.html,assets/data/catalog.js,assets/data/supabase-config.js,assets/product-url.js}"
+      "includeFiles": "{product.html,assets/data/catalog.js,assets/data/supabase-config.js,assets/product-url.js,assets/data/mask-focus.js}"
     }
   },
   "headers": [

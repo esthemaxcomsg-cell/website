@@ -16,18 +16,6 @@
 .fx-tag { position: absolute; right: -4%; bottom: 7%; background: #fff; border-radius: 16px; padding: 15px 20px; box-shadow: 0 16px 38px rgba(42,18,32,.18); max-width: 235px; }
 .fx-tag b { display: block; font-family: 'Plus Jakarta Sans', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -.01em; color: var(--plum); line-height: 1.2; }
 .fx-tag span { display: block; margin-top: 5px; font-size: 13px; line-height: 1.45; color: var(--soft); }
-.fx-mosaic { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; }
-.fx-mosaic a { position: relative; display: block; border-radius: 80px 80px 14px 14px; overflow: hidden; text-decoration: none; background: #fff; box-shadow: 0 12px 26px rgba(42,18,32,.12); transition: transform .25s ease; }
-.fx-mosaic a:hover { transform: translateY(-4px); }
-.fx-mosaic img { width: 100%; height: auto; aspect-ratio: 4/4.7; object-fit: cover; object-position: 50% 28%; }
-.fx-mosaic span { display: block; text-align: center; padding: 9px 4px 11px; font-size: 13.5px; font-weight: 600; color: var(--plum); }
-.fx-mosaic + .fx-tag { display: none; }
-.fx-diagram { display: block; width: 100%; height: auto; border-radius: 26px; box-shadow: 0 30px 60px rgba(42,18,32,.16); background: #fff; }
-.fx-art.wide { max-width: 560px; }
-.fx-art.wide::before { inset: -5% -7% 10% 14%; }
-.fx-art.wide .fx-diagram { position: relative; }
-.fx-art.wide .fx-tag { position: relative; right: auto; bottom: auto; margin: -26px 0 0 auto; width: fit-content; max-width: 330px; }
-.fx-art.plain::before { display: none; }
 
 .fx .my-sec h2 { letter-spacing: -.02em; text-transform: none; text-wrap: balance; line-height: 1.15; }
 .fx .my-sec > p, .fx .my-sec > ul { max-width: 760px; }
@@ -84,18 +72,33 @@
 .fx .my-faq dt:first-child { border-top: 0; padding-top: 8px; }
 .fx .my-faq dd { margin: 7px 0 22px; font-size: 16px; line-height: 1.7; color: var(--soft); }
 
+/* "The mask for a ... facial" section on product pages (assets/data/mask-focus.js) */
+.mf { max-width: 1560px; margin: 0 auto; padding: 0 40px clamp(36px,6vh,64px); }
+.mf-top { display: grid; grid-template-columns: 1.1fr .9fr; gap: clamp(28px,5vw,80px); align-items: center; }
+.mf-top > * { min-width: 0; }
+.mf h2 { font-size: clamp(26px,3vw,40px); line-height: 1.12; letter-spacing: -.02em; margin-bottom: 16px; text-wrap: balance; }
+.mf-top > div:first-child > p { font-size: 16px; line-height: 1.7; color: var(--soft); max-width: 660px; }
+.mf-top > div:first-child > p + p { margin-top: 13px; }
+.mf-pool { display: grid; place-items: center; padding: clamp(34px,5vw,64px) clamp(22px,4vw,56px); background: var(--tone); border-radius: 58% 42% 48% 52% / 46% 54% 46% 54%; box-shadow: inset 18px 22px 40px rgba(255,255,255,.4), inset -18px -24px 44px rgba(0,0,0,.09); }
+.mf-pool .fx-menu { width: 100%; max-width: 370px; box-shadow: 0 24px 46px rgba(42,18,32,.22); }
+.mf-faq { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,300px),1fr)); gap: 14px; margin-top: clamp(28px,4vw,48px); }
+.mf-faq > div { padding: 22px 24px; border-radius: 16px; background: color-mix(in srgb, var(--tone) 20%, #fff); }
+.mf-faq h3 { font-size: 17px; line-height: 1.35; font-weight: 600; margin-bottom: 7px; color: var(--plum); }
+.mf-faq p { font-size: 15.5px; line-height: 1.65; color: #4A3340; }
+
 @media (max-width: 1000px) { .fx-masks { grid-template-columns: repeat(2,1fr); } }
 @media (max-width: 860px) {
   .fx-hero-in { grid-template-columns: 1fr; padding: 34px 20px 46px; }
   .fx-hero-in > * { min-width: 0; }
   .fx-art { max-width: 350px; }
-  .fx-art.wide, .fx-art.plain { max-width: 100%; }
   .fx-art::before { inset: 5% 0 9% 9%; }
-  .fx-art.wide::before { display: none; }
   .fx-tag { right: 0; }
   .fx-pro-in { grid-template-columns: 1fr; }
   .fx-pro-in > * { min-width: 0; }
   .fx-menu { transform: none; }
+  .mf { padding: 0 20px 40px; }
+  .mf-top { grid-template-columns: 1fr; }
+  .mf-pool { border-radius: 44px; padding: 26px 18px; }
 }
 @media (max-width: 480px) {
   .fx-btns .fx-btn, .fx-find .fx-btn { width: 100%; }

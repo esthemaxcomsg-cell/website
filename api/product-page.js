@@ -7,6 +7,7 @@ const vm = require('vm');
 const fs = require('fs');
 const path = require('path');
 const { productSlug, productHref } = require('../assets/product-url.js');
+const maskFocus = require('../assets/data/mask-focus.js');
 
 const SITE = 'https://www.esthemax.com.sg';
 const SB_URL = 'https://lusklnqutnqeuudtetep.supabase.co';
@@ -93,7 +94,9 @@ module.exports = async (req, res) => {
     let desc = `ESTHEMAX ${name} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
     if (desc.length > 155) desc = desc.slice(0, 152).replace(/\s+\S*$/, '') + '...';
     const url = SITE + '/products/' + slug;
-    const title = kind === 'mask' ? `${name} Hydrojelly Mask | ESTHEMAX Singapore` : `${name} | ESTHEMAX Singapore Professional Skincare`;
+    const focus = kind === 'mask' ? maskFocus.get(p) : null; // the facial this mask page is written for
+    if (focus) desc = focus.desc;
+    const title = focus ? focus.title.replace('&amp;', '&') : kind === 'mask' ? `${name} Hydrojelly Mask | ESTHEMAX Singapore` : `${name} | ESTHEMAX Singapore Professional Skincare`;
     const img = p.img ? SITE + '/' + String(p.img).replace(/^\//, '') : '';
     const catPage = kind === 'mask' ? '/hydrojelly-collection.html' : (CATPAGE[p.category] || '/shop.html');
     const fullName = kind === 'mask' ? `${name} Hydrojelly Mask` : name;
@@ -127,6 +130,11 @@ module.exports = async (req, res) => {
       seller: { '@type': 'Organization', name: 'ESTHEMAX Singapore Pte Ltd', url: SITE + '/' }
     }];
 
+    if (focus) ld.push({
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: focus.faqs.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } }))
+    });
+
     const head = [
       `<title>${esc(title)}</title>`,
       `<meta name="description" content="${esc(desc)}">`,
@@ -146,6 +154,7 @@ module.exports = async (req, res) => {
       ${img ? `<img src="${esc(img)}" alt="ESTHEMAX ${esc(name)} ${esc(kindLabel.toLowerCase())}" width="600" height="600">` : ''}
       <h1>${esc(name)}${kind === 'mask' ? ' <span class="h1-kind">Hydrojelly Mask</span>' : ''}</h1>
       <p>${esc(kindLabel)} by ESTHEMAX, supplied to aesthetic clinics, spas and salons in Singapore, and in Malaysia, by ESTHEMAX Singapore, the official distributor.</p>
+      ${focus ? maskFocus.section(focus, name) : ''}
       <h2>Full description</h2>
       ${pts.length > 1 ? '<ul>' + pts.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>' : '<p>' + esc(pts[0] || '') + '</p>'}
       ${p.concerns ? `<h2>Skin concerns</h2><p>${esc(p.concerns)}</p>` : ''}
