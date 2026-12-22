@@ -71,13 +71,16 @@ def strip_tags(s):
 
 
 RELATED = {
+    'salon': ('guides/salon-supplies-singapore/', 'Salon supplies in Singapore: the skincare you need to add facials'),
+    'aftercare': ('guides/what-to-do-after-a-facial/', 'What to do after a facial in Singapore'),
+    'cleanse': ('guides/double-cleansing/', 'Double cleansing: what it is and how to do it'),
     'peels': ('professional-peels/', 'Professional peels'),
     'laser': ('guides/post-laser-skin-comfort/', 'Soothing masks after laser: a guide for clinics'),
     'peelcare': ('guides/after-chemical-peel-care/', 'After a chemical peel: how spas care for the skin'),
     'partners': ('find-an-esthemax-facial/', 'Where to get a facial treatment with ESTHEMAX hydrojelly mask'),
     'hydrating': ('skin-concerns/hydrating-facial/', 'Hydrating facial'),
     'brightening': ('skin-concerns/brightening-facial/', 'Brightening facial'),
-    'acne': ('skin-concerns/acne-prone-skin-facial/', 'Facial for acne-prone skin'),
+    'acne': ('skin-concerns/acne-prone-skin-facial/', 'Acne facial for oily, acne-prone skin'),
     'tone': ('skin-concerns/uneven-skin-tone-facial/', 'Facial for an even-looking skin tone'),
     'sensitive': ('skin-concerns/sensitive-skin-facial/', 'Facial for sensitive skin'),
     'training': ('training/', 'Professional facial training'),
@@ -89,6 +92,11 @@ RELATED = {
     'spa': ('guides/spa-supplies-singapore/', 'Spa supplies in Singapore: a facial treatment-room checklist'),
     'pdrn': ('guides/pdrn-facial-singapore/', 'What is PDRN? A guide to the PDRN facial in Singapore'),
     'ampoule': ('guides/ampoule-vs-serum/', 'Ampoule vs serum: what is the difference?'),
+    'antiaging': ('skin-concerns/anti-aging-facial/', 'Anti-aging facial'),
+    'lifting': ('skin-concerns/lifting-facial/', 'Lifting facial'),
+    'facialsg': ('guides/facial-treatment-singapore/', 'Facial treatment in Singapore: which one suits your skin?'),
+    'mts': ('guides/mts-skin-booster/', 'MTS skin booster'),
+    'electro': ('guides/electroporation-skin-booster/', 'Electroporation skin booster'),
     'glass': ('guides/glass-skin-facial-singapore/', 'Glass skin facial in Singapore'),
 }
 
@@ -131,6 +139,145 @@ FIND_FACIAL = ('<p>ESTHEMAX facials are offered by partner clinics, spas and sal
                '<a href="find-an-esthemax-facial/">Ask us for a partner near you</a>.</p>')
 FOR_SPAS = ('<p>Run a clinic, spa or salon in Singapore? <a href="trade/">Open a Singapore trade account</a> for trade pricing and samples. '
             'In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>')
+
+# ---------------------------------------------------------------------------
+# Facial and skin-booster pages (22 Dec 2026). Meng's 8 target keywords for Google and AI answers:
+# acne / hydrating / anti aging / lifting / brightening facial, MTS skin booster,
+# electroporation skin booster, facial treatment singapore. One canonical page per keyword.
+# They use the richer layout in assets/facial.css: a hero with its own signature mask, mask cards in
+# the real mixed colour (catalog Dec 2026), and a menu-card panel for spa and clinic owners.
+# ESTHEMAX has no MTS or electroporation product: those guides describe the mask step only.
+# ---------------------------------------------------------------------------
+FACIAL_DATE = '2026-12-22'
+CC_FACIAL = 'https://health.clevelandclinic.org/what-is-a-facial'
+AAD_ACNE = 'https://www.aad.org/public/diseases/acne/skin-care/tips'
+AAD_DRY = 'https://www.aad.org/public/everyday-care/skin-care-basics/dry/dermatologists-tips-relieve-dry-skin'
+AAD_AGING = 'https://www.aad.org/public/everyday-care/skin-care-secrets/anti-aging/reduce-premature-aging-skin'
+AAD_MICRONEEDLING = 'https://www.aad.org/public/cosmetic/scars-stretch-marks/microneedling-fade-scars'
+HSA_COSMETIC_CONTROL = 'https://hsa.gov.sg/docs/default-source/hprg-cosmetics/guidelines-on-the-control-of-cosmetic-products_jul21.pdf'
+MOH_AESTHETIC = 'https://www.moh.gov.sg/newsroom/regulation-of-unlicensed-aesthetic-treatments/'
+PMC_ELECTRO_2016 = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC4810085'
+PMC_ELECTRO_2021 = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8317283'
+MTS_STUDY = 'https://e-ajbc.org/journal/view.php?number=120'
+HERWORLD_FACIALS = 'https://www.herworld.com/style/rebecca-lims-glow-facial-plus-more-singapores-best-brightening-treatments'
+ELLE_FACIALS = 'https://elle.com.sg/beauty/best-facial-treatments-singapore-2026/'
+
+# Mask name: (product code for the jar photo, colour after mixing with water).
+# Colours are sampled from ESTHEMAX_Pro_Catalog_2026_Dec.pdf. Never invent one.
+MASKS = {
+    'Hyaluronic Acid': ('782', '#A7C6DB'), 'Egyptian Rose': ('775', '#CEC3BB'), 'Wildcrafted Sea Moss': ('802', '#21AC82'),
+    'Belgium Cacao': ('774', '#635346'), 'Brightening Complex': ('773', '#F1ED82'), 'Illuminating Orange': ('785', '#E5D2B9'),
+    'Glutathione': ('800', '#58208B'), 'Radiance Biotin': ('780', '#53AB7B'), 'Purifying Activated Charcoal': ('788', '#252525'),
+    'Green Tea Tree': ('799', '#788D24'), 'AHA BHA': ('798', '#FF9002'), 'Pure Himalayan White Tea': ('776', '#E7594B'),
+    'Resilience Caviar': ('777', '#7D8184'), 'Retinol Alternative': ('801', '#5FD948'), 'Silk Cocoon Peptide': ('804', '#E2E2E2'),
+    'NAD+ Longevity': ('803', '#E34D01'), 'Youthful Elixir': ('792', '#EEC540'), 'Vampire PLLA Infusion': ('789', '#EB2022'),
+    'Skin Warrior Ageless': ('787', '#B8B7A9'), 'Intensive Aftercare': ('781', '#CAC4C2'), 'Cica Complexion Care': ('784', '#D4D8C2'),
+    'Blue Glacier Cryo': ('796', '#3453F5'), 'Salmon DNA PDRN': ('805', '#DFB5CD'),
+}
+
+
+def trade_link(slug, text, medium='page'):
+    return f'<a href="trade/?utm_source=website&amp;utm_medium={medium}&amp;utm_campaign={slug}">{text}</a>'
+
+
+def fx_take(items):
+    return sec('Key takeaways', '<ul class="fx-take">' + ''.join(f'<li>{i}</li>' for i in items) + '</ul>')
+
+
+def fx_steps(items):
+    return '<ol class="fx-steps">' + ''.join(f'<li><strong>{t}</strong> {d}</li>' for t, d in items) + '</ol>'
+
+
+def fx_table(headers, rows):
+    th = ''.join(f'<th scope="col">{h}</th>' for h in headers)
+    trs = ''.join('<tr>' + ''.join(f'<td>{c}</td>' for c in r) + '</tr>' for r in rows)
+    return f'<div class="fx-table" tabindex="0" role="region" aria-label="Comparison table"><table><thead><tr>{th}</tr></thead><tbody>{trs}</tbody></table></div>'
+
+
+def fx_masks(picks):
+    cards = ''
+    for name, line in picks:
+        code, colour = MASKS[name]
+        slug = re.sub(r'[^a-z0-9]+', '-', name.lower()).strip('-')
+        cards += (f'<a class="fx-mask" href="/products/{slug}-hydrojelly-mask"><span class="fx-pour">'
+                  f'<img src="assets/products/us/{code}.jpg" alt="ESTHEMAX {html.escape(name)} Hydrojelly Mask jar" width="640" height="640" loading="lazy">'
+                  f'<svg viewBox="0 0 300 150" preserveAspectRatio="none" aria-hidden="true"><path fill="{colour}" d="M0 46C46 12 88 8 132 34s96 30 168-12v128H0z"/>'
+                  f'<path fill="#fff" opacity=".3" d="M14 58c38-26 72-30 112-8 34 19 74 24 118 8-40 24-84 24-122 6-36-18-70-18-108-6z"/></svg></span>'
+                  f'<b>{html.escape(name)}</b><em>{line}</em></a>')
+    return (f'<div class="fx-masks">{cards}</div><p class="fx-note">The colour under each jar shows the mask after it is mixed with water. '
+            '<a href="best-hydrojelly-masks/">Compare formulas in the Hydrojelly buyer\'s guide</a> or <a href="hydrojelly-collection.html">see the full collection</a>.</p>')
+
+
+def fx_owner(slug, title, paras, menu_name, menu_text, menu_lines, wa_text, medium='page'):
+    lines = ''.join(f'<li>{l}</li>' for l in menu_lines)
+    body = ''.join(f'<p>{p}</p>' for p in paras)
+    return (f'  <section class="fx-pro"><div class="fx-pro-in"><div><h2 data-keep-case>{title}</h2>{body}'
+            f'<div class="fx-btns"><a class="fx-btn" href="{wa(wa_text)}" target="_blank" rel="noopener" data-lead-label="{slug} owner panel">Get trade pricing on WhatsApp</a>'
+            f'<a class="fx-btn alt" href="trade/?utm_source=website&amp;utm_medium={medium}&amp;utm_campaign={slug}">Open a trade account</a></div></div>'
+            f'<div class="fx-menu"><small>A menu idea for your spa</small><b>{menu_name}</b><p>{menu_text}</p><ul>{lines}</ul></div></div></section>\n')
+
+
+def fx_find(facial, slug):
+    return (f'  <section class="fx-find"><div class="fx-find-in"><div><h2 data-keep-case>Where to get {facial} in Singapore</h2>'
+            '<p>We supply the products; our partner clinics, spas and salons give the facials. They are island-wide in Singapore, with partners across Malaysia too. '
+            'Tell us your area or nearest MRT station, or read <a href="find-an-esthemax-facial/">how the partner finder works</a>.</p></div>'
+            f'<a class="fx-btn" href="{wa(f"Hi ESTHEMAX, I am looking for {facial} near me. My area is: ")}" target="_blank" rel="noopener" data-lead-label="{slug} find a facial">Find one near me</a></div></section>\n')
+
+
+def fx_hero(tone, eyebrow, h1, intro, art, slug, consumer=True):
+    first = (f'<a class="fx-btn" href="{wa("Hi ESTHEMAX, where can I get this facial near me? I was reading: " + strip_tags(h1) + ". My area is: ")}" target="_blank" rel="noopener" data-lead-label="{slug} hero">Find a facial near me</a>'
+             if consumer else f'<a class="fx-btn" href="{wa("Hi ESTHEMAX, I would like samples of finishing Hydrojelly Masks. I was reading: " + strip_tags(h1))}" target="_blank" rel="noopener" data-lead-label="{slug} hero">Ask for mask samples</a>')
+    return (f'<div class="fx" style="--tone:{tone}">\n<section class="fx-hero"><div class="fx-hero-in"><div>'
+            f'<div class="eyebrow">{eyebrow}</div><h1 data-keep-case>{h1}</h1><p class="fx-lead">{intro}</p>'
+            f'<div class="fx-btns">{first}<a class="fx-btn alt" href="trade/?utm_source=website&amp;utm_medium=hero&amp;utm_campaign={slug}">I run a spa or clinic</a></div>'
+            f'</div>{art}</div></section>\n\n<main>\n')
+
+
+def fx_face(img, alt, name, text):
+    return (f'<div class="fx-art"><img class="fx-face" src="assets/faces/{img}" alt="{alt}" width="900" height="1124" fetchpriority="high">'
+            f'<div class="fx-tag"><b>{name}</b><span>{text}</span></div></div>')
+
+
+def skin_diagram(kind):
+    """Simple, labelled side view of the skin. kind: 'mts' or 'electro'."""
+    dermis = ''.join(f'<path d="M{x} 372q18 -16 36 0t36 0" fill="none" stroke="#D98CA2" stroke-width="3" opacity=".6"/>' for x in range(30, 560, 88))
+    dermis += ''.join(f'<path d="M{x} 424q18 -16 36 0t36 0" fill="none" stroke="#D98CA2" stroke-width="3" opacity=".45"/>' for x in range(70, 540, 88))
+    skin = ('<rect width="600" height="480" fill="#FFF9FB"/>'
+            '<path d="M0 232q75 -12 150 0t150 0t150 0t150 0V480H0z" fill="#F6C9D3"/>'
+            '<path d="M0 262q75 -12 150 0t150 0t150 0t150 0V330q-75 14 -150 0t-150 0t-150 0t-150 0z" fill="#F9DCD9"/>'
+            '<path d="M0 232q75 -12 150 0t150 0t150 0t150 0V262q-75 -12 -150 0t-150 0t-150 0t-150 0z" fill="#E9AE9E"/>' + dermis)
+    label = 'font-family="Inter, sans-serif" font-size="17" fill="#2A1220"'
+    common = (f'<text x="24" y="296" {label} font-weight="600">Epidermis</text><text x="24" y="456" {label} font-weight="600">Dermis</text>'
+              f'<text x="576" y="218" {label} text-anchor="end">Outer skin barrier</text>')
+    if kind == 'mts':
+        needles = ''.join(f'<path d="M{x} 150h12l-6 {158}z" fill="#8C97A6"/>' for x in range(196, 392, 32))
+        top = ('<rect x="176" y="64" width="236" height="66" rx="16" fill="#2A1220"/><rect x="188" y="126" width="212" height="26" rx="6" fill="#C5CCD6"/>' + needles
+               + f'<text x="294" y="104" {label.replace("#2A1220", "#fff")} text-anchor="middle" font-weight="600">Microneedle tip</text>'
+               + f'<text x="24" y="40" {label} font-size="20" font-weight="700">MTS: tiny needles make channels</text>')
+        title = 'Side view of the skin during MTS: a row of tiny needles passes through the outer skin barrier'
+    else:
+        drops = ''.join(f'<circle cx="{x}" cy="{y}" r="8" fill="#2E8FC9"/>' for x, y in [(212, 190), (258, 198), (300, 188), (344, 198), (388, 190), (236, 250), (322, 252), (278, 290), (362, 286)])
+        top = ('<rect x="222" y="60" width="156" height="60" rx="16" fill="#2A1220"/><rect x="184" y="116" width="232" height="34" rx="12" fill="#C5CCD6"/>'
+               '<rect x="172" y="154" width="256" height="70" rx="18" fill="#A7C6DB" opacity=".55"/>'
+               '<path d="M196 133h26v-9h16v18h16v-18h16v18h16v-18h16v18h16v-18h16v18h16v-9h30" fill="none" stroke="#E2007E" stroke-width="3.5" stroke-linejoin="round"/>' + drops
+               + f'<text x="300" y="96" {label.replace("#2A1220", "#fff")} text-anchor="middle" font-weight="600">Handpiece</text>'
+               + f'<text x="24" y="40" {label} font-size="20" font-weight="700">Electroporation: short pulses, no needles</text>'
+               + f'<text x="24" y="194" {label}>Serum layer</text>')
+        title = 'Side view of the skin during electroporation: a handpiece sends short electrical pulses through a serum layer on the skin surface'
+    return (f'<svg class="fx-diagram" viewBox="0 0 600 480" role="img" aria-label="{title}">{skin}{top}{common}</svg>')
+
+
+def fx_diagram(kind, name, text):
+    return f'<div class="fx-art wide">{skin_diagram(kind)}<div class="fx-tag"><b>{name}</b><span>{text}</span></div></div>'
+
+
+def rich_page(slug, path, title, desc, h1, intro, tone, eyebrow, art, image, alt, crumb, body, faqs, rel, consumer=True, **extra):
+    page = dict(path=path, title=title, desc=desc, eyebrow=eyebrow, h1=h1, intro=intro, image=image, alt=alt, crumb=crumb, kind='Article',
+                faqs=faqs, hero=fx_hero(tone, eyebrow, h1, intro, art, slug, consumer),
+                body=body + sec('Questions people ask', faq_block(faqs)) + related(rel))
+    page.update(extra)
+    return page
+
 
 # ---------------------------------------------------------------------------
 # Page content
@@ -315,64 +462,429 @@ PAGES.append(dict(
     ) + sec('Facials to ask for', ul([
         '<a href="skin-concerns/hydrating-facial/">Hydrating facial</a> for dry, dehydrated-looking skin',
         '<a href="skin-concerns/brightening-facial/">Brightening facial</a> for a more radiant-looking complexion',
-        '<a href="skin-concerns/acne-prone-skin-facial/">Facial for acne-prone skin</a>',
+        '<a href="skin-concerns/acne-prone-skin-facial/">Acne facial</a> for oily, acne-prone skin',
+        '<a href="skin-concerns/anti-aging-facial/">Anti-aging facial</a> for a smoother, better-rested look',
+        '<a href="skin-concerns/lifting-facial/">Lifting facial</a> for a firmer look',
         '<a href="skin-concerns/uneven-skin-tone-facial/">Facial for an even-looking skin tone</a>',
         '<a href="skin-concerns/sensitive-skin-facial/">Facial for sensitive skin</a>',
     ])) + sec('For clinics, spas and salons', '<p>Want clients to find you here? Partners who offer ESTHEMAX facials can ask to be recommended in their area. <a href="trade/">Open a Singapore trade account</a>, or in Malaysia, <a href="my/">order from Malaysia</a>.</p>'
-    ) + sec('Questions', faq_block(partner_faqs)) + related(['guide', 'hydrating', 'brightening']),
+    ) + sec('Questions', faq_block(partner_faqs)) + related(['facialsg', 'guide', 'hydrating', 'electro']),
 ))
 
 # 8 to 12. Skin-concern pages
 PREP = [item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + ' or ' + item('enzyme-powder', 'Enzyme Powder') + ' to exfoliate',
         item('moisture-skin-solution', 'Moisture Skin Solution') + ' toner']
 
-PAGES.append(concern_page(
-    'hydrating', 'skin-concerns/hydrating-facial/',
-    'Hydrating Facial Singapore | ESTHEMAX Hydrojelly Masks',
-    'What a professional hydrating facial includes, the Hydrojelly masks and serums therapists use for dry, dehydrated-looking skin, and where to get one in Singapore (partners in Malaysia too).',
-    'Skin concern · Hydration', 'Hydrating facial for dry, dehydrated-looking skin',
-    'A hydrating facial leaves skin feeling plump, soft and comfortable. Here is how professionals build one with ESTHEMAX.',
-    'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
-    ('What a hydrating facial does', '<p>Air-conditioning, sun and long days leave many clients in Singapore, and in Malaysia too, with skin that feels tight and looks dull. A hydrating facial layers water-binding serums under a sealing Hydrojelly mask, so skin feels plumper and softer and looks fresher.</p>'),
-    ['Cleanse and gently exfoliate.', 'Apply a hydrating serum or ampoule.', 'Seal it in with a Hydrojelly mask for 15 to 20 minutes.', 'Finish with a moisturiser and SPF.'],
-    [mask('Hyaluronic Acid') + ': plump and replenish', mask('Egyptian Rose') + ': hydrate and comfort', mask('Wildcrafted Sea Moss') + ': mineral-rich and soothing', mask('Belgium Cacao') + ': an indulgent hydrating treat'],
-    [item('hyaluronic-acid-100', 'Hyaluronic Acid 100'), item('hydro-serum', 'Hydro Serum'), item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream')] + PREP,
-    [('Who is a hydrating facial for?', 'Anyone whose skin feels tight, dry or dull, including oily skin that is dehydrated.'),
-     ('How often should I have one?', 'Many clients book every four to six weeks. Your therapist will suggest a rhythm for your skin.'),
-     ('Where can I get a hydrating facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
-    ['brightening', 'sensitive', 'partners', 'guide']))
+# --- Hydrating facial (upgraded 22 Dec 2026). Google SG 110/mo, MY 170/mo. SERP: AI Overview, map pack, HydraFacial pages.
+PAGES.append(rich_page(
+    'hydrating-facial', 'skin-concerns/hydrating-facial/',
+    'Hydrating Facial Singapore: Steps and Masks | ESTHEMAX',
+    'What a hydrating facial is, how often to have one, how it compares with HydraFacial, and the Hydrojelly Masks Singapore spas finish it with.',
+    'Hydrating facial in Singapore',
+    'A hydrating facial cleanses and gently exfoliates the skin, layers on water-binding serums such as hyaluronic acid, then seals them under a cool mask. It suits skin that feels tight, dry or dull, including oily skin that is dehydrated. Most people have one every four to six weeks.',
+    '#A7C6DB', 'Facials by skin goal · Singapore',
+    fx_face('17-hyaluronic-acid.jpg', 'Client wearing a pale blue Hyaluronic Acid Hydrojelly Mask during a hydrating facial', 'The Aircon Antidote', 'For skin that spends all day in 23-degree offices'),
+    'assets/covers/hydrating-facial.jpg', 'Pale blue Hyaluronic Acid Hydrojelly Mask on a client during a hydrating facial', 'Hydrating facial',
+    fx_take([
+        'The goal is water, not oil: skin should feel plumper, softer and less tight.',
+        'Dry skin lacks oil. Dehydrated skin lacks water, and oily skin can be dehydrated too.',
+        'The mask is the sealing step. It keeps the serum wet against the skin.',
+        'Every four to six weeks suits most people.',
+    ]) + sec('What is a hydrating facial?', '<p>A <strong>hydrating facial</strong> is a professional facial that adds water-binding ingredients to the surface of the skin and slows how quickly that moisture evaporates. Cleveland Clinic describes a facial as "a noninvasive skin treatment that includes cleansing, moisturizing, exfoliating and other elements" (' + ext(CC_FACIAL, 'Cleveland Clinic: what is a facial') + '). The hydrating version puts most of the time into serum and mask.</p>'
+        '<p>In Singapore the usual culprit is the daily swing between humid streets and dry, air-conditioned rooms. Skin can look shiny at noon and still feel tight by evening.</p>'
+    ) + sec('How a hydrating facial works, step by step', fx_steps([
+        ('Cleanse gently', 'A mild cleanser lifts sunscreen and sweat without leaving skin squeaky.'),
+        ('Exfoliate lightly', item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + ' clears dull surface cells.'),
+        ('Tone while damp', item('moisture-skin-solution', 'Moisture Skin Solution') + ' leaves a light film of water for the serum to hold.'),
+        ('Layer the serum', item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ' or ' + item('hydro-serum', 'Hydro Serum') + ' goes on in thin layers.'),
+        ('Seal with a mask', 'A thick Hydrojelly Mask sits over the serum for 15 to 20 minutes and lifts off in one piece.'),
+        ('Lock it in', item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream') + ', then ' + item('sun-spf50', 'SPF 50+') + ' for a daytime visit.'),
+    ])) + sec('Four Hydrojelly Masks for a hydrating facial', '<p>Hydrojelly is a powder mask mixed with water. It sets into a soft, flexible layer that feels cool on the skin. These are the formulas therapists reach for when the goal is hydration.</p>' + fx_masks([
+        ('Hyaluronic Acid', 'The classic choice for plump, replenished-feeling skin'), ('Egyptian Rose', 'A floral comfort mask for dry, delicate skin'),
+        ('Wildcrafted Sea Moss', 'Mineral-rich, for skin that feels tired and dull'), ('Belgium Cacao', 'The indulgent one, for a treat facial'),
+    ])) + sec('Hydrating facial or HydraFacial?', '<p>They sound alike and are often confused. HydraFacial is a brand of machine treatment. A hydrating facial is a type of facial that any trained therapist can give by hand.</p>' + fx_table(
+        ['', 'Hydrating facial', 'HydraFacial'],
+        [['What it is', 'A hands-on facial built around serum and mask', 'A branded machine that cleanses, exfoliates and applies serum by suction'],
+         ['How it feels', 'Slow, cool and restful, often with massage', 'Quick, with a light suction feel'],
+         ['Good for', 'Tight, dry or dull skin, and anyone who wants to relax', 'People who want a fast clean-up of the skin surface'],
+         ['Can they be combined?', 'Yes. Some spas finish a machine facial with a cooling mask', 'Ask the provider what their protocol allows']])
+    ) + sec('How to keep skin hydrated between facials', '<p>Put moisturiser on while skin is still damp. The American Academy of Dermatology suggests doing it within minutes of washing, and looks for ingredients such as glycerin and hyaluronic acid (' + ext(AAD_DRY, 'AAD: tips for dry skin') + '). Keep showers short and lukewarm, and point the aircon vent away from your face.</p>'
+    ) + fx_owner('hydrating-facial', 'Spa and clinic owners: sell the weather', [
+        'Everyone in Singapore understands dry office air, so give the facial a name that says it. A named facial is easier to remember and rebook than "Hydrating Facial, 60 min".',
+        'One serum and one mask are enough to launch it. Samples are available on request, and we supply Malaysia from the same office.'],
+        'The Aircon Antidote', 'A cool, water-drenched facial for skin that lives indoors.', ['Hyaluronic Acid 100 serum, two thin layers', 'Hyaluronic Acid Hydrojelly Mask', 'Neck and shoulder massage while the mask sets', 'Suggested slot: 60 minutes'],
+        "Hi ESTHEMAX, I'd like trade pricing for a hydrating facial (serum and Hydrojelly Mask)."
+    ) + fx_find('a hydrating facial', 'hydrating-facial'),
+    [('Which facial is best for hydration?', 'Look for a facial that spends most of its time on a hydrating serum and a sealing mask, rather than on extractions or strong peels. Hyaluronic acid and glycerin are common ingredients to look for.'),
+     ('How often should I have a hydrating facial?', 'Every four to six weeks suits most people, because that is roughly how long the skin surface takes to renew. Your therapist may suggest a different rhythm for your skin.'),
+     ('Is a hydrating facial good for oily skin?', 'Yes. Oily skin can still be short of water. Ask for light, water-based serums and a non-greasy finish.'),
+     ('Who should wait before having one?', 'Anyone with broken, sunburnt or infected skin, a recent procedure, or a known allergy to an ingredient. Speak to your doctor or therapist first.'),
+     ('How long does the result last?', 'Skin usually looks and feels its freshest for the first few days. Daily moisturiser and sunscreen help the feeling last longer.')],
+    ['facialsg', 'brightening', 'antiaging', 'whymask'], updated=FACIAL_DATE))
 
-PAGES.append(concern_page(
-    'brightening', 'skin-concerns/brightening-facial/',
-    'Brightening Facial Singapore | Radiant-Looking Skin | ESTHEMAX',
-    'How professionals build a brightening facial for dull skin with ESTHEMAX Hydrojelly masks and serums, and where to get one in Singapore (partners in Malaysia too).',
-    'Skin concern · Radiance', 'Brightening facial for a more radiant-looking complexion',
-    'A brightening facial gives dull, tired-looking skin a fresh glow. Here is how professionals build one with ESTHEMAX.',
-    'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
-    ('What a brightening facial does', '<p>A brightening facial combines gentle exfoliation with radiance-boosting actives and a sealing Hydrojelly mask, so the complexion looks brighter, more even and more radiant.</p>'),
-    ['Cleanse and exfoliate with a gentle peel.', 'Apply a brightening serum or ampoule.', 'Seal it in with a brightening Hydrojelly mask.', 'Finish with moisturiser and SPF 50+, which keeps the glow.'],
-    [mask('Brightening Complex') + ': brighten and even', mask('Illuminating Orange') + ': a radiance boost', mask('Glutathione') + ': a clear, bright look', mask('Radiance Biotin') + ': a healthy-looking glow'],
-    [item('ala-13-serum', 'ALA-13 Serum'), item('sun-spf50', 'Sun SPF 50+')] + PREP,
-    [('Is a brightening facial the same as a whitening facial?', 'No. A brightening facial aims for a more radiant, even-looking complexion. It does not change your natural skin colour.'),
-     ('How soon will I see a difference?', 'Most clients see a fresher glow right after the facial. Regular facials and daily sunscreen help keep it.'),
-     ('Where can I get a brightening facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
-    ['tone', 'hydrating', 'partners']))
+# --- Brightening facial (upgraded 22 Dec 2026). Google SG 30/mo, MY 70/mo.
+PAGES.append(rich_page(
+    'brightening-facial', 'skin-concerns/brightening-facial/',
+    'Brightening Facial Singapore: What It Does | ESTHEMAX',
+    'What a brightening facial is, what it can and cannot do, how soon skin looks brighter, and the Hydrojelly Masks Singapore spas use for glow.',
+    'Brightening facial in Singapore',
+    'A brightening facial helps dull skin look fresher and more even. It pairs gentle exfoliation with ingredients chosen for radiance, then a hydrating mask, because smooth, hydrated skin reflects light better. It does not change your natural skin colour, and daily sunscreen is what keeps the glow.',
+    '#E5D2B9', 'Facials by skin goal · Singapore',
+    fx_face('19-illuminating-orange.jpg', 'Client wearing an Illuminating Orange Hydrojelly Mask during a brightening facial', 'Golden Hour', 'The six-o\'clock light, at any time of day'),
+    'assets/covers/brightening-facial.jpg', 'Illuminating Orange Hydrojelly Mask on a client during a brightening facial', 'Brightening facial',
+    fx_take([
+        'Brightening means more radiant and more even-looking, not a lighter skin colour.',
+        'Exfoliation gives the quickest visible change. Hydration makes it look good.',
+        'Most people see a fresher look straight after the facial.',
+        'Without daily sunscreen, dullness and uneven tone come back faster.',
+    ]) + sec('What is a brightening facial?', '<p>A <strong>brightening facial</strong> is a professional facial for dull or uneven-looking skin. The therapist smooths away the layer of dry surface cells, applies a serum chosen for radiance and seals it with a mask. Skin looks brighter because light bounces off a smoother, better-hydrated surface.</p>'
+        '<p>It is a cosmetic service. Dark patches such as melasma, or a spot that changes in size or shape, should be seen by a doctor.</p>'
+    ) + sec('What makes skin look dull?', fx_table(
+        ['What you see', 'Common reason', 'What the facial does about it'],
+        [['Grey, flat look', 'Dry surface cells and lack of water', 'Gentle exfoliation, then hydrating serum and mask'],
+         ['Uneven-looking tone', 'Sun exposure over the years', 'A tone-evening serum, plus SPF at the end'],
+         ['Tired look', 'Late nights, travel, long workdays', 'Massage and a cool mask for a rested appearance'],
+         ['Rough texture', 'Build-up of sunscreen, make-up and oil', 'A proper double cleanse before anything else']])
+        + '<p class="fx-note">Singapore\'s UV is strong all year. Check the ' + ext(NEA_UV, 'NEA UV index') + ' before you plan a day outdoors.</p>'
+    ) + sec('How a brightening facial is done', fx_steps([
+        ('Double cleanse', 'Removes sunscreen and make-up so the next steps work evenly.'),
+        ('Exfoliate', item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + ' or ' + item('enzyme-powder', 'Enzyme Powder') + ' smooths the surface.'),
+        ('Apply serum', 'A radiance or hydrating serum, chosen after looking at the skin.'),
+        ('Mask', 'A brightening Hydrojelly Mask for 15 to 20 minutes.'),
+        ('Protect', item('sun-spf50', 'SPF 50+') + '. Freshly exfoliated skin needs it.'),
+    ])) + sec('Four Hydrojelly Masks for glow', fx_masks([
+        ('Brightening Complex', 'For a brighter, more even-looking complexion'), ('Illuminating Orange', 'A radiance boost with orange flecks'),
+        ('Glutathione', 'For a clear, bright look'), ('Radiance Biotin', 'For a healthy-looking glow'),
+    ])) + sec('How to make skin look brighter quickly', '<p>If you have an event, book the facial three to five days ahead rather than the day before. Use a broad-spectrum sunscreen of SPF 30 or higher every morning (' + ext(AAD_SUNSCREEN, 'AAD: how to apply sunscreen') + '), moisturise twice a day, and leave harsh scrubs alone. For stubborn uneven tone, read about our <a href="skin-concerns/uneven-skin-tone-facial/">facial for an even-looking skin tone</a>.</p>'
+    ) + fx_owner('brightening-facial', 'Spa and clinic owners: sell the light, not the lightening', [
+        '"Golden Hour" tells a client how they will look in photos. It also keeps you on safe ground: brightening and radiance are cosmetic claims, while promises to whiten skin or remove pigmentation are not.',
+        'Claims for cosmetics here follow the ' + ext(ASEAN_CLAIMS, 'ASEAN Cosmetic Claims Guideline') + '. We can suggest menu wording along with the formulas.'],
+        'Golden Hour', 'A smoothing, light-catching facial to book three days before the photos.', ['Lemon Soft Peeling Gel', 'Hyaluronic Acid 100 serum', 'Illuminating Orange Hydrojelly Mask', 'Suggested slot: 60 minutes'],
+        "Hi ESTHEMAX, I'd like trade pricing for a brightening facial (peel, serum and Hydrojelly Mask)."
+    ) + fx_find('a brightening facial', 'brightening-facial'),
+    [('Which facial is best for brightening?', 'One that combines gentle exfoliation, a serum chosen for your skin, a hydrating mask and sunscreen. If your dullness comes from dryness, a hydrating facial can brighten the look of skin just as well.'),
+     ('Is a brightening facial the same as a whitening facial?', 'No. A brightening facial helps skin look more radiant and even. It does not change your natural skin colour.'),
+     ('How soon will I see a difference?', 'Most people notice a fresher look straight after the facial. An even-looking tone takes regular facials and daily sunscreen.'),
+     ('Can sensitive skin have a brightening facial?', 'Often yes, with a very mild exfoliant or none at all. Tell your therapist about reactions, prescription creams and recent treatments.'),
+     ('How much does a brightening facial cost in Singapore?', 'It depends on the length, products and location. See our facial treatment guide for published Singapore price examples, and ask the spa for its full price rather than the trial price.')],
+    ['facialsg', 'tone', 'hydrating', 'glass'], updated=FACIAL_DATE))
 
-PAGES.append(concern_page(
-    'acne-prone', 'skin-concerns/acne-prone-skin-facial/',
-    'Facial for Acne-Prone Skin Singapore | Hydrojelly Masks | ESTHEMAX',
-    'How professionals build a facial for oily and acne-prone skin with ESTHEMAX Hydrojelly masks, and where to get one in Singapore (partners in Malaysia too).',
-    'Skin concern · Oily and acne-prone skin', 'Facial for acne-prone skin',
-    'A deep-cleansing facial that helps oily, acne-prone skin look clearer and feel balanced.',
-    'assets/banners/hero-jelly.jpg', 'Hydrojelly mask texture',
-    ('What this facial does', '<p>Humid weather means many clients deal with oily, congested-looking skin. A facial for acne-prone skin focuses on deep cleansing, gentle exfoliation and a purifying Hydrojelly mask, so skin looks clearer and feels fresh and balanced. For acne that needs medical care, see a doctor.</p>'),
-    ['Deep cleanse.', 'Exfoliate gently, then do extractions only if the therapist judges it suitable.', 'Apply a purifying Hydrojelly mask.', 'Finish with a light, non-greasy moisturiser and SPF.'],
-    [mask('Purifying Activated Charcoal') + ': detox and purify', mask('Green Tea Tree') + ': clarify and soothe', mask('AHA BHA') + ': exfoliate and smooth', mask('Pure Himalayan White Tea') + ': clarify and soothe'],
-    [item('moisture-skin-solution', 'Moisture Skin Solution'), item('enzyme-powder', 'Enzyme Powder')],
-    [('Can a facial help acne-prone skin?', 'A professional facial helps keep oily, acne-prone skin clean and looking clearer. It is not a medical treatment, so see a doctor for persistent or painful acne.'),
-     ('How often should I have one?', 'Many clients book every three to four weeks. Your therapist will suggest what suits your skin.'),
-     ('Where can I get this facial with ESTHEMAX?', 'At partner clinics, spas and salons island-wide in Singapore, and across Malaysia too. WhatsApp +65 9693 8980 for a partner near you.')],
-    ['sensitive', 'partners', 'guide']))
+# --- Acne facial (upgraded 22 Dec 2026). No volume returned; SERP: map pack, Quora, Her World, Daily Vanity.
+PAGES.append(rich_page(
+    'acne-facial', 'skin-concerns/acne-prone-skin-facial/',
+    'Acne Facial Singapore: For Oily, Acne-Prone Skin | ESTHEMAX',
+    'What an acne facial includes, which type suits acne-prone skin, when to see a doctor instead, and the Hydrojelly Masks Singapore spas use.',
+    'Acne facial in Singapore for oily, acne-prone skin',
+    'An acne facial is a deep-cleansing facial for oily, congested or acne-prone skin. It includes a thorough cleanse, mild exfoliation, careful extractions where suitable, and a purifying mask. It helps skin look clearer and feel fresher, but it is not a medical treatment. Painful, deep or persistent acne needs a doctor.',
+    '#6B6B6B', 'Facials by skin goal · Singapore',
+    fx_face('10-activated-charcoal.jpg', 'Client wearing a black Purifying Activated Charcoal Hydrojelly Mask during an acne facial', 'The Humidity Reset', 'For skin that has had enough of 80 per cent humidity'),
+    'assets/covers/acne-facial.jpg', 'Purifying Activated Charcoal Hydrojelly Mask on a client during a facial for acne-prone skin', 'Acne facial',
+    fx_take([
+        'Best for blackheads, whiteheads, shine and congested-looking skin.',
+        'Gentle beats aggressive. Scrubbing and squeezing make skin look worse.',
+        'Extractions are optional and should be done by a trained therapist.',
+        'Deep, painful or scarring acne is a reason to see a doctor first.',
+    ]) + sec('What is an acne facial?', '<p>An <strong>acne facial</strong> is a professional facial adapted for acne-prone skin. It focuses on lifting oil, sweat and dead cells from the surface and finishing with a mask that leaves skin feeling clean and calm. In Singapore\'s humidity, sweat and sunscreen mix with oil all day, so pores can look congested even on people who cleanse well.</p>'
+        '<p>What it cannot do is cure acne. Acne is a medical condition, and a facial supports the look and comfort of the skin around that care.</p>'
+        '<p>A useful test: put the menu beside the dermatologists\' home advice. The academy says to be gentle, use fingertips and leave spots alone. For example, a facial with a mild enzyme step and a peel-off mask fits that advice. One built on gritty scrubs and hard squeezing does not (' + ext(AAD_ACNE, 'AAD: acne skin care tips') + ').</p>'
+    ) + sec('Which type of facial is best for acne-prone skin?', fx_table(
+        ['Your skin', 'Facial to ask for', 'Go easy on'],
+        [['Blackheads and shine', 'Deep-cleansing facial with enzyme exfoliation and a charcoal mask', 'Heavy massage creams'],
+         ['Whiteheads and small bumps', 'Gentle exfoliation, light extractions, a clarifying mask', 'Several strong acids in one visit'],
+         ['Red, easily upset skin', 'A <a href="skin-concerns/sensitive-skin-facial/">calming facial</a> without extractions', 'Steam, scrubs and fragrance'],
+         ['Painful, deep or scarring acne', 'See a doctor first, then ask when a facial is suitable', 'Extractions of any kind']])
+    ) + sec('What happens during an acne facial', fx_steps([
+        ('Look and ask', 'The therapist checks the skin and asks about medication. Prescription acne products can make skin fragile.'),
+        ('Deep cleanse', 'A double cleanse removes sunscreen, sweat and oil.'),
+        ('Exfoliate', item('enzyme-powder', 'Enzyme Powder') + ' loosens dead surface cells without rough scrubbing.'),
+        ('Extract, if suitable', 'Only softened blackheads and whiteheads, never deep or sore spots.'),
+        ('Mask', 'A purifying Hydrojelly Mask cools the skin and lifts off without rubbing.'),
+        ('Finish light', 'A non-greasy moisturiser and sunscreen.'),
+    ])) + sec('Four Hydrojelly Masks for acne-prone skin', '<p>Because a Hydrojelly Mask peels away in one piece, there is no wiping or scrubbing on skin that has just been worked on.</p>' + fx_masks([
+        ('Purifying Activated Charcoal', 'For oily, congested-looking skin'), ('Green Tea Tree', 'Clarifying, with a fresh, calm feel'),
+        ('AHA BHA', 'Smooths the look of rough texture'), ('Pure Himalayan White Tea', 'A lighter choice for easily upset skin'),
+    ])) + sec('What to do at home between facials', '<p>The American Academy of Dermatology advises washing gently up to twice a day and after sweating, using your fingertips, and keeping your hands off your face. It also recommends a broad-spectrum sunscreen of SPF 30 or higher (' + ext(AAD_ACNE, 'AAD: acne skin care tips') + '). Look for "non-comedogenic" on the label. For the day after your visit, see <a href="guides/what-to-do-after-a-facial/">what to do after a facial</a>.</p>'
+    ) + fx_owner('acne-facial', 'Spa and clinic owners: own the humidity problem', [
+        'Clients with oily skin come back when a facial is thorough but does not hurt. Name it after the weather they walked in from, and let a jet-black mask do the talking on camera.',
+        'Keep the menu wording to "for acne-prone skin" and "helps skin look clearer". Claims to treat or cure acne are medical claims.'],
+        'The Humidity Reset', 'A deep-clean, no-drama facial for oily and acne-prone skin.', ['Double cleanse and Enzyme Powder', 'Light extractions where suitable', 'Purifying Activated Charcoal Hydrojelly Mask', 'Suggested slot: 75 minutes'],
+        "Hi ESTHEMAX, I'd like trade pricing for a facial for acne-prone skin (Enzyme Powder and charcoal Hydrojelly Mask)."
+    ) + fx_find('an acne facial', 'acne-facial'),
+    [('What type of facial is best for acne?', 'A deep-cleansing facial with mild exfoliation and a purifying mask suits most acne-prone skin. Skip strong peels and heavy extractions if your skin is sore, and see a doctor for deep or painful acne.'),
+     ('Can a facial make acne worse?', 'It can if the skin is over-scrubbed or inflamed spots are squeezed. A few small spots can also appear in the days after extractions. If skin is sore, hot or getting worse, see a doctor.'),
+     ('How often should I have an acne facial?', 'Every four to six weeks is a common rhythm. If you are under a doctor\'s care for acne, ask them first.'),
+     ('Can I have a facial while using prescription acne medicine?', 'Check with your doctor. Some prescription products make skin more delicate, and a facial may need to wait or skip exfoliation and extractions.'),
+     ('Do extractions hurt?', 'You may feel pressure and brief discomfort. Tell the therapist to stop if it is painful. A facial without extractions is fine.')],
+    ['facialsg', 'sensitive', 'hydrating', 'aftercare'], updated=FACIAL_DATE))
+
+# --- Anti-aging facial (new, 22 Dec 2026). No volume returned; SERP: clinics, Women's Weekly, facial chains.
+PAGES.append(rich_page(
+    'anti-aging-facial', 'skin-concerns/anti-aging-facial/',
+    'Anti-Aging Facial Singapore: What Really Helps | ESTHEMAX',
+    'What an anti-aging facial does, which ingredients to ask for, how it differs from clinic treatments, and the Hydrojelly Masks Singapore spas use.',
+    'Anti-aging facial in Singapore',
+    'An anti-aging facial helps mature or tired skin look smoother, firmer and better rested. It combines exfoliation, massage, a peptide or hydrating serum and a rich mask. The effect is on how skin looks and feels: fine lines caused by dryness look softer. It cannot stop ageing, and daily sunscreen matters more than any facial.',
+    '#7D8184', 'Facials by skin goal · Singapore',
+    fx_face('05-resilience-caviar.jpg', 'Client wearing a silver-grey Resilience Caviar Hydrojelly Mask during an anti-aging facial', 'The Long Game', 'Fewer promises, better habits, a very good mask'),
+    'assets/covers/anti-aging-facial.jpg', 'Silver-grey Resilience Caviar Hydrojelly Mask on a client during an anti-aging facial', 'Anti-aging facial',
+    fx_take([
+        'Expect smoother, plumper, better-rested-looking skin, not a changed face shape.',
+        'Hydration softens the look of fine dry lines the same day.',
+        'Peptides, bakuchiol and hyaluronic acid are common ingredients to ask for.',
+        'Sunscreen every day does more than any monthly facial.',
+    ]) + sec('What is an anti-aging facial?', '<p>An <strong>anti-aging facial</strong> (also spelled anti-ageing facial) is a professional facial for skin that looks lined, dull or less firm than it used to. The therapist smooths the surface, massages the face, applies a serum and finishes with a nourishing mask.</p>'
+        '<p>Much of early skin ageing comes from habits rather than birthdays. The American Academy of Dermatology puts daily sun protection first, followed by moisturising and not scrubbing the skin (' + ext(AAD_AGING, 'AAD: reduce premature skin aging') + '). Judge a facial by whether it supports those habits. For example, a facial that hydrates and ends with sunscreen works with them, while harsh scrubbing works against them.</p>'
+    ) + sec('Which anti-aging facial is right for you?', fx_table(
+        ['What you notice', 'What to ask for', 'A mask to match'],
+        [['Fine, dry lines', 'Hydrating serum layers and a sealing mask', mask('Silk Cocoon Peptide')],
+         ['Skin looks less firm', 'Upward massage and a firming-look mask (see our <a href="skin-concerns/lifting-facial/">lifting facial guide</a>)', mask('Resilience Caviar')],
+         ['Rough or uneven texture', 'Gentle exfoliation and a retinol-alternative mask', mask('Retinol Alternative')],
+         ['Tired, stressed look', 'Longer massage and a rich mask', mask('Youthful Elixir') + ' or ' + mask('NAD+ Longevity')],
+         ['Deep folds or sagging', 'A cosmetic facial will not change these. Speak to a doctor about options', 'A comfort mask, once your doctor agrees']])
+    ) + sec('How an anti-aging facial is done', fx_steps([
+        ('Cleanse', 'A mild cleanser that does not strip the skin.'),
+        ('Smooth', item('enzyme-powder', 'Enzyme Powder') + ' lifts the dull top layer.'),
+        ('Massage', 'Slow upward strokes with ' + item('collagen-massage-cream', 'Collagen Massage Cream') + '.'),
+        ('Serum', item('nano-egf-serum', 'Nano EGF Serum') + ' or ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + '.'),
+        ('Mask', 'A Hydrojelly Mask over the serum, 15 to 20 minutes.'),
+        ('Finish', item('24k-gold-flex-cream', '24K Gold Flex Cream') + ' and ' + item('sun-spf50', 'SPF 50+') + '.'),
+    ])) + sec('Four Hydrojelly Masks for mature skin', fx_masks([
+        ('Resilience Caviar', 'For a firmer, smoother look'), ('Retinol Alternative', 'With bakuchiol, niacinamide and silk peptides'),
+        ('Silk Cocoon Peptide', 'Silky comfort for fine, dry lines'), ('NAD+ Longevity', 'For stressed, tired-looking skin'),
+    ])) + sec('Facial or clinic treatment?', '<p>A facial works on the surface. Lasers, injectables and medical devices are a different category, done by or under a doctor. Many people do both: the clinic for structural concerns, regular facials for texture, glow and relaxation. If you have had a clinic procedure, ask when a facial is suitable. Our guide to <a href="guides/post-laser-skin-comfort/">skin comfort after laser</a> explains how clinics time a soothing mask.</p>'
+    ) + fx_owner('anti-aging-facial', 'Spa and clinic owners: sell the long game', [
+        'Clients over 40 have heard every promise. An honest name and a clear routine earn more trust than "10 years younger", which you would also have to prove.',
+        'The Singapore Code of Advertising Practice expects claims to be truthful and backed by evidence, and cosmetics may only make cosmetic claims (' + ext(ASEAN_CLAIMS, 'ASEAN Cosmetic Claims Guideline') + ').'],
+        'The Long Game', 'A slow, sculpting facial for skin with stories. Best booked monthly.', ['Collagen Massage Cream, 20-minute upward massage', 'Nano EGF Serum', 'Resilience Caviar Hydrojelly Mask', 'Suggested slot: 90 minutes'],
+        "Hi ESTHEMAX, I'd like trade pricing for an anti-aging facial (serum, massage cream and Hydrojelly Mask)."
+    ) + fx_find('an anti-aging facial', 'anti-aging-facial'),
+    [('What is the best facial for anti-aging?', 'The best one matches what you see in the mirror: hydration for fine dry lines, upward massage for a firmer look, gentle exfoliation for rough texture. A good therapist will look at your skin before suggesting one.'),
+     ('Do anti-aging facials really work?', 'They help skin look smoother, plumper and fresher, and the look of dry lines often softens the same day. The effect is cosmetic and temporary, so regular care and sunscreen matter.'),
+     ('At what age should I start?', 'There is no set age. Many people start in their late 20s or 30s, when skin first looks dull or dry. Daily sunscreen is worth starting at any age.'),
+     ('How often should I have an anti-aging facial?', 'Every four to six weeks suits most people. More frequent visits are not always better, especially if each one includes exfoliation.'),
+     ('Is bakuchiol the same as retinol?', 'No. Bakuchiol is a plant-derived ingredient often used as an alternative to retinol in cosmetics. ESTHEMAX uses it in the Retinol Alternative Hydrojelly Mask.')],
+    ['facialsg', 'lifting', 'hydrating', 'pdrn'], date=FACIAL_DATE))
+
+# --- Lifting facial (new, 22 Dec 2026). Google SG 70/mo, MY 70/mo. SERP: AI Overview, clinics, facial chains.
+PAGES.append(rich_page(
+    'lifting-facial', 'skin-concerns/lifting-facial/',
+    'Lifting Facial Singapore: Does It Work? | ESTHEMAX',
+    'What a lifting facial does, what it cannot do, how long the look lasts, and the massage and Hydrojelly Mask steps Singapore spas use.',
+    'Lifting facial in Singapore',
+    'A lifting facial uses upward massage, a firming-look serum and a mask that sets snugly on the face, so skin looks firmer and features look fresher. It works on the surface and the result is temporary. It does not move or tighten deeper tissue the way a medical procedure aims to.',
+    '#EB2022', 'Facials by skin goal · Singapore',
+    fx_face('20-vampire-plla-infusion.jpg', 'Client wearing a red Vampire PLLA Infusion Hydrojelly Mask during a lifting facial', 'Up, Please', 'Every stroke, every spatula sweep, in one direction'),
+    'assets/covers/lifting-facial.jpg', 'Red Vampire PLLA Infusion Hydrojelly Mask on a client during a lifting facial', 'Lifting facial',
+    fx_take([
+        'A lifting facial gives a firmer, fresher look without needles or downtime.',
+        'Direction matters: massage and mask both go upward and outward.',
+        'The look is temporary, so people often book before an event.',
+        'For sagging that bothers you, a doctor can explain medical options.',
+    ]) + sec('What is a lifting facial?', '<p>A <strong>lifting facial</strong> is a non-surgical facial designed to make the face look firmer and more awake. Some spas do it entirely by hand. Others add a device, such as microcurrent. Either way the core is the same: clean skin, upward massage, serum, and a mask that hugs the contours.</p>'
+    ) + sec('Does a lifting facial work?', '<p>Yes, for appearance. Massage can ease a puffy, tense look, and a hydrating mask makes skin look plumper and smoother. You will usually see it as soon as the mask comes off. It fades over the following days, because nothing beneath the surface has been changed.</p>' + fx_table(
+        ['', 'Lifting facial', 'Medical lifting procedures'],
+        [['Where', 'Spa, salon or facial centre', 'Clinic, by or under a doctor'],
+         ['How it works', 'Massage, serum and mask on the skin surface', 'Energy devices, threads or injectables that act below the surface'],
+         ['What you notice', 'A fresher, firmer look straight away', 'Results and recovery vary, and carry medical risks to discuss with the doctor'],
+         ['How long', 'Temporary, so it is repeated', 'Ask the doctor for the evidence on each option']])
+    ) + sec('How therapists give a lifting facial', fx_steps([
+        ('Cleanse and smooth', 'Clean, lightly exfoliated skin gives the hands an even surface.'),
+        ('Massage upward', item('collagen-massage-cream', 'Collagen Massage Cream') + ' with slow strokes from jaw to ear and brow to hairline.'),
+        ('Serum', item('nano-egf-serum', 'Nano EGF Serum') + ' or ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ' over face and neck.'),
+        ('Mask, going up', 'Spread the Hydrojelly Mask upward with a spatula. It starts to set in five to six minutes.'),
+        ('Rest', 'Leave it for at least 15 minutes while it firms into one flexible piece.'),
+        ('Peel and finish', 'Lift from the jaw, then apply ' + item('24k-gold-flex-cream', '24K Gold Flex Cream') + ' and SPF.'),
+    ]) + '<p>New to the method? Our <a href="guides/how-to-use-hydrojelly-mask/">Hydrojelly Mask how-to</a> covers the mixing ratio and timing.</p>'
+    ) + sec('Four Hydrojelly Masks for a firmer look', fx_masks([
+        ('Vampire PLLA Infusion', 'Plump-looking skin and an unforgettable red'), ('Resilience Caviar', 'For a firm, smooth look'),
+        ('Skin Warrior Ageless', 'For skin that looks less springy than before'), ('Youthful Elixir', 'Pearly gold, for a luxury finish'),
+    ]) + '<p class="fx-note">Vampire PLLA Infusion is a mask that stays on the skin surface. It is not blood, and it is not the PLLA injectable used by doctors.</p>'
+    ) + sec('How to make the look last', '<p>Sleep, water and sunscreen all show on the face. The American Academy of Dermatology recommends daily sun protection and moisturiser to slow early skin ageing (' + ext(AAD_AGING, 'AAD: reduce premature skin aging') + '). Cleveland Clinic suggests a facial about every four to six weeks (' + ext(CC_FACIAL, 'Cleveland Clinic: what is a facial') + ').</p>'
+    ) + fx_owner('lifting-facial', 'Spa and clinic owners: give them something to film', [
+        'A lifting facial sells on the reveal. The mask sets into one piece, so the peel is a real before-and-after moment that clients enjoy recording.',
+        'Say "firmer-looking" and "lifted look". Avoid "face lift without surgery" and any promise about sagging or tissue.'],
+        'Up, Please', 'A sculpting facial where everything travels in one direction.', ['Collagen Massage Cream, upward massage', 'Nano EGF Serum on face and neck', 'Vampire PLLA Infusion Hydrojelly Mask', 'Suggested slot: 75 minutes'],
+        "Hi ESTHEMAX, I'd like trade pricing for a lifting facial (massage cream, serum and Hydrojelly Mask)."
+    ) + fx_find('a lifting facial', 'lifting-facial'),
+    [('What is a face lifting facial?', 'It is a non-surgical facial that uses upward massage, serum and a close-fitting mask to make skin look firmer and fresher. Some spas add a device such as microcurrent.'),
+     ('Does a lifting facial really work?', 'It works for appearance. Skin can look firmer and less puffy straight afterwards. The effect is temporary and does not replace a medical procedure.'),
+     ('How long does a lifting facial last?', 'Usually a few days, though it varies from person to person. Regular facials, sunscreen and moisturiser help skin keep looking its best.'),
+     ('When should I book one before an event?', 'One to three days before works well for a massage-and-mask facial. Leave longer if it includes strong exfoliation or extractions, or if it is your first visit.'),
+     ('Is a lifting facial painful?', 'It should not be. Massage may feel firm, and the mask feels cool and snug. Tell your therapist if the pressure is too much.')],
+    ['antiaging', 'facialsg', 'hydrating', 'howto'], date=FACIAL_DATE))
+
+# --- Facial treatment Singapore (new hub guide, 22 Dec 2026). Google SG 480/mo ("facial treatment" 590, "facial singapore" 2,400).
+# SERP: map pack plus list guides. Different job from /find-an-esthemax-facial/, which is the partner finder.
+def face_tile(path, img, label, alt):
+    return f'<a href="{path}"><img src="assets/faces/{img}" alt="{alt}" width="900" height="1124" fetchpriority="high"><span>{label}</span></a>'
+
+
+PAGES.append(rich_page(
+    'facial-treatment-singapore', 'guides/facial-treatment-singapore/',
+    'Facial Treatment Singapore: Types and Prices | ESTHEMAX',
+    'A plain guide to facial treatments in Singapore: which type suits your skin, what they cost, what happens in the room and what to ask first.',
+    'Facial treatment in Singapore: which one suits your skin?',
+    'The right facial treatment depends on what your skin needs today: hydrating for tight skin, deep-cleansing for oily or acne-prone skin, brightening for dullness, and anti-aging or lifting for a firmer look. In Singapore, a 60 to 90 minute facial at a well-known spa is often listed at S$250 to S$500 (about RM800 to RM1,600), with lower first-trial prices.',
+    '#DFB5CD', 'Facial guide · Singapore',
+    '<div class="fx-art wide plain"><div class="fx-mosaic">'
+    + face_tile('skin-concerns/hydrating-facial/', '17-hyaluronic-acid.jpg', 'Hydrating', 'Pale blue Hyaluronic Acid Hydrojelly Mask')
+    + face_tile('skin-concerns/acne-prone-skin-facial/', '10-activated-charcoal.jpg', 'Acne-prone', 'Black Purifying Activated Charcoal Hydrojelly Mask')
+    + face_tile('skin-concerns/brightening-facial/', '19-illuminating-orange.jpg', 'Brightening', 'Illuminating Orange Hydrojelly Mask')
+    + face_tile('skin-concerns/anti-aging-facial/', '05-resilience-caviar.jpg', 'Anti-aging', 'Silver-grey Resilience Caviar Hydrojelly Mask')
+    + face_tile('skin-concerns/lifting-facial/', '20-vampire-plla-infusion.jpg', 'Lifting', 'Red Vampire PLLA Infusion Hydrojelly Mask')
+    + face_tile('skin-concerns/sensitive-skin-facial/', '04-himalayan-white-tea.jpg', 'Sensitive', 'Coral Pure Himalayan White Tea Hydrojelly Mask')
+    + '</div></div>',
+    'assets/covers/facial-treatment-singapore.jpg', 'Six faces, each wearing a different coloured Hydrojelly Mask for a different facial', 'Facial treatment in Singapore',
+    fx_take([
+        'Choose by what your skin needs this month, not by the most expensive name on the menu.',
+        'A good facial starts with questions about your skin and medication.',
+        'Compare full prices, not only first-trial offers.',
+        'Every four to six weeks is a common rhythm.',
+    ]) + sec('What is a facial treatment?', '<p>A <strong>facial treatment</strong> is a professional skin-care session that usually includes cleansing, exfoliation, a serum, massage and a mask. Cleveland Clinic calls it "a noninvasive skin treatment that includes cleansing, moisturizing, exfoliating and other elements" (' + ext(CC_FACIAL, 'Cleveland Clinic: what is a facial') + '). Lasers, injections and needling are clinic procedures, although some menus list them next to facials.</p>'
+    ) + sec('Which type of facial is best for my skin?', fx_table(
+        ['If your skin is', 'Choose', 'What makes it different', 'How it should feel after'],
+        [['Tight, dry or dehydrated', '<a href="skin-concerns/hydrating-facial/">Hydrating facial</a>', 'Serum layers sealed under a cool mask', 'Plump and comfortable'],
+         ['Oily or acne-prone', '<a href="skin-concerns/acne-prone-skin-facial/">Acne facial</a>', 'Deep cleanse, mild exfoliation, optional extractions', 'Clean, not stripped'],
+         ['Dull or uneven-looking', '<a href="skin-concerns/brightening-facial/">Brightening facial</a>', 'Exfoliation plus a radiance serum', 'Smooth and bright-looking'],
+         ['Lined or tired-looking', '<a href="skin-concerns/anti-aging-facial/">Anti-aging facial</a>', 'Massage, peptide serum, rich mask', 'Smooth and rested'],
+         ['Less firm-looking', '<a href="skin-concerns/lifting-facial/">Lifting facial</a>', 'Upward massage and a close-fitting mask', 'Firmer-looking, less puffy'],
+         ['Easily upset', '<a href="skin-concerns/sensitive-skin-facial/">Facial for sensitive skin</a>', 'Fewer steps, no harsh exfoliation', 'Calm and cool']])
+        + '<p class="fx-note">Curious about trends? Read our guides to the <a href="guides/korean-facial-singapore/">Korean facial</a>, <a href="guides/glass-skin-facial-singapore/">glass skin facial</a>, <a href="guides/mts-skin-booster/">MTS skin booster</a> and <a href="guides/electroporation-skin-booster/">electroporation skin booster</a>.</p>'
+    ) + sec('How much does a facial treatment cost in Singapore?', '<p>Prices vary with time, brand and address. Two published lists give a feel for the well-known end of the market. ELLE Singapore\'s April 2026 selection ran from S$150.42 (about RM483) for a trial to S$480 (about RM1,541), for sessions of 60 to 90 minutes (' + ext(ELLE_FACIALS, 'ELLE Singapore') + '). Her World\'s April 2026 list included 90-minute spa facials at S$252 (about RM809) and S$531 (about RM1,705), alongside trial offers under S$100 (about RM321) (' + ext(HERWORLD_FACIALS, 'Her World') + '). Neighbourhood salons may charge less.</p>'
+        '<p><strong>A fairer way to compare: price per minute.</strong> We divided each usual price on the ELLE list by its session length. The results ran from about S$3 to just over S$6 a minute (roughly RM9 to RM20). For example, a S$265 facial of 90 minutes costs less per minute than a S$320 facial of 60 minutes. Do the same sum with any menu you are considering.</p>'
+        '<p>Ask for the usual price before you accept a trial, and whether you will be expected to buy a package. These are other businesses\' published prices from that date, so check before you book. Ringgit figures use the 18 December 2026 rate of S$1 to RM3.21.</p>'
+    ) + sec('What happens during a facial', fx_steps([
+        ('Consultation', 'Skin check, allergies, medication and recent treatments.'),
+        ('Cleanse', 'Often twice, to remove sunscreen and make-up.'),
+        ('Exfoliate', 'An enzyme or mild peel, matched to your skin.'),
+        ('Serum and massage', 'Chosen for your skin goal.'),
+        ('Mask', 'About 15 to 20 minutes. Many Singapore spas use a Hydrojelly Mask here.'),
+        ('Protect', 'Moisturiser and sunscreen before you leave.'),
+    ])) + sec('Six questions to ask before you book', ul([
+        'What will you use on my skin, and can I see the ingredient list?',
+        'Who gives the facial, and how were they trained?',
+        'Are extractions included, and can I skip them?',
+        'What is the full price without the trial offer?',
+        'Is any part of this a clinic procedure? If it is, a doctor should be involved.',
+        'What should I avoid afterwards? (Here is our <a href="guides/what-to-do-after-a-facial/">aftercare guide</a>.)',
+    ])) + sec('The step clients remember: the mask', '<p>A <strong>Hydrojelly Mask</strong> is a powder mask that is mixed with water, spread on thickly and lifted off in one flexible piece. ESTHEMAX makes 37 formulas, so a spa can match the mask to each facial. Four that cover most menus:</p>' + fx_masks([
+        ('Hyaluronic Acid', 'For hydrating facials'), ('Purifying Activated Charcoal', 'For oily, acne-prone skin'),
+        ('Brightening Complex', 'For dull, uneven-looking skin'), ('Resilience Caviar', 'For anti-aging and lifting facials'),
+    ])) + fx_owner('facial-treatment-singapore', 'Spa and clinic owners: one base facial, six menu items', [
+        'You do not need six separate protocols. Keep the same cleanse, exfoliation and massage, then change the serum and the mask. Your team learns one routine and your client sees a full menu.',
+        'ESTHEMAX Singapore is the official distributor for Singapore and Malaysia, with samples and <a href="training/">training on request</a>.'],
+        'Choose Your Colour', 'One 60-minute facial. Six masks. The client picks by skin goal.', ['Blue for hydration', 'Black for oily skin', 'Orange flecks for glow', 'Silver for a smoother look', 'Red for a firmer look', 'Coral for easily upset skin'],
+        "Hi ESTHEMAX, I'd like trade pricing to build a facial menu with Hydrojelly Masks.", 'blog'
+    ) + fx_find('a facial treatment', 'facial-treatment-singapore'),
+    [('Which facial treatment is best?', 'The best facial is the one that fits your skin today. Choose hydrating for tightness, deep-cleansing for oil and congestion, brightening for dullness, and anti-aging or lifting for a firmer look.'),
+     ('How much does a facial cost in Singapore?', 'Published examples from April 2026 range from trial offers under S$100 (about RM321) to S$531 (about RM1,705) for a 90-minute hotel spa facial. Ask for the usual price as well as the trial price.'),
+     ('How often should I get a facial?', 'About every four to six weeks suits most people. If your skin is sensitive or you are under a doctor\'s care, ask first.'),
+     ('Is a facial safe for sensitive skin?', 'Usually, if the therapist keeps it simple and avoids harsh exfoliation. Share your allergies and any recent treatments, and ask for a patch test if you are worried.'),
+     ('Does ESTHEMAX give facials?', 'No. ESTHEMAX Singapore supplies professional products to clinics, spas and salons. We can point you to a partner near you.')],
+    ['partners', 'korean', 'aftercare', 'whymask'], date=FACIAL_DATE, tag='Facial guide'))
+
+BOOSTER_ROWS = [
+    ['How it works', 'Tiny needles make channels in the skin', 'Short electrical pulses make the outer layer briefly more permeable', 'A doctor injects the product into the skin'],
+    ['Needles', 'Yes, very short ones', 'No', 'Yes'],
+    ['How it may feel', 'Prickly; numbing cream is sometimes used', 'Tapping, tingling or small muscle twitches', 'Pinpricks; numbing cream is common'],
+    ['Skin afterwards', 'Pink or tender for days, up to about a week', 'Often little to see; mild pinkness can happen', 'Small bumps, redness or bruising can occur'],
+    ['When a mask fits', 'Only when the skin surface is intact and the practitioner agrees', 'Often the same visit, if skin is calm and the protocol allows', 'Only when the doctor agrees'],
+]
+BOOSTER_HEAD = ['', 'MTS skin booster', 'Electroporation skin booster', 'Injected skin booster']
+
+# --- MTS skin booster (new, 22 Dec 2026). SERP: AI Overview and weak mixed results.
+# AI answers already recommend a recovery or cooling mask after MTS, which is the step this guide covers.
+PAGES.append(rich_page(
+    'mts-skin-booster', 'guides/mts-skin-booster/',
+    'MTS Skin Booster: What It Is and the Mask After | ESTHEMAX',
+    'MTS skin booster explained: what MTS stands for, how it differs from electroporation, who may do it in Singapore and when a mask is suitable.',
+    'MTS skin booster: what it is, and what goes on the skin after',
+    'An MTS skin booster is a microneedling session done with a hydrating or conditioning serum. MTS stands for Microneedle Therapy System: a roller, stamp or pen of tiny needles makes channels in the skin. Because it punctures the skin, dermatologists class microneedling as a medical treatment. A soothing mask comes later, once the surface is intact.',
+    '#CAC4C2', 'Skin boosters explained · Singapore',
+    fx_diagram('mts', 'The Quiet After', 'The part of MTS that clients remember is how it ends'),
+    'assets/covers/mts-skin-booster.jpg', 'Illustration of MTS: tiny needles passing through the outer skin barrier', 'MTS skin booster',
+    fx_take([
+        'MTS is short for Microneedle Therapy System. Most people call it microneedling.',
+        'It punctures the skin, so who does it and how clean it is matter most.',
+        'Only products made for needling should be used during the session.',
+        'A Hydrojelly Mask is a comfort step for later, on intact skin.',
+    ]) + sec('What does MTS stand for in skincare?', '<p><strong>MTS</strong> is the abbreviation of Microneedle Therapy System, a term used widely in Korean aesthetics. A 2012 Korean study describes it as a roller with two hundred microneedles (' + ext(MTS_STUDY, 'Choi and Ahn, 2012') + '). Today it also covers stamps and motorised pens.</p>'
+        '<p>A <strong>skin booster</strong> is a loose marketing name for a treatment meant to leave skin looking hydrated and smooth. It can mean an injection, or a serum used with MTS or electroporation. Always ask which one is being offered.</p>'
+    ) + sec('MTS, electroporation or injections: what is the difference?', fx_table(BOOSTER_HEAD, BOOSTER_ROWS)
+        + '<p class="fx-note">Read the needle-free version in our <a href="guides/electroporation-skin-booster/">electroporation skin booster guide</a>.</p>'
+    ) + sec('Is MTS a medical treatment in Singapore?', '<p>The American Academy of Dermatology says: "Microneedling is a medical treatment that uses tiny needles to puncture the skin" (' + ext(AAD_MICRONEEDLING, 'AAD: microneedling') + '). It recommends seeing a doctor for it.</p>'
+        '<p>In Singapore, the Ministry of Health regulates clinical aesthetic procedures, and unauthorised providers can face penalties (' + ext(MOH_AESTHETIC, 'MOH: unlicensed aesthetic treatments') + '). If you own a salon, check MOH\'s current position on needling before you add it to a menu. If you are a client, ask who will hold the device and whether a doctor is involved.</p>'
+    ) + sec('What happens before, during and after MTS', fx_steps([
+        ('Consultation', 'The practitioner checks for active breakouts, infection, scarring tendency and medication.'),
+        ('Clean and numb', 'Skin is cleaned, and numbing cream may be used.'),
+        ('Needle with serum', 'Sterile, single-use tips, with a solution made and approved for needling.'),
+        ('First day', 'Leave skin alone as instructed. The AAD advises waiting 24 hours before make-up.'),
+        ('Next days', 'Redness fades in a few days to a week. Keep to gentle care and sun protection.'),
+        ('Comfort facial', 'When skin is intact and the practitioner agrees, a cool, hydrating mask.'),
+    ])) + sec('Where a Hydrojelly Mask fits', '<p>Hydrojelly Masks and ESTHEMAX serums are cosmetics for the surface of intact skin. They are not needling solutions, and they should not go on open channels. HSA\'s guidelines are clear that cosmetics are for external use and that injectable products are not cosmetics (' + ext(HSA_COSMETIC_CONTROL, 'HSA: control of cosmetic products') + ').</p>'
+        '<p>At the follow-up visit, though, a mask earns its place. Skin often feels dry and tight, and a cool layer that lifts off without rubbing is a kind way to finish.</p>' + fx_masks([
+        ('Intensive Aftercare', 'For a soothed, comfortable feel'), ('Cica Complexion Care', 'For a calm, balanced look'),
+        ('Hyaluronic Acid', 'For plump, replenished-feeling skin'), ('Blue Glacier Cryo', 'For an extra-cool feel'),
+    ])) + fx_owner('mts-skin-booster', 'Clinic owners: the follow-up is part of the treatment', [
+        'Most clinics put all their effort into the needling and end with a printed sheet. A short comfort visit a week later gives you a skin check, a relaxed client and a natural moment to plan what comes next.',
+        'Your practitioner decides the timing. We supply the mask, samples and <a href="training/">training on request</a> across Singapore and Malaysia.'],
+        'The Quiet After', 'A 30-minute cool-down visit once your practitioner gives the all-clear.', ['Skin check by the practitioner', 'Very gentle cleanse', 'Intensive Aftercare Hydrojelly Mask', 'Moisturiser and SPF 50+'],
+        "Hi ESTHEMAX, our clinic offers MTS. I'd like samples of Hydrojelly Masks for follow-up visits.", 'blog'),
+    [('What does MTS mean in a facial?', 'MTS stands for Microneedle Therapy System, another name for microneedling. It uses tiny needles, so it is different from an ordinary facial.'),
+     ('Do MTS skin boosters work?', 'Microneedling is used by doctors for concerns such as scars, and small studies report improvements in how skin looks. Results depend on the skin, the device, the serum and the person doing it, so ask your provider for evidence on their method.'),
+     ('Is an MTS skin booster the same as Rejuran or other injectables?', 'No. Injected skin boosters are placed into the skin by a doctor with a syringe or injector. MTS makes tiny channels while a serum is applied on top.'),
+     ('Can I put a mask on straight after MTS?', 'Not unless your practitioner says so and the product is made for that use. A Hydrojelly Mask is for intact skin only, so it belongs at a later visit.'),
+     ('Does ESTHEMAX sell an MTS serum or device?', 'No. ESTHEMAX makes professional masks and skincare for the skin surface. Please do not use them as a needling solution.')],
+    ['electro', 'laser', 'sensitive', 'pdrn'], consumer=False, date=FACIAL_DATE, tag='Skin boosters',
+    llms='What an MTS (microneedling) skin booster is, how it compares with electroporation and injections, rules to check in Singapore, and when a soothing Hydrojelly Mask is suitable afterwards'))
+
+# --- Electroporation skin booster (new, 22 Dec 2026). SERP very weak (YouTube, Shopee, Instagram): the most winnable of the eight.
+# AI answers say alginate / modelling masks are commonly used after electroporation. Hydrojelly is alginate based.
+PAGES.append(rich_page(
+    'electroporation-skin-booster', 'guides/electroporation-skin-booster/',
+    'Electroporation Skin Booster: No-Needle Guide | ESTHEMAX',
+    'Electroporation skin booster explained: how it works without needles, how it feels, what the evidence says and which mask to finish with.',
+    'Electroporation skin booster: the no-needle option, explained',
+    'An electroporation skin booster uses short electrical pulses, instead of needles, to help a serum pass the outer layer of the skin. The device glides over a layer of serum and most people feel only tapping or tingling. It is usually finished with a cool, hydrating mask, and an alginate-based mask such as Hydrojelly suits that step well on calm, intact skin.',
+    '#A7C6DB', 'Skin boosters explained · Singapore',
+    fx_diagram('electro', 'No Needles, Please', 'Pulse, then pour: the serum goes first, the mask goes on top'),
+    'assets/covers/electroporation-skin-booster.jpg', 'Illustration of electroporation: a handpiece sending short pulses through serum on the skin', 'Electroporation skin booster',
+    fx_take([
+        'Electroporation uses electrical pulses. The skin is not pierced.',
+        'It suits people who want a serum-led facial but dislike needles.',
+        'Good evidence exists for the science. Evidence for beauty results is thinner.',
+        'A cool alginate-based mask is a natural last step on calm skin.',
+    ]) + sec('What is electroporation in skincare?', '<p><strong>Electroporation</strong> is the use of short electrical pulses to make the outer skin barrier more permeable for a moment. A 2016 scientific review defines it as "the transient perturbation of the skin following the application of high voltage pulses" (' + ext(PMC_ELECTRO_2016, 'Pharmaceutics, 2016') + ').</p>'
+        '<p>In a treatment room, the therapist spreads a serum and moves a handpiece slowly over it. Menus call this "no-needle mesotherapy", "needle-free booster" or simply "electroporation facial".</p>'
+    ) + sec('Electroporation, MTS or injections: which is which?', fx_table(BOOSTER_HEAD, BOOSTER_ROWS)
+        + '<p class="fx-note">Considering needles instead? Read the <a href="guides/mts-skin-booster/">MTS skin booster guide</a> first.</p>'
+    ) + sec('Does an electroporation skin booster work?', '<p>The principle is well studied. Researchers describe pulses forming tiny pores in the outer skin layer that let more of a substance through, and they also note limits, such as the small amount that can be delivered (' + ext(PMC_ELECTRO_2021, 'Biomaterials Research, 2021') + ').</p>'
+        '<p>Most of that research is about delivering medicines, not beauty serums, and salon devices differ in strength. So treat it as a way to get more from a hydrating facial, and be wary of anyone promising the same result as an injection.</p>'
+    ) + sec('What happens during the session', fx_steps([
+        ('Check', 'The therapist asks about pacemakers, metal implants, pregnancy, epilepsy and skin conditions, and follows the device maker\'s list of people who should not have it.'),
+        ('Cleanse and exfoliate', 'Clean, smooth skin with no make-up or oil left behind.'),
+        ('Serum', 'One that the device maker allows for use with the machine.'),
+        ('Pulse', 'The handpiece glides over the serum in sections. You may feel tapping, tingling or a small twitch.'),
+        ('Mask', 'On calm, intact skin, a cool Hydrojelly Mask for 15 to 20 minutes.'),
+        ('Finish', 'Moisturiser and sunscreen.'),
+    ])) + sec('Which mask should you use after electroporation?', '<p>Look for three things: it cools, it holds moisture against the skin, and it comes off without rubbing. Alginate-based masks, often called modelling or rubber masks, do all three, which is why they are a common finish.</p>'
+        '<p>A <strong>Hydrojelly Mask</strong> is ESTHEMAX\'s alginate-based powder mask. It is mixed with water, needs no gel activator, sets into a soft flexible layer and lifts off in one piece. Use it only if the skin looks calm and unbroken, and the device protocol allows a mask.</p>' + fx_masks([
+        ('Hyaluronic Acid', 'The simplest match for a hydrating booster'), ('Cica Complexion Care', 'For a calm, balanced look'),
+        ('Blue Glacier Cryo', 'For an extra-cool feel after the device'), ('Salmon DNA PDRN', 'For a soft, dewy-looking finish'),
+    ])) + sec('Can you use any serum with an electroporation device?', '<p>No. Use only serums the device maker lists as suitable, and check with the brand if you are unsure. An ordinary cosmetic serum is made to sit on the skin surface, and has usually not been tested with electrical pulses. In Singapore, HSA also says aesthetic and beauty devices are not cosmetics (' + ext(HSA_COSMETIC_CONTROL, 'HSA: control of cosmetic products') + '). We do not market ESTHEMAX serums for use with electroporation. Our part is the mask that follows.</p>'
+    ) + fx_owner('electroporation-skin-booster', 'Spa and clinic owners: the machine is the reason they book, the mask is why they relax', [
+        'Several spas offer the same device, so the finish is where you stand out. Ten minutes of buzzing followed by a cool, coloured mask feels like a complete facial rather than a machine session.',
+        'Follow the device maker\'s protocol and local rules first. We can send samples so you can test the finish on your own team, in Singapore and Malaysia.'],
+        'No Needles, Please', 'A needle-free hydration facial for clients who love results and hate syringes.', ['Cleanse and enzyme exfoliation', 'Electroporation with the serum approved for your device', 'Hyaluronic Acid Hydrojelly Mask', 'Suggested slot: 60 minutes'],
+        "Hi ESTHEMAX, we offer electroporation facials. I'd like samples of Hydrojelly Masks for the finishing step.", 'blog'
+    ) + fx_find('an electroporation facial with a Hydrojelly Mask', 'electroporation-skin-booster'),
+    [('Is an electroporation skin booster painful?', 'Most people describe tapping or tingling, sometimes with small muscle twitches. It uses no needles. Tell the therapist if it is uncomfortable, so the setting can be lowered.'),
+     ('Is electroporation better than MTS?', 'They suit different people. Electroporation avoids needles and usually leaves little to see afterwards. MTS punctures the skin and is a medical treatment, chosen for concerns that a surface facial does not reach.'),
+     ('How long does an electroporation skin booster last?', 'There is no agreed figure. Hydrated-looking skin after a facial usually lasts days rather than months, so providers often suggest a course. Ask what evidence they have for their schedule.'),
+     ('Who should not have electroporation?', 'People with a pacemaker or other implanted electrical device, and often those who are pregnant or have epilepsy or broken skin. The device maker\'s list and your doctor\'s advice come first.'),
+     ('Can I use a Hydrojelly Mask after electroporation?', 'Yes, if your skin is calm and intact and the device protocol allows a mask. It is a cosmetic mask for comfort and hydration, not a medical aftercare product.')],
+    ['mts', 'hydrating', 'whymask', 'howto'], consumer=False, date=FACIAL_DATE, tag='Skin boosters',
+    llms='What an electroporation (no-needle) skin booster is, what the evidence says, how it compares with MTS and injections, and why a cool alginate-based Hydrojelly Mask is a suitable finishing step on intact skin'))
 
 PAGES.append(concern_page(
     'uneven-tone', 'skin-concerns/uneven-skin-tone-facial/',
@@ -887,12 +1399,6 @@ PAGES.append(dict(
 ))
 
 
-RELATED.update({
-    'salon': ('guides/salon-supplies-singapore/', 'Salon supplies in Singapore: the skincare you need to add facials'),
-    'aftercare': ('guides/what-to-do-after-a-facial/', 'What to do after a facial in Singapore'),
-    'cleanse': ('guides/double-cleansing/', 'Double cleansing: what it is and how to do it'),
-})
-
 # 23. Salon supplies Singapore (B2B, Tue 15 Dec 2026). Google SG, 13 Dec 2026: "salon supplies singapore" 40/mo,
 # KD 49, up 67% month on month; esthemax.com.sg not ranking. SERP: hair-product local pack (Lux Select, Trend Supply,
 # Top Secret), singaporeshoppingmall.com directory, Paragon Traders (equipment), Beauty Garage (hair salon), Parlour
@@ -1282,6 +1788,9 @@ def render(p, pre, mid, post):
             f'<meta property="og:url" content="{url}">\n'
             f'<meta property="og:image" content="{SITE}/{p["image"]}">\n'
             + ''.join(f'<script type="application/ld+json">{json.dumps(x, ensure_ascii=False)}</script>\n' for x in ld))
+    if p.get('hero'):  # richer facial layout: own hero, own stylesheet, one wrapper around hero and main
+        mid = mid.replace('</head>', '<link rel="stylesheet" href="assets/facial.css?v=1">\n</head>', 1)
+        return pre + head + mid + p['hero'] + p['body'] + '  <div style="height:clamp(46px,7vh,74px)"></div>\n' + post.replace('</main>', '</main>\n</div>', 1)
     hero = (f'<section class="banner-hero">\n'
             f'  <div class="bh-bg"><img src="{p["image"]}" alt="{p["alt"]}"></div>\n'
             f'  <div class="bh-veil"></div>\n  <div class="bh-in">\n    <div class="bh-copy">\n'
