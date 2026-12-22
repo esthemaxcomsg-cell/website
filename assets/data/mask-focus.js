@@ -47,19 +47,19 @@
       desc: 'Egyptian Rose Hydrojelly Mask for an anti-aging facial in Singapore: softens the look of fine, dry lines. How spas use it and how to order.',
       h2: 'The mask for an anti-aging facial',
       text: ['An <strong>anti-aging facial</strong> (or anti-ageing facial) helps mature or tired skin look smoother, softer and better rested. It combines gentle exfoliation, massage, serum and a comforting mask. The Egyptian Rose Hydrojelly Mask, made with real rose flower, hydrates skin and helps reduce the look of fine lines caused by dryness.',
-        'The effect is on how skin looks and feels. No facial can stop ageing, and daily sunscreen matters most. If firmness is the main goal, see the <a href="/products/resilience-caviar-hydrojelly-mask">Resilience Caviar Hydrojelly Mask</a>.'],
+        'The effect is on how skin looks and feels. No facial can stop ageing, and daily sunscreen matters most. If firmness is the main goal, see the <a href="/products/skin-warrior-ageless-hydrojelly-mask">Skin Warrior Ageless Hydrojelly Mask</a>.'],
       menu: ['The Long Game', 'A slow, rose-petal facial for skin with stories. Best booked monthly.', ['Collagen Massage Cream', 'Nano EGF Serum', 'Egyptian Rose Hydrojelly Mask']],
       faqs: [['What is the best facial for anti-aging?', 'The one that matches what you see: hydration for fine dry lines, upward massage for a firmer look, gentle exfoliation for rough texture. Your therapist can suggest one after looking at your skin.'],
         ['Do anti-aging facials really work?', 'They help skin look smoother, plumper and fresher. The effect is cosmetic and temporary, so regular care and sunscreen matter.']]
     },
-    '777': {
-      tone: '#7D8184', keyword: 'Lifting facial',
-      title: 'Lifting Facial Mask Singapore: Resilience Caviar | ESTHEMAX',
-      desc: 'Resilience Caviar Hydrojelly Mask for a lifting facial in Singapore: a firmer-looking finish, applied upward. How spas use it and how to order.',
+    '787': {
+      tone: '#B8B7A9', keyword: 'Lifting facial',
+      title: 'Lifting Facial Mask Singapore: Skin Warrior | ESTHEMAX',
+      desc: 'Skin Warrior Ageless Hydrojelly Mask for a lifting facial in Singapore: a firmer-looking finish with ginseng. How spas use it and how to order.',
       h2: 'The mask for a lifting facial',
-      text: ['A <strong>lifting facial</strong> uses upward massage, serum and a close-fitting mask so skin looks firmer and fresher. Spread the Resilience Caviar Hydrojelly Mask upward with a spatula. It starts to set in five to six minutes into one snug, flexible layer.',
+      text: ['A <strong>lifting facial</strong> uses upward massage, serum and a close-fitting mask so skin looks firmer and fresher. The Skin Warrior Ageless Hydrojelly Mask is made with ginseng root extract and coenzyme Q10, for skin that looks tired or less firm. Spread it upward with a spatula. It starts to set in five to six minutes into one snug, flexible layer.',
         'It is non-surgical and the look is temporary. It does not tighten deeper tissue the way a medical procedure aims to. For softness and fine dry lines, see the <a href="/products/egyptian-rose-hydrojelly-mask">Egyptian Rose Hydrojelly Mask</a>.'],
-      menu: ['Up, Please', 'A sculpting facial where every stroke travels in one direction.', ['Collagen Massage Cream, upward massage', 'Nano EGF Serum on face and neck', 'Resilience Caviar Hydrojelly Mask']],
+      menu: ['Up, Please', 'A sculpting facial where every stroke travels in one direction.', ['Collagen Massage Cream, upward massage', 'Nano EGF Serum on face and neck', 'Skin Warrior Ageless Hydrojelly Mask']],
       faqs: [['Does a lifting facial really work?', 'It works for appearance. Skin can look firmer and less puffy straight afterwards. The effect is temporary and does not replace a medical procedure.'],
         ['When should I book a lifting facial before an event?', 'One to three days before suits a massage-and-mask facial. Leave longer if it is your first visit or includes extractions.']]
     },
@@ -74,15 +74,15 @@
       faqs: [['What type of facial is best for acne-prone skin?', 'A deep-cleansing facial with mild exfoliation and a calming or purifying mask suits most acne-prone skin. See a doctor for deep or painful acne.'],
         ['Can I use this mask straight after extractions?', 'Therapists use it as the comfort step when the skin surface is intact. Do not apply it over open or bleeding spots.']]
     },
-    '807': {
-      tone: '#788BAB', keyword: 'MTS and electroporation skin booster',
+    '776': {
+      tone: '#E7594B', keyword: 'MTS and electroporation skin booster',
       title: 'MTS &amp; Electroporation Skin Booster Mask Singapore | ESTHEMAX',
-      desc: 'CO2 Carboxy Hydrojelly Mask as a finishing mask for electroporation skin booster facials, and for later visits after MTS, in Singapore.',
+      desc: 'Pure Himalayan White Tea Hydrojelly Mask as a finishing mask for electroporation skin booster facials in Singapore, and for later visits after MTS.',
       h2: 'The finishing mask for skin booster facials',
       text: ['An <strong>electroporation skin booster</strong> uses short electrical pulses, not needles, to help serum pass the outer skin layer (' + ext(EP, 'scientific review, 2016') + '). An <strong>MTS skin booster</strong> uses tiny needles. MTS stands for Microneedle Therapy System, and dermatologists class microneedling as a medical treatment (' + ext(MTS, 'American Academy of Dermatology') + ').',
-        'The CO2 Carboxy Hydrojelly Mask is a cosmetic mask for the skin surface. <strong>After electroporation</strong>, use it only when skin is calm and intact and the device protocol allows a mask. <strong>After MTS</strong>, keep it for a later visit, once the skin has settled and the practitioner agrees. It contains citric acid, so choose <a href="/products/hyaluronic-acid-hydrojelly-mask">Hyaluronic Acid</a> if skin is easily upset.',
+        'The Pure Himalayan White Tea Hydrojelly Mask is a cosmetic mask for the skin surface. White tea leaf extract and sodium hyaluronate give a cool, comfortable, hydrating finish. <strong>After electroporation</strong>, use it only when skin is calm and intact and the device protocol allows a mask. <strong>After MTS</strong>, keep it for a later visit, once the skin has settled and the practitioner agrees.',
         'It is not a needling solution, and ESTHEMAX does not sell MTS or electroporation devices or serums. Salon owners should check the Ministry of Health\'s current position before offering MTS.'],
-      menu: ['No Needles, Please', 'A needle-free facial for clients who love a glow and hate syringes.', ['Gentle cleanse', 'Electroporation with the serum approved for your device', 'CO2 Carboxy Hydrojelly Mask on calm skin']],
+      menu: ['No Needles, Please', 'A needle-free facial for clients who love a glow and hate syringes.', ['Gentle cleanse', 'Electroporation with the serum approved for your device', 'Pure Himalayan White Tea Hydrojelly Mask on calm skin']],
       faqs: [['What is the difference between MTS and electroporation skin boosters?', 'MTS makes tiny channels with needles, so skin can stay pink for days. Electroporation uses electrical pulses without needles and often leaves little to see.'],
         ['Which mask should you use after electroporation?', 'A cool mask that holds moisture and lifts off without rubbing. Hydrojelly is alginate based, which suits that step on calm, intact skin.'],
         ['Can I put a mask on straight after MTS?', 'Not unless your practitioner says so and the product is made for that use. A Hydrojelly Mask is for intact skin only.']]
@@ -93,7 +93,7 @@
       desc: 'Super Greens Strength Hydrojelly Mask, an all-round finish for a facial treatment in Singapore. How spas use it, and which mask suits which facial.',
       h2: 'An all-round mask for any facial treatment',
       text: ['A <strong>facial treatment</strong> usually includes cleansing, exfoliation, serum, massage and a mask (' + ext(CC, 'Cleveland Clinic') + '). Super Greens Strength is the all-rounder for that mask step, with kale, spinach and spirulina for skin that looks dull, dry or tired.',
-        'Not sure which facial treatment in Singapore suits your skin? Match the mask to the goal: <a href="/products/hyaluronic-acid-hydrojelly-mask">hydrating</a>, <a href="/products/brightening-complex-hydrojelly-mask">brightening</a>, <a href="/products/egyptian-rose-hydrojelly-mask">anti-aging</a>, <a href="/products/resilience-caviar-hydrojelly-mask">lifting</a>, <a href="/products/intensive-aftercare-hydrojelly-mask">acne-prone skin</a> or <a href="/products/co2-carboxy-hydrojelly-mask">after a skin booster</a>.'],
+        'Not sure which facial treatment in Singapore suits your skin? Match the mask to the goal: <a href="/products/hyaluronic-acid-hydrojelly-mask">hydrating</a>, <a href="/products/brightening-complex-hydrojelly-mask">brightening</a>, <a href="/products/egyptian-rose-hydrojelly-mask">anti-aging</a>, <a href="/products/skin-warrior-ageless-hydrojelly-mask">lifting</a>, <a href="/products/intensive-aftercare-hydrojelly-mask">acne-prone skin</a> or <a href="/products/pure-himalayan-white-tea-hydrojelly-mask">after a skin booster</a>.'],
       menu: ['The Green Room', 'The house facial. A fresh start for skin that has had a long week.', ['Double cleanse and Enzyme Powder', 'Hydro Serum', 'Super Greens Strength Hydrojelly Mask']],
       faqs: [['Which facial treatment is best for my skin?', 'Choose hydrating for tight skin, deep-cleansing for oily or acne-prone skin, brightening for dullness, and anti-aging or lifting for a firmer look.'],
         ['How often should I get a facial?', 'About every four to six weeks suits most people. Ask your doctor first if you are under medical care for your skin.']]
