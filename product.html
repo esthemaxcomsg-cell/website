@@ -71,7 +71,7 @@
   .spec .s-val { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; }
 
   /* ---- sections ---- */
-  .section { padding: 80px 0; }
+  .section { padding-top: 80px; padding-bottom: 80px; }
   .sec-title { font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 500; font-size: clamp(26px, 2.8vw, 38px); letter-spacing: 0.04em; text-transform: uppercase; text-align: center; margin-bottom: 8px; }
   .sec-note { text-align: center; font-size: 14px; color: var(--soft); margin-bottom: 44px; }
 
@@ -154,7 +154,7 @@
     .footer-grid { grid-template-columns: 1fr 1fr; }
     .ritual .r-veil { background: rgba(247,241,230,0.9); }
     .top { padding-bottom: 34px; }
-    .section { padding: 44px 0; }
+    .section { padding-top: 44px; padding-bottom: 44px; }
   }
   .acc-a ul { margin: 0 0 8px 18px; }
   .acc-a li { margin-bottom: 8px; line-height: 1.7; }
@@ -162,6 +162,7 @@
 <link rel="stylesheet" href="assets/reveal.css?v=3">
 <link rel="stylesheet" href="assets/theme.css?v=26">
 <link rel="stylesheet" href="assets/cart.css?v=1">
+<link rel="stylesheet" href="assets/facial.css?v=2">
 </head>
 <body>
 
@@ -235,6 +236,7 @@
 </footer>
 
 <script src="assets/product-url.js"></script>
+<script src="assets/data/mask-focus.js?v=1"></script>
 <script src="assets/data/catalog.js"></script>
 <script src="assets/data/supabase-config.js"></script>
 <script src="assets/data/live.js"></script>
@@ -251,12 +253,14 @@
 
   const esc = s => (s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const cleanName = p.name.replace('[Set] ','').replace('[Sample Pack] ','Sample Pack, ');
-  document.title = kind === 'mask' ? `${cleanName} Hydrojelly Mask | ESTHEMAX Singapore` : `${cleanName} | ESTHEMAX Singapore Professional Skincare`;
+  const focus = kind === 'mask' ? window.EMFOCUS.get(p) : null; // the facial this mask page is written for
+  document.title = focus ? focus.title.replace('&amp;', '&') : kind === 'mask' ? `${cleanName} Hydrojelly Mask | ESTHEMAX Singapore` : `${cleanName} | ESTHEMAX Singapore Professional Skincare`;
   (function setSeoTags() {
     const plain = (p.desc || '').replace(/^\s*BENEFITS?\s*[\u2013\u2014-]?\s*/i, '').replace(/\s+[\u2013\u2014]\s+/g, ' ').trim();
     const kindLabel = kind === 'skincare' ? (p.category || 'professional skincare') : 'Hydrojelly mask';
     let d = `ESTHEMAX ${cleanName} ${kindLabel.toLowerCase()} for professional treatments. ${plain}`;
     if (d.length > 155) d = d.slice(0, 152).replace(/\s+\S*$/, '') + '...';
+    if (focus) d = focus.desc;
     const set = (sel, make) => { let el = document.head.querySelector(sel); if (!el) { el = make(); document.head.appendChild(el); } return el; };
     set('meta[name="description"]', () => Object.assign(document.createElement('meta'), { name: 'description' })).content = d;
     set('link[rel="canonical"]', () => Object.assign(document.createElement('link'), { rel: 'canonical' })).href = 'https://www.esthemax.com.sg' + window.EMURL.productHref(p);
@@ -330,7 +334,7 @@
     ['Supply in Singapore (and Malaysia)', 'ESTHEMAX Singapore Pte Ltd is the official distributor of ESTHEMAX professional skincare in Singapore, supplying aesthetic clinics, medispas, hotel spas, beauty centres and salons island-wide from IMM Building, Jurong East. We also supply both West and East Malaysia, including Sabah and Sarawak. This is a professional range for licensed professionals. For trade pricing or samples, WhatsApp +65 9693 8980 or use the contact form.']
   ].filter(a => a[1]);
 
-  document.getElementById('bands').innerHTML = `
+  document.getElementById('bands').innerHTML = (focus ? window.EMFOCUS.section(focus, cleanName) : '') + `
     <section class="section wrap" id="details">
       <div class="acc-wrap">
         ${accs.map(a => `
