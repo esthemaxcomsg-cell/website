@@ -357,7 +357,7 @@ PAGES.append(dict(
         'Never pick at flaking skin, and pause strong actives until the practitioner says so.',
         'A Hydrojelly Mask adds cool comfort and hydration once the skin surface is intact.',
     ]) + sec('What is after-peel care?', '<p><strong>After-peel care</strong> is the gentle routine that follows a chemical peel, from the first hours to the follow-up facial. A <strong>chemical peel</strong> is a treatment that uses an acid solution to exfoliate the outer layers of the skin. Peels range from light "lunchtime" peels to deeper peels that only doctors perform.</p>'
-        '<p>The American Academy of Dermatology lists 1 to 7 days of recovery for a light peel, with redness and then possible scaling for 3 to 7 days. It advises moisturiser as directed and sunscreen every day (' + ext(AAD_PEELS, 'AAD: chemical peels FAQs') + '). The practitioner\'s own instructions always come first.</p>'
+        '<p>The American Academy of Dermatology lists 1 to 7 days of recovery for a light peel, with redness and then possible scaling for 3 to 7 days. It advises moisturiser as directed and sunscreen every day (' + ext(AAD_PEELS, 'AAD: chemical peels FAQs') + '). The practitioner\'s own instructions always come first.</p><p>Not had a peel yet? See what to expect, day by day, from a <a href="https://indulgencebeauty.com.sg/no-downtime-chemical-peel-singapore/" target="_blank" rel="noopener">no-downtime chemical peel in Singapore</a>.</p>'
     ) + sec('After a light peel: a day-by-day guide', '<p>Timing differs with the peel and the skin. This is a typical pattern after a light peel:</p>' + table(
         ['When', 'How skin may feel', 'What to do', 'What to avoid'],
         [
