@@ -93,6 +93,7 @@ RELATED = {
     'pdrn': ('guides/pdrn-facial-singapore/', 'What is PDRN? A guide to the PDRN facial in Singapore'),
     'ampoule': ('guides/ampoule-vs-serum/', 'Ampoule vs serum: what is the difference?'),
     'glass': ('guides/glass-skin-facial-singapore/', 'Glass skin facial in Singapore'),
+    'dehydrated': ('guides/dehydrated-skin/', 'Dehydrated skin vs dry skin: signs and care'),
 }
 
 
@@ -439,7 +440,7 @@ PAGES.append(rich_page(
     'assets/covers/hydrating-facial.jpg', 'Pale blue Hyaluronic Acid Hydrojelly Mask on a client during a hydrating facial', 'Hydrating facial',
     fx_take([
         'The goal is water, not oil: skin should feel plumper, softer and less tight.',
-        'Dry skin lacks oil. Dehydrated skin lacks water, and oily skin can be dehydrated too.',
+        'Dry skin lacks oil. <a href="guides/dehydrated-skin/">Dehydrated skin</a> lacks water, and oily skin can be dehydrated too.',
         'The mask is the sealing step. It keeps the serum wet against the skin.',
         'Every four to six weeks suits most people.',
     ]) + sec('What is a hydrating facial?', '<p>A <strong>hydrating facial</strong> is a professional facial that adds water-binding ingredients to the surface of the skin and slows how quickly that moisture evaporates. Cleveland Clinic describes a facial as "a noninvasive skin treatment that includes cleansing, moisturizing, exfoliating and other elements" (' + ext(CC_FACIAL, 'Cleveland Clinic: what is a facial') + '). The hydrating version puts most of the time into serum and mask.</p>'
@@ -969,114 +970,145 @@ HOWTO_PAGE['date'] = '2026-12-09'
 PAGES.append(HOWTO_PAGE)
 
 # 21. Ampoule vs serum. Keyword: "ampoule vs serum" (Google SG 390/mo, MY 390/mo), "what is ampoule" (SG 140/mo).
-# SERP (SG, 9 Dec 2026): foreign K-beauty blogs (soulbeauty.se, boomdeahdah.com.my, cellak.com, moidaus.com,
-# tanatasa.sg); no professional or Singapore supplier view. PAA: can I use an ampoule and serum together, can I use
-# an ampoule every day, what is an ampoule used for. ESTHEMAX's range has 100 mL professional serums (no separate
-# ampoule line is listed), so the article explains both and shows how therapists use the serum/ampoule step.
+# UPGRADED for Sat 2 Jan 2027 (analyze_blog 62 before). "ampoule skincare" 70/mo at #27. SERP (27 Dec 2026): AI Overview
+# with a side-by-side table, Reddit, Sync Beauty, YesStyle, Beauty Bay, Missha. PAA: which is better, which comes first,
+# can I use both, can I use an ampoule every day. ESTHEMAX's range has 100 mL professional serums (no separate ampoule
+# line is listed), so the article explains both and shows how therapists use the serum/ampoule step.
+HSA_LABEL = 'https://www.hsa.gov.sg/docs/default-source/hprg-cosmetics/labeling-requirement-for-cosmetic-product_apr19.pdf'
+CC_ORDER = 'https://health.clevelandclinic.org/proper-skin-care-product-order'
+MBG_AMPOULE = 'https://www.mindbodygreen.com/articles/serums-versus-ampoules'
 amp_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=ampoule-vs-serum'
 amp_faqs = [
-    ('What is the difference between an ampoule and a serum?', 'Both are lightweight treatment steps used after toner and before moisturiser. A serum is usually made for steady, everyday use. An ampoule is usually more concentrated and is used as a short booster course or before a special occasion. There is no official definition, so read the ingredient list and directions of each product.'),
-    ('Which comes first, ampoule or serum?', 'Apply the thinnest, most watery texture first and the thicker one after. In most routines that means toner, then ampoule, then serum, then moisturiser. In a professional facial the therapist usually picks one product for this step and seals it under a mask.'),
-    ('Can I use an ampoule and a serum together?', 'Yes, if they suit your skin and do not double up on strong actives. Many people use one or the other, or keep the ampoule for a short course. If your skin feels sensitive, use fewer products and ask your therapist.'),
-    ('Can I use an ampoule every day?', 'Some ampoules are made for daily use for a set number of days and others are weekly boosters. Follow the directions on the product, and stop if your skin feels uncomfortable.'),
+    ('Which is better, an ampoule or a serum?', 'Neither is better for everyone. Choose a serum for steady daily care, and an ampoule for a short boost before an event or when skin looks tired. The formula matters more than the name on the bottle.'),
+    ('Which comes first, ampoule or serum?', 'Apply the thinnest, most watery texture first and the thicker one after. In most routines that means toner, ampoule, serum, then moisturiser. If the brand gives a different order, follow the label.'),
+    ('Can I use an ampoule and a serum together?', 'Yes, if they suit your skin and do not double up on strong actives. If your skin feels sensitive, introduce them individually and consult your therapist.'),
+    ('Can I use an ampoule every day?', 'It depends on the product. Some ampoules are made for daily use over a set number of days and others are weekly boosters. Follow the directions, and stop if your skin feels uncomfortable.'),
     ('Where can spas in Singapore buy professional serums?', 'ESTHEMAX Singapore Pte Ltd, 2 Jurong East Street 21, #04-13A IMM Building, Singapore 609601, is the official ESTHEMAX distributor for Singapore and also supplies West and East Malaysia. WhatsApp +65 9693 8980 for trade pricing and samples.'),
 ]
 PAGES.append(dict(
-    path='guides/ampoule-vs-serum/', date='2026-12-09', tag='Skincare explained',
+    path='guides/ampoule-vs-serum/', updated='2027-01-02', date='2026-12-09', tag='Skincare explained',
     title='Ampoule vs Serum: What\'s the Difference? | ESTHEMAX',
-    desc='Ampoule vs serum explained: strength, texture, when to use each, the right order, and how Singapore spas use them under a Hydrojelly Mask in a facial.',
+    desc='Ampoule vs serum compared: strength, texture, packaging, which comes first, and how Singapore therapists use them under a Hydrojelly Mask.',
     eyebrow='Skincare explained · Singapore',
     h1='Ampoule vs serum: what is the difference, and how do professionals use them?',
-    intro='An ampoule and a serum are both lightweight treatment steps that go on after toner and before moisturiser. The usual difference is strength and purpose: a serum is made for steady, everyday care, while an ampoule is a more concentrated booster for a short course or a big day. In a professional facial in Singapore, the therapist picks one for your skin, presses it in, and seals it under a Hydrojelly Mask.',
-    image='assets/banners/menu-jars.jpg', alt='ESTHEMAX professional serums and Hydrojelly Mask jars on a treatment-room shelf',
+    intro='A serum is a lightweight treatment for steady, everyday care. An ampoule is usually a more concentrated booster, used for a short course or before a big day. Both go on after toner and before moisturiser, and neither name is an official category, so the label tells you more than the word on the front.',
+    image='assets/banners/menu-jars.jpg', alt='ESTHEMAX professional Hydrojelly Mask jars used over a serum or ampoule in a facial',
     crumb='Ampoule vs serum', kind='Article', faqs=amp_faqs,
-    body=sec('Ampoule vs serum at a glance', ul([
-        '<strong>Serum:</strong> a light gel or fluid with a moderate amount of active ingredients, made for daily use over weeks and months. Good for ongoing goals such as hydration or a more even-looking tone.',
-        '<strong>Ampoule:</strong> usually a more concentrated formula, often sold in small bottles or sealed vials. Used as a short course, or when skin feels dry, dull or stressed, for example before an event or after travel.',
-        '<strong>Essence:</strong> the lightest of the three, almost watery. It goes on after toner to prepare the skin for the next steps.',
-    ]) + '<p>These names come from Korean skincare and are not official categories. One brand\'s serum can be stronger than another brand\'s ampoule, so the label matters more than the name.</p>'
-    ) + sec('How to tell what you are buying', ul([
-        '<strong>Read the first ingredients.</strong> Ingredients are listed from the highest amount down. If the active you want is near the top, there is more of it.',
-        '<strong>Check what it is for.</strong> Hydration, a brighter look, or comfort for sensitive-feeling skin each call for different formulas.',
-        '<strong>Follow the directions.</strong> Daily, twice a week or a seven-day course: the brand tells you how it was designed to be used.',
-        '<strong>Patch-test new products</strong>, especially strong actives, and stop if your skin feels uncomfortable.',
-    ])) + sec('Can you use an ampoule and a serum together?', '<p>Yes. Layer from the thinnest texture to the thickest: toner, essence, ampoule, serum, then moisturiser and, in the morning, sunscreen. Two rules keep it simple:</p>' + ul([
-        'Do not stack several strong actives at once. If both products contain exfoliating acids or retinoids, pick one.',
-        'More layers are not always better. In Singapore\'s heat and humidity, one well-chosen hydrating step under a light moisturiser is often enough.',
-    ])) + sec('How therapists use the serum or ampoule step in a facial', '<p>In a professional facial, the serum or ampoule is the step where the treatment is tailored to your skin. A typical ESTHEMAX facial runs like this:</p>' + ol([
-        '<strong>Cleanse</strong> with a gentle cleanser such as ' + item('normal-cleanser', 'Normal Cleanser') + '.',
-        '<strong>Exfoliate lightly</strong> with ' + item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + '.',
-        '<strong>Tone</strong> with ' + item('moisture-skin-solution', 'Moisture Skin Solution') + '.',
-        '<strong>Serum or ampoule</strong>, chosen for the skin on the day and pressed in with the hands.',
-        '<strong>Massage</strong> to relax the face.',
-        '<strong>Hydrojelly Mask on top.</strong> The mask is mixed fresh with water and smoothed over the serum. As it sets, it forms a seal that keeps the serum in contact with the skin for at least 15 minutes, then lifts off in one piece.',
-        '<strong>Finish</strong> with a cream and ' + item('sun-spf50', 'Sun SPF 50+') + ' for daytime.',
-    ]) + '<p>This is why the serum and the mask are chosen together. See <a href="guides/how-to-use-hydrojelly-mask/">how to use a Hydrojelly Mask</a> for the full method.</p>'
-    ) + sec('ESTHEMAX professional serums and the masks they pair with', '<p>ESTHEMAX serums come in 100 mL professional sizes for the treatment room. Each one pairs naturally with a Hydrojelly formula:</p>' + ul([
-        item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ': a high dose of hyaluronic acid in a short ingredient list, for skin that feels dry or dehydrated. Pairs with the ' + mask('Hyaluronic Acid') + '.',
-        item('hydro-serum', 'Hydro Serum') + ': urea, sodium hyaluronate and panthenol for skin that feels dry and tight. Pairs with the ' + mask('Cica Complexion Care') + ' for sensitive-feeling skin.',
-        item('nano-egf-serum', 'Nano EGF Serum') + ': sh-Oligopeptide-1 (EGF) with squalane and ceramide, for mature-looking skin. Pairs with the ' + mask('Resilience Caviar') + ' or ' + mask('Salmon DNA PDRN') + '.',
-        item('ala-13-serum', 'ALA-13 Serum') + ': made for professional facials for acne-prone skin, often used with blue LED. Pairs with the ' + mask('Purifying Activated Charcoal') + ' or ' + mask('Green Tea Tree') + '.',
-    ]) + '<p>See all <a href="serums.html">professional serums</a>, or compare the 37 Hydrojelly formulas in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
-    ) + sec('Want the professional version?', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and we will suggest a partner close to you in Singapore.</p>'
-    ) + sec('Questions people ask', faq_block(amp_faqs)) + related(['howto', 'guide', 'spa', 'hydrating']) + sec(
+    body=takeaways([
+        'Serum is for every day. Ampoule is for a short, focused boost.',
+        'Apply the thinnest texture first: toner, ampoule, serum, moisturiser, then sunscreen by day.',
+        'There is no legal definition of either word, so read the ingredient list and the directions.',
+        'In a professional facial, one well-chosen serum under a sealing mask is often enough.',
+    ]) + sec('What is an ampoule in skincare?', '<p>An <strong>ampoule</strong> is a concentrated skincare booster, traditionally packed in a small sealed vial, that is used for a limited time. The word comes from the glass container itself. However, many brands now sell ampoules in dropper bottles, which explains the confusion.</p>'
+        '<p>A <strong>serum</strong> is a light gel or fluid that carries active ingredients for regular use over weeks and months. Aesthetician Alicia Yoon offers a neat comparison: a serum is like your "daily workout routine", while an ampoule is "that intensive fitness course" (' + ext(MBG_AMPOULE, 'mindbodygreen: serums versus ampoules') + ').</p>'
+    ) + sec('Ampoule vs serum at a glance', table(
+        ['', 'Serum', 'Ampoule'],
+        [
+            ['Role', 'Everyday care', 'Short, focused boost'],
+            ['Typical strength', 'Moderate', 'Usually more concentrated'],
+            ['Texture', 'Light gel or fluid', 'Often thinner and more watery'],
+            ['How long to use it', 'Ongoing', 'A few days or weeks, or as directed'],
+            ['Packaging', 'Pump or dropper bottle', 'Sealed vial or small dropper'],
+            ['Good for', 'Steady hydration or a more even look', 'Before an event, after travel, or when skin looks tired'],
+        ]) + '<p>An essence is lighter than both. It is almost watery and goes on straight after toner.</p><p>Our methodology: we reviewed the leading Google Singapore results for "ampoule vs serum" on 27 December 2026. Most came from Korean beauty retailers and brands. They agree on the general pattern above, and they rarely explain how to verify it from the label. The next section does.</p>'
+    ) + sec('How to read the label before you buy', '<p>One brand\'s serum can be stronger than another brand\'s ampoule. These checks help you compare:</p>' + ul([
+        '<strong>Look at the first few ingredients.</strong> HSA\'s labelling guide for Singapore says ingredients should be listed "in descending order by weight", although those under 1% can follow in any order (' + ext(HSA_LABEL, 'HSA: cosmetic labelling') + ').',
+        '<strong>Remember that some actives work at low levels.</strong> Therefore, a position near the end of the list does not always indicate a weak formula.',
+        '<strong>Match the formula to your goal.</strong> For example, hyaluronic acid suits skin that feels tight, and niacinamide is popular for an uneven-looking tone.',
+        '<strong>Check the directions.</strong> A seven-day intensive course and an everyday product are designed differently.',
+        '<strong>Patch-test first</strong>, especially with strong actives.',
+    ])) + sec('Which comes first, ampoule or serum?', '<p>Apply products from the lightest texture to the heaviest. Cleveland Clinic gives the same rule for skincare in general, and suggests keeping to one serum at a time (' + ext(CC_ORDER, 'Cleveland Clinic: skin care order') + '). If you do use both, this order works:</p>' + ol([
+        '<strong>Cleanser</strong>, then toner or essence.',
+        '<strong>Ampoule</strong>, two or three drops pressed in with clean hands.',
+        '<strong>Serum</strong>, once the ampoule no longer feels wet.',
+        '<strong>Moisturiser</strong> to hold the layers in place.',
+        '<strong>Sunscreen</strong> as the last step every morning.',
+    ]) + '<p>Avoid stacking two products that both contain exfoliating acids or retinoids. In addition, extra layers can feel sticky in Singapore\'s humidity, so one good hydrating step is often sufficient.</p>'
+    ) + sec('How therapists use the serum or ampoule step', '<p>In a professional facial, this is the step that tailors the treatment to your skin. The therapist cleanses, exfoliates lightly, presses in a serum or ampoule and massages the face. A Hydrojelly Mask then covers everything. The mask is mixed with water, sets into a flexible layer, and keeps the serum in contact with the skin for at least 15 minutes.</p>'
+        '<p>ESTHEMAX serums come in 100 mL professional sizes. These are natural pairings:</p>' + table(
+        ['If skin looks or feels', 'Serum', 'Hydrojelly Mask'],
+        [
+            ['Tight or dehydrated', item('hyaluronic-acid-100', 'Hyaluronic Acid 100'), mask('Hyaluronic Acid')],
+            ['Dry and delicate', item('hydro-serum', 'Hydro Serum'), mask('Cica Complexion Care')],
+            ['Mature-looking', item('nano-egf-serum', 'Nano EGF Serum'), mask('Resilience Caviar') + ' or ' + mask('Salmon DNA PDRN')],
+            ['Oily and prone to breakouts', item('ala-13-serum', 'ALA-13 Serum'), mask('Purifying Activated Charcoal') + ' or ' + mask('Green Tea Tree')],
+        ]) + '<p>See all <a href="serums.html">professional serums</a>, compare 37 formulas in the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>, or learn <a href="guides/how-to-use-hydrojelly-mask/">how to use a Hydrojelly Mask</a>. Unsure whether your skin is tight or simply dry? Read <a href="guides/dehydrated-skin/">dehydrated skin vs dry skin</a>.</p>'
+    ) + sec('Which one should you choose?', ul([
+        '<strong>New to skincare:</strong> start with one serum and use it consistently.',
+        '<strong>Wedding or Chinese New Year coming up:</strong> try an ampoule course early, so you know how your skin responds before the day.',
+        '<strong>Sensitive-feeling skin:</strong> pick the shorter ingredient list, whatever it is called.',
+        '<strong>Want it done for you:</strong> a therapist can choose the serum and mask together. WhatsApp us your nearest MRT station and we will suggest a partner in Singapore.',
+    ])) + sec('Questions people ask', faq_block(amp_faqs)) + related(['dehydrated', 'howto', 'guide', 'hydrating']) + sec(
         'Run a spa, clinic or salon?', '<p>Stock professional serums in back-bar sizes and pair them with Hydrojelly Masks for a facial clients remember. <a href="' + amp_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. Training is available on request. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
     ) + cta('Get trade pricing for serums and masks', 'Tell us your business name and the facials you offer, and we will suggest serum and Hydrojelly pairings and send trade pricing. Samples are available on request.',
         "Hi ESTHEMAX, I read your ampoule vs serum guide and would like trade pricing for serums and Hydrojelly Masks.", 'ampoule vs serum article'),
 ))
 
 # 22. Glass skin facial. Keywords: "glass skin" (Google SG 390/mo KD 14; MY 880/mo KD 8), "glass skin facial"
-# (SG 70/mo, MY 50/mo), "glass skin facial singapore". SERP (SG, 9 Dec 2026): map pack of Korean facial salons,
-# Lemon8, a medical clinic, Lifestyle Asia, Facebook (BB Glow), Her World (Rejuran). PAA: "What is a glass skin facial?".
+# (SG 70/mo, #29 on 27 Dec 2026), "glass skin facial singapore" (30/mo), "how to get glass skin" (90/mo KD 15).
+# UPGRADED for Thu 31 Dec 2026 (analyze_blog 61 before): sources, definition, step table, realistic expectations.
+# SERP (27 Dec 2026): videos, map pack of Korean facial salons, medical clinics, routine articles; no PAA.
 # Cosmetic wording only; medical "glass skin" procedures (skin boosters, BB Glow, lasers) are out of scope.
+WEBMD_GLASS = 'https://webmd.com/beauty/how-to-get-glass-skin'
+CNN_GLASS = 'https://www.ksl.com/article/51633899/the-glass-skin-korean-beauty-trend-has-risks-experts-warn'
+AAD_EXFOLIATE = 'https://www.aad.org/public/everyday-care/skin-care-secrets/routine/safely-exfoliate-at-home'
 glass_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=glass-skin-facial-singapore'
 glass_faqs = [
-    ('What is a glass skin facial?', 'A glass skin facial is a professional facial designed for the Korean "glass skin" look: skin that looks smooth, clear, plump with hydration and naturally luminous. It combines gentle cleansing and exfoliation, layers of hydration, facial massage and a Hydrojelly Mask. It is a cosmetic facial with no needles.'),
-    ('How long does the glass skin look last after a facial?', 'Skin usually looks its most radiant straight after the facial and in the days that follow. How long the look lasts depends on your skin and your daily routine, especially gentle cleansing, a moisturiser and daily sunscreen.'),
-    ('Is a glass skin facial suitable for sensitive skin?', 'Often, yes, because it is built on hydration rather than strong exfoliation. Tell your therapist if your skin is sensitive or reactive, and they can choose gentler steps and a soothing mask such as the Cica Complexion Care Hydrojelly Mask.'),
-    ('Is a glass skin facial the same as BB Glow or a skin booster?', 'No. Skin boosters and similar injectable or needle-based treatments are medical procedures carried out by doctors. A glass skin facial is a cosmetic facial using products on the surface of the skin. Ask a doctor about medical treatments.'),
-    ('Where can I get a glass skin facial in Singapore?', 'ESTHEMAX Hydrojelly Masks are used by partner clinics, spas and salons island-wide in Singapore. WhatsApp +65 9693 8980 with your area or nearest MRT station and we will suggest a partner near you.'),
+    ('What is a glass skin facial?', 'A glass skin facial is a cosmetic facial designed for the Korean "glass skin" look: smooth, clear, plump and naturally luminous. It combines gentle cleansing and exfoliation, hydrating layers, massage and a Hydrojelly Mask, with no needles.'),
+    ('How do you get glass skin at home?', 'Keep it simple: a gentle cleanser, one hydrating serum, a light moisturiser and SPF 30 or higher every morning. Add new products one at a time, and exfoliate sparingly.'),
+    ('How long does the glass skin look last after a facial?', 'Skin usually looks its most radiant straight after the facial and in the days that follow. How long that lasts depends on your skin, your daily routine and your sunscreen habits.'),
+    ('Is a glass skin facial suitable for sensitive skin?', 'Often, yes, because it relies on hydration more than strong exfoliation. Tell your therapist if your skin is reactive, so they can choose gentler steps and a comforting mask such as the Cica Complexion Care Hydrojelly Mask.'),
+    ('Is a glass skin facial the same as BB Glow or a skin booster?', 'No. Skin boosters and other needle-based treatments are medical procedures, so ask a doctor about them. A glass skin facial uses cosmetic products on the surface of the skin.'),
 ]
 PAGES.append(dict(
-    path='guides/glass-skin-facial-singapore/', date='2026-12-09', tag='Facial guide',
+    path='guides/glass-skin-facial-singapore/', updated='2026-12-31', date='2026-12-09', tag='Facial guide',
     title='Glass Skin Facial in Singapore: What to Expect | ESTHEMAX',
-    desc='What a glass skin facial is, the steps behind the Korean glass skin look, how to keep the glow, and where to get one with ESTHEMAX Hydrojelly in Singapore.',
+    desc='What a glass skin facial is, the seven steps behind the look, what is realistic, and where to book one with an ESTHEMAX Hydrojelly Mask in Singapore.',
     eyebrow='Facial guide · Singapore',
     h1='Glass skin facial in Singapore: what it is and what to expect',
-    intro='"Glass skin" is a Korean beauty term for skin that looks so smooth, hydrated and luminous that it seems to reflect light like glass. A glass skin facial is a professional facial built around that look: gentle cleansing and exfoliation, layers of hydration, massage, and a Hydrojelly Mask to finish. It is a cosmetic facial, so it is about how your skin looks and feels, with no needles involved.',
-    image='assets/banners/hero-lady-bg.jpg', alt='Woman with glowing, hydrated-looking skin after a facial with an ESTHEMAX Hydrojelly Mask',
+    intro='A glass skin facial is a professional facial built around the Korean glass skin look: smooth, plump, dewy skin that seems to reflect light. It layers hydration after a gentle cleanse and light exfoliation, then seals everything under a Hydrojelly Mask. It is a cosmetic treatment with no needles, and it suits most skin types.',
+    image='assets/banners/hero-lady-bg.jpg', alt='Woman peeling off a translucent pink Hydrojelly Mask to reveal fresh, dewy-looking skin',
     crumb='Glass skin facial in Singapore', kind='Article', faqs=glass_faqs,
-    body=sec('What "glass skin" means', '<p>The glass skin look became popular through Korean skincare and is now one of the most requested facial results in Singapore. It describes four things together:</p>' + ul([
-        '<strong>Smooth-looking texture</strong>, with fewer visible flakes and rough patches.',
-        '<strong>Plump hydration</strong>, so skin looks bouncy rather than tight.',
-        '<strong>An even-looking tone</strong>, with a clear, fresh look.',
-        '<strong>A natural, dewy glow</strong>: luminous, not oily.',
-    ]) + '<p>Nobody has poreless skin, and the glass skin look is a goal rather than a promise. A good facial moves skin towards it by focusing on hydration and gentle care rather than harsh treatments.</p>'
-    ) + sec('What happens in a glass skin facial', '<p>Every spa has its own menu, but a glass skin facial with ESTHEMAX products usually follows these steps:</p>' + ol([
-        '<strong>Skin check and cleanse.</strong> Your therapist looks at your skin and removes make-up and sunscreen with a gentle cleanser such as ' + item('normal-cleanser', 'Normal Cleanser') + '.',
-        '<strong>Gentle exfoliation</strong> to smooth the surface, for example ' + item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel') + '.',
-        '<strong>Toner</strong> such as ' + item('moisture-skin-solution', 'Moisture Skin Solution') + ' to prepare the skin.',
-        '<strong>Hydration layer.</strong> A hyaluronic acid serum such as ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ', pressed in with the hands.',
-        '<strong>Facial massage</strong> with a cream such as ' + item('collagen-massage-cream', 'Collagen Massage Cream') + ', which relaxes the face and gives a fresh look.',
-        '<strong>Hydrojelly Mask.</strong> Mixed fresh with water, smoothed over the serum and left for at least 15 minutes. As it sets it forms a seal over the skin, then peels off in one piece to reveal the glow.',
-        '<strong>Dewy finish.</strong> A light cream such as ' + item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream') + ', and ' + item('sun-spf50', 'Sun SPF 50+') + ' for daytime.',
-    ])) + sec('The Hydrojelly Masks therapists choose for the glass skin look', '<p>The mask is the step that brings the look together. ESTHEMAX created Hydrojelly, the first peel-off mask formulated with added electrolytes, and these formulas are popular for a glass skin facial:</p>' + ul([
-        mask('Hyaluronic Acid') + ': for skin that feels dry or dull.',
-        mask('Radiance Biotin') + ': for skin that looks dull, with uneven-looking texture.',
-        mask('Illuminating Orange') + ': for a brighter, more radiant-looking complexion.',
-        mask('Brightening Complex') + ': for a more even-looking skin tone.',
-    ]) + '<p>Your therapist may mix and match by area or choose another of the 37 formulas for your skin. Compare them in our <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or see the <a href="hydrojelly-collection.html">full Hydrojelly collection</a>.</p>'
-    ) + sec('Glass skin facial vs medical "glass skin" treatments', '<p>Some clinics in Singapore use the words "glass skin" for medical procedures such as skin boosters, needle-based treatments or lasers. Those are carried out by doctors, and you should ask a doctor about them. This guide is about the cosmetic glass skin facial offered by spas and salons, which uses products on the surface of the skin only.</p>'
-    ) + sec('Keeping the glow in Singapore\'s climate', ul([
-        '<strong>Cleanse gently</strong> morning and night. Stripping cleansers leave skin tight and dull-looking.',
-        '<strong>Hydrate in layers</strong>, especially if you spend long hours in air-conditioning.',
-        '<strong>Wear sunscreen every day.</strong> UV exposure is one of the biggest reasons skin looks uneven.',
-        '<strong>Do not over-exfoliate.</strong> Exfoliating too often works against the smooth, calm look.',
-        '<strong>Plan facials ahead of big days.</strong> Chinese New Year falls on 6 and 7 February 2027, and pre-festive slots fill up early. A facial a few days before an event lets skin settle and glow.',
-    ]) + '<p>Your therapist will suggest how often to come back, based on your skin and routine.</p>'
-    ) + sec('Where to get a glass skin facial in Singapore', FIND_FACIAL + '<p>WhatsApp us your area or nearest MRT station and ask for a hydrating facial with an ESTHEMAX Hydrojelly Mask, and we will suggest a partner close to you. See also our <a href="guides/korean-facial-singapore/">Korean facial guide</a> and the <a href="skin-concerns/hydrating-facial/">hydrating facial</a>.</p>'
-    ) + sec('Questions clients ask', faq_block(glass_faqs)) + related(['korean', 'hydrating', 'brightening', 'pdrn']) + sec(
-        'Run a spa or salon?', '<p>Clients are searching for glass skin facials. Build one around ESTHEMAX serums and Hydrojelly Masks. <a href="' + glass_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
+    body=takeaways([
+        'Glass skin is about hydration and light reflection, not about having no pores.',
+        'The facial has seven steps. The serum and the sealing mask do most of the visible work.',
+        'Fewer products and daily sunscreen keep the look going better than a ten-step routine.',
+        'Needle-based "glass skin" treatments are medical procedures and are not the same thing.',
+    ]) + sec('What is glass skin?', '<p><strong>Glass skin</strong> is a Korean beauty term for skin that looks so clear, smooth and hydrated that it appears almost translucent. WebMD describes it as "clear and bright skin that almost appears see-through" (' + ext(WEBMD_GLASS, 'WebMD: how to get glass skin') + '). Up close, four qualities create the effect:</p>' + ul([
+        '<strong>Smooth-looking texture</strong>, because an even surface reflects light evenly.',
+        '<strong>Plump hydration</strong>, so skin looks bouncy and never tight.',
+        '<strong>An even-looking tone</strong> with a clear, fresh look.',
+        '<strong>A dewy finish</strong> that is luminous, not greasy.',
+    ])) + sec('Is glass skin realistic?', '<p>Partly. Dermatologists interviewed by CNN in October 2026 said that pore-less skin is not achievable, and warned that using too many products can cause irritation. The same report describes a study presented at a European dermatology congress in September 2026. It found misleading claims in nearly 95% of the most viral glass skin videos it examined (' + ext(CNN_GLASS, 'CNN via KSL: glass skin risks') + ').</p>'
+        '<p>A fresher, dewier version of your own skin is a fair goal. For example, a hydrating facial can leave skin looking softer and more radiant, although your pores will still be there.</p>'
+    ) + sec('What happens in a glass skin facial, step by step', '<p>Individual spas have their own menus. With ESTHEMAX professional products, the treatment usually follows this order:</p>' + table(
+        ['Step', 'Why it matters for the look', 'ESTHEMAX example'],
+        [
+            ['1. Cleanse', 'Lifts sunscreen, sweat and make-up', item('normal-cleanser', 'Normal Cleanser')],
+            ['2. Exfoliate lightly', 'Smooths the surface so it catches light', item('enzyme-powder', 'Enzyme Powder') + ' or ' + item('lemon-soft-peeling-gel', 'Lemon Soft Peeling Gel')],
+            ['3. Tone', 'Leaves skin damp for the next layer', item('moisture-skin-solution', 'Moisture Skin Solution')],
+            ['4. Hydrate', 'Gives the plump, bouncy look', item('hyaluronic-acid-100', 'Hyaluronic Acid 100')],
+            ['5. Massage', 'Relaxes the face and leaves a fresh look', item('collagen-massage-cream', 'Collagen Massage Cream')],
+            ['6. Seal', 'Covers the serum for at least 15 minutes', mask('Hyaluronic Acid') + ' Hydrojelly Mask'],
+            ['7. Finish', 'Adds a dewy touch and daytime protection', item('electrolyte-dewy-cream', 'Electrolyte Dewy Cream') + ' and ' + item('sun-spf50', 'Sun SPF 50+')],
+        ]) + '<p>The mask is mixed with water, smoothed on in a generous layer, and lifted off in one piece. Specifically, it covers the serum so that hydration stays in contact with the skin.</p>'
+    ) + sec('Which Hydrojelly Mask suits the glass skin look?', ul([
+        mask('Hyaluronic Acid') + ' for skin that feels tight or <a href="guides/dehydrated-skin/">dehydrated</a>.',
+        mask('Radiance Biotin') + ' for skin that looks dull, with uneven-looking texture.',
+        mask('Illuminating Orange') + ' for a brighter, more radiant-looking complexion.',
+        mask('Brightening Complex') + ' for a more even-looking tone.',
+    ]) + '<p>Your therapist may choose another of the 37 formulas for your skin. Compare them in the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a> or browse the <a href="hydrojelly-collection.html">full Hydrojelly collection</a>.</p>'
+    ) + sec('Facial or medical treatment: know which one you are booking', '<p>Our methodology: we reviewed the leading Google Singapore results for "glass skin facial singapore" on 27 December 2026. They combine Korean facial salons, medical clinics and home routines under one name. Consequently, the same words can describe skin boosters, lasers or a simple cosmetic facial. Read the menu closely. If it mentions needles, numbing cream or downtime, you are looking at a medical treatment and should speak to the doctor. In contrast, the cosmetic facial in this guide only uses products on the surface of the skin.</p>'
+    ) + sec('How to keep the glow in Singapore', ol([
+        '<strong>Cleanse gently</strong> morning and night, because stripping cleansers leave skin tight and dull-looking.',
+        '<strong>Hydrate on damp skin</strong>, especially if you work in air-conditioning.',
+        '<strong>Exfoliate with restraint.</strong> The American Academy of Dermatology says the more aggressive the exfoliation, the less often it needs to be done (' + ext(AAD_EXFOLIATE, 'AAD: exfoliating safely') + ').',
+        '<strong>Wear SPF 30 or higher every day</strong>, including cloudy ones.',
+        '<strong>Add one product at a time</strong>, so you can tell what your skin likes.',
+    ]) + '<p>Planning ahead for the festive season? Chinese New Year falls on 6 and 7 February 2027. Try the facial once in January, then book again a few days before your reunion dinner.</p>'
+    ) + sec('Where to get a glass skin facial in Singapore', '<p>ESTHEMAX Hydrojelly Masks are used by partner clinics, spas and salons across the island. WhatsApp us your nearest MRT station, ask for a hydrating facial with a Hydrojelly Mask, and we will suggest a partner. You can also check <a href="find-an-esthemax-facial/">where to get an ESTHEMAX facial</a> or read our <a href="guides/korean-facial-singapore/">Korean facial guide</a>.</p>'
+    ) + sec('Questions clients ask', faq_block(glass_faqs)) + related(['dehydrated', 'korean', 'hydrating', 'brightening']) + sec(
+        'Run a spa or salon?', '<p>Give the trend a name on your menu and finish it with a mask clients want to film. <a href="' + glass_utm + '">Open a Singapore trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980. In Malaysia, see <a href="my/">how to order from Malaysia</a>.</p>'
     ) + cta('Find a glass skin facial near you', 'Tell us your area in Singapore, and we will suggest a partner clinic, spa or salon that uses ESTHEMAX Hydrojelly Masks.',
         "Hi ESTHEMAX, I'd like a glass skin facial with a Hydrojelly Mask. Which partner is near me?", 'glass skin facial article'),
 ))
@@ -1330,6 +1362,75 @@ PAGES.append(dict(
         'Open a trade account', '<p>ESTHEMAX Singapore Pte Ltd has been the official ESTHEMAX distributor for Singapore and Malaysia since 2020. <a href="' + spamy_utm + '">Ask for a trade account</a> for trade pricing and samples, or WhatsApp +65 9693 8980.</p>'
     ) + cta('Get a facial room quote', 'Tell us your spa name, city and the facials you offer, and we will suggest a starter facial kit and send trade pricing. Samples are available on request.',
         "Hi ESTHEMAX, I run a spa in Malaysia and would like trade pricing for a facial room starter kit.", 'spa supplies malaysia guide'),
+))
+
+# 27. Dehydrated skin (new, Tue 29 Dec 2026). Google SG, 27 Dec 2026: "dehydrated skin" 170/mo KD 2, "dehydrated skin
+# vs dry skin" and variants 70/mo each KD 16, "oily dehydrated skin" 70/mo. SERP: AI Overview, CeraVe, Healthline,
+# Bioderma SG, Paula's Choice, AEON Medical SG. PAA: how do you fix / rehydrate / what triggers dehydrated skin.
+# /skin-concerns/hydrating-facial/ owns "hydrating facial"; this explainer covers the skin condition and links to it.
+HL_DEHYDRATED = 'https://www.healthline.com/health/beauty-skin-care/dry-vs-dehydrated'
+PMC_HYDRATION = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC9440333/'
+PMC_HA_SERUM = 'https://pmc.ncbi.nlm.nih.gov/articles/PMC8322246/'
+dehy_utm = 'trade/?utm_source=website&amp;utm_medium=blog&amp;utm_campaign=dehydrated-skin'
+dehy_faqs = [
+    ('How do you fix dehydrated skin?', 'Put water back, then slow its escape. Wash with a gentle cleanser, smooth a hyaluronic acid or glycerin serum over damp skin, seal it with moisturiser and wear sunscreen by day. Cut back on hot showers and frequent exfoliation while your skin settles.'),
+    ('How can I rehydrate my skin quickly?', 'A hydrating serum on damp skin, followed by moisturiser, makes skin feel more comfortable within minutes. For an occasion, book a hydrating facial that ends with a sealing mask. The feeling lasts longer when you keep up a gentle daily routine.'),
+    ('What triggers dehydrated skin?', 'Common triggers are low humidity, long hours in air-conditioning, sun exposure, harsh cleansers, hot water and exfoliating too often. Several usually happen together, so consider your entire daily routine and not only your products.'),
+    ('Can oily skin be dehydrated?', 'Yes. Oil and water are separate things, so skin can look shiny and still feel tight. Choose light, water-based layers and avoid stripping cleansers.'),
+    ('Does drinking more water help dehydrated skin?', 'Drinking enough water is good for your health, but it does not replace skincare. How skin feels also depends on how well its surface holds water, which is where gentle cleansing and moisturiser come in.'),
+]
+PAGES.append(dict(
+    path='guides/dehydrated-skin/', date='2026-12-29', tag='Skincare explained',
+    title='Dehydrated Skin vs Dry Skin: Signs and Care | ESTHEMAX',
+    desc='Dehydrated skin lacks water; dry skin lacks oil. Learn the signs, why Singapore air-con makes it worse, and how therapists hydrate it.',
+    eyebrow='Skincare explained · Singapore',
+    h1='Dehydrated skin vs dry skin: how to tell, and what to do',
+    intro='Dehydrated skin is skin that is short of water, while dry skin is short of oil. Dehydration is a temporary condition that any skin type can have, including oily skin. To care for it, cleanse gently, layer a water-binding serum on damp skin, and seal it with moisturiser or a professional mask.',
+    image='assets/banners/why-hydrojelly.jpg', alt='Close-up of a woman with dewy, well-hydrated-looking skin beside a translucent Hydrojelly texture',
+    crumb='Dehydrated skin', kind='Article', faqs=dehy_faqs,
+    body=takeaways([
+        'Dehydrated skin lacks water. Dry skin lacks oil. You can have both.',
+        'Shiny by noon but tight by evening is a classic sign of oily, dehydrated skin.',
+        'In Singapore, air-conditioning, strong sun and over-cleansing are the usual suspects.',
+        'Add water first, then seal it in. Moisturiser on damp skin does both jobs.',
+    ]) + sec('What is dehydrated skin?', '<p><strong>Dehydrated skin</strong> is a temporary condition in which the outer layer of the skin does not hold enough water. Dry skin is different: it is a skin type that produces less oil. Healthline makes the same distinction, and notes that people with oily skin can be dehydrated too (' + ext(HL_DEHYDRATED, 'Healthline: dry vs dehydrated skin') + ').</p>'
+        '<p>The distinction matters because the wrong product can disappoint. For example, a rich cream adds oil but relatively little water. In contrast, a watery serum with nothing on top can evaporate before it helps.</p>'
+    ) + sec('Dehydrated skin vs dry skin: the differences', table(
+        ['', 'Dehydrated skin', 'Dry skin'],
+        [
+            ['What is missing', 'Water', 'Oil'],
+            ['What it is', 'A temporary condition', 'A skin type'],
+            ['Who gets it', 'Anyone, including oily skin', 'People whose skin makes little oil'],
+            ['How it feels', 'Tight, yet sometimes shiny', 'Rough or flaky, rarely shiny'],
+            ['How it looks', 'Dull, tired, with fine surface lines', 'Flaky, with visible dry patches'],
+            ['What to look for', 'Hyaluronic acid, glycerin, light layers', 'Ceramides, squalane, richer creams'],
+        ]) + '<p>Many people have a combination. If your cheeks flake and your forehead shines, choose different products for each area.</p>'
+    ) + sec('Five signs your skin is dehydrated', ul([
+        '<strong>Tightness after washing</strong> that returns by late afternoon.',
+        '<strong>Shine and tightness together</strong>, often on the forehead and nose.',
+        '<strong>Fine surface lines</strong> that look softer once you moisturise.',
+        '<strong>A dull, tired look</strong>, even after a full night of sleep.',
+        '<strong>Make-up that cracks or clings</strong> a few hours after you apply it.',
+    ]) + '<p>You may have seen the pinch test, where you squeeze the cheek and watch for wrinkles. However, Healthline points out that it is not definitive, so consider it a clue only. A trained therapist can examine your skin under good lighting. If skin is cracked, painful or persistently itchy, see a doctor.</p>'
+    ) + sec('Why skin gets dehydrated in Singapore', '<p>Dehydration seems surprising in such a humid city. However, many of us alternate between humid streets and dry, air-conditioned interiors every day. A 2022 review in the journal Cureus lists low humidity and UVB exposure among the environmental factors that affect skin hydration, along with the skin\'s own barrier, lipids and natural moisturising factor (' + ext(PMC_HYDRATION, 'Cureus: factors impacting skin hydration') + ').</p>' + ul([
+        '<strong>Air-conditioning:</strong> an entire working day underneath a vent means continuous exposure to dry air.',
+        '<strong>Sun:</strong> UV is strong all year here, so daily sunscreen matters.',
+        '<strong>Over-cleansing:</strong> washing off every trace of shine also strips what helps skin hold water.',
+        '<strong>Too many actives:</strong> frequent acids or scrubs can leave skin tight and uncomfortable.',
+    ])) + sec('How to care for dehydrated skin at home', ol([
+        '<strong>Cleanse gently, twice a day.</strong> Use lukewarm water and a mild cleanser. Skin should feel soft afterwards, never squeaky.',
+        '<strong>Leave skin damp.</strong> Pat once with a towel and stop.',
+        '<strong>Press in a water-binding serum.</strong> Hyaluronic acid and glycerin are the two to look for.',
+        '<strong>Seal within minutes.</strong> The American Academy of Dermatology advises applying moisturiser while skin is still damp (' + ext(AAD_DRY, 'AAD: relieving dry skin') + ').',
+        '<strong>Finish with sunscreen</strong> in the morning, and turn the air-con vent away from your face.',
+    ]) + '<p>What does the research say? In a six-week study of 40 women, a hyaluronic acid serum raised measured skin hydration by 55% (' + ext(PMC_HA_SERUM, 'Dermatology and Therapy, 2021') + '). Read it with care: there was no placebo group, a skincare company funded it, and it tested another brand\'s serum.</p>'
+    ) + sec('How a therapist hydrates dehydrated skin', '<p>Our methodology for this guide: we compared the leading Google Singapore results for "dehydrated skin" on 27 December 2026. Most came from skincare brands and focus on products to buy. Few explain what a therapist actually does.</p><p>In the treatment room, the principle is the same: water first, then a seal. A typical ESTHEMAX sequence includes a gentle cleanser, light exfoliation, several layers of ' + item('hyaluronic-acid-100', 'Hyaluronic Acid 100') + ' serum, and then the ' + mask('Hyaluronic Acid') + ' Hydrojelly Mask on top.</p>'
+        '<p>Hydrojelly is a powder mixed with water. It sets into a flexible layer that covers the serum for at least 15 minutes, then lifts off in one piece. Skin feels cool, soft and fresh. For the full treatment, read our guide to the <a href="skin-concerns/hydrating-facial/">hydrating facial in Singapore</a>, or compare formulas in the <a href="best-hydrojelly-masks/">Hydrojelly buyer\'s guide</a>.</p>'
+        '<p>Therapists can use one simple question at consultation: "Does your skin feel tight, or does it flake?" Tight points to water. Flaky points to oil. The answer guides the serum, the mask and the home-care advice.</p>'
+    ) + sec('Questions people ask', faq_block(dehy_faqs)) + related(['hydrating', 'ampoule', 'cleanse', 'whymask']) + sec(
+        'Run a spa, clinic or salon?', '<p>Dry office air gives your clients a reason to book all year. <a href="' + dehy_utm + '">Open a Singapore trade account</a> for hydrating serums, Hydrojelly Masks and samples, or WhatsApp +65 9693 8980. We also supply West and East Malaysia: see <a href="my/">how to order from Malaysia</a>.</p>'
+    ) + cta('Find a hydrating facial near you', 'Tell us your area or nearest MRT station in Singapore, and we will suggest a partner clinic, spa or salon that uses ESTHEMAX Hydrojelly Masks.',
+        "Hi ESTHEMAX, my skin feels dehydrated and I'd like a hydrating facial with a Hydrojelly Mask. Which partner is near me?", 'dehydrated skin article'),
 ))
 
 # ---------------------------------------------------------------------------
